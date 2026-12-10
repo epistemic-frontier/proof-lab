@@ -151,3 +151,38 @@ cat "$CONTROL/exports.policy" "$REC/helper-export.policy" > "$RUN/exports.policy
 ```
 
 [Dependent experiment inputs, worker responses and verification receipts](../../../artifacts/task_06/project030-dependent)
+
+## Conflicting attempts on the same snapshot
+
+This scripted workspace replay opens attempts for the two existing identity
+theorems, `id` and `id0`. Each candidate proves its unchanged statement by
+applying the other theorem to `wph`. The replay checks both candidates before
+committing either. It runs each commit schedule from the same pinned seed.
+
+| First commit | Cycle at second commit | Recovered normal artifact |
+| --- | --- | ---: |
+| `id` calls `id0` | `id0 → id → id0` | 4,488,122 bytes |
+| `id0` calls `id` | `id → id0 → id` | 993,198 bytes |
+
+In both runs, each attempt initially passed. The second commit rejected the
+cycle and left the emitted bytes identical to the state immediately after the
+first commit. Rechecking the open attempt returned the same cycle. Replacing
+its two steps with the archived 40-step axiom derivation closed the obligation.
+Both final artifacts passed mmverify, knife, the 58-axiom and eight-frame audit,
+and a cold rebuild. Neither identity theorem reached `mpd`.
+
+The two recoveries intentionally produce different final dependency graphs.
+In the larger artifact the earlier declaration calls a later helper. The
+pinned emitter defers affected theorems and restores their scope frames.
+This run measures output size for these two graphs. The controlled schedules
+exercise the commit boundary without measuring thread scheduling or throughput.
+
+Use the pinned Project 030 interpreter from the dependent experiment, the
+original six-export control directory, and a fresh output directory:
+
+```sh
+"$SCAFFOLD/.venv/bin/python" "$LAB/artifacts/task_06/project030-cycle/replay.py" \
+  "$CONTROL" "$KNIFE" "$RUN"
+```
+
+[Replay and per-schedule verification receipts](../../../artifacts/task_06/project030-cycle)
