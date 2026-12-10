@@ -245,3 +245,40 @@ original emitter's archived digests.
 
 [Emitter change](https://github.com/epistemic-frontier/proof-scaffold/pull/63) ·
 [Projected byte counts and release receipts](../../../artifacts/task_06/project030-cycle/projected)
+
+### Compressed release on the same committed edits
+
+For each recovery schedule, the replay verifies the normal artifact and then
+asks the same workspace to emit and verify a compressed release. Both use the
+same committed edits, approved axioms, expected exports and forbidden dependency
+policy. Each release reproduces its own digest on cold rebuild.
+
+| Delayed frame emitter | Dependency direction | Normal bytes | Compressed bytes | Reduction from normal |
+| --- | --- | ---: | ---: | ---: |
+| Original | Earlier calls later | 4,488,122 | 3,395,174 | 24.4% |
+| Projected | Earlier calls later | 1,560,078 | 554,210 | 64.5% |
+| Original | Later calls earlier | 993,198 | 328,653 | 66.9% |
+| Projected | Later calls earlier | 993,198 | 328,653 | 66.9% |
+
+The codec compresses proof bodies. Repeated scope declarations in the original
+forward-reference artifact still occupy bytes after encoding. Projection and
+compression together reduce that artifact by 87.7% relative to the original
+normal release. The reverse-direction control has the same compressed SHA-256
+under both emitter revisions.
+
+All 1,863 theorem bodies use Metamath compressed syntax. For each theorem the
+replay decodes the used label references and compares the set of direct
+assertion dependencies with its normal proof. All sets match. The 1,863 theorem
+frames and 58 axiom frames match the seed. Both mmverify and metamath-knife
+accepted each compressed artifact.
+
+To reproduce the four rows, run the cycle replay command once per pinned
+ProofScaffold checkout with a fresh output directory each time. Use
+`--compressed` with the original revision
+`9219cc4952863fef44698cc73a5a2c5877b3ddc0` and
+`--projected --compressed` with
+`cae810e297af6307f4f86252133b76df14ef7766`. The script checks the original
+and compressed digests against the receipts for the selected revision.
+
+[Original emitter receipts](../../../artifacts/task_06/project030-cycle) ·
+[Projected emitter receipts](../../../artifacts/task_06/project030-cycle/projected)
