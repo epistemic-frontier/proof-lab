@@ -1009,3 +1009,47 @@ PYTHONHASHSEED=7 python artifacts/task_06/project030-middle/native_comparison.py
 ```
 
 [Individual candidate timings and dual-verifier records](../../../artifacts/task_06/project030-middle/native-comparison.json)
+
+### Single-patch replay with shared integer checkpoints
+
+At [ProofScaffold 68e20d7](https://github.com/epistemic-frontier/proof-scaffold/tree/68e20d70910d9680ef2bdc5adfefcab8e7d19e8a/benchmarks/project030/native), one PyO3 call restores a working stack, applies a closed patch and checks for suffix convergence. The coordinator checks the seed once and packs the proof, deduplicated formulas and stack references into a sealed Linux memfd. Each separately launched worker maps it read-only. Graph checks and candidate proof materialization still run in Python. The private control uses the same integer representation and native code, and forces a physical copy of every mapped page before timing.
+
+For each theorem and worker count, six fresh-process rounds cover all six arm orders. Each round distributes the same 12 deletion/repair pairs among the workers. All 1,728 terminal responses match the independent archive on verdict, diagnostic hash and checked/reused counts. The release check integrates the two original accepted responses with both shared images attached. Its 993,150-byte artifact and cold rebuild reproduce the archived SHA-256 `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`; mmverify and knife both pass.
+
+| Target | Workers | Implementation | Worker PSS (MiB) | Image PSS (MiB) | Round-trip p50 (ms) | Candidates/s |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| dc_parity_table | 1 | python | 32.49 | 0.00 | 2.97 | 335.75 |
+| dc_parity_table | 1 | private | 35.35 | 0.72 | 1.43 | 641.93 |
+| dc_parity_table | 1 | shared | 35.34 | 0.72 | 1.32 | 721.13 |
+| dc_parity_table | 4 | python | 119.52 | 0.00 | 7.06 | 441.29 |
+| dc_parity_table | 4 | private | 128.32 | 2.89 | 3.87 | 712.94 |
+| dc_parity_table | 4 | shared | 126.13 | 0.72 | 4.21 | 773.16 |
+| dc_payer_bijection_table | 1 | python | 32.98 | 0.00 | 2.02 | 423.47 |
+| dc_payer_bijection_table | 1 | private | 35.29 | 0.69 | 1.31 | 715.47 |
+| dc_payer_bijection_table | 1 | shared | 35.29 | 0.69 | 1.17 | 827.99 |
+| dc_payer_bijection_table | 4 | python | 121.46 | 0.00 | 5.98 | 465.03 |
+| dc_payer_bijection_table | 4 | private | 128.06 | 2.75 | 4.28 | 782.69 |
+| dc_payer_bijection_table | 4 | shared | 126.00 | 0.69 | 4.97 | 701.97 |
+
+Memory columns are medians of summed worker PSS after warmup. Image PSS is the subset charged to the checkpoint mappings in Linux smaps. The coordinator, unreferenced file-cache pages and peak memory during construction are outside these totals. Round-trip p50 is the median of the six within-round medians. Throughput is the median completed batch rate. Neither latency nor throughput includes snapshot construction, worker startup or release verification. The raw record includes single-run image preparation times and worker warmup times.
+
+The private/shared comparison isolates page sharing. Four workers retain about one physical checkpoint image in shared mode, compared with four private copies. The resulting saving is a few MiB for the whole group. The Python comparison also changes stack representation, checkpoint ownership and the number of language-boundary crossings, so it cannot attribute a speed difference to mmap alone.
+
+At four workers, page sharing cut checkpoint image PSS by about 75% and
+total worker PSS by 2.19 MiB (parity) and 2.06 MiB (payer) relative to
+the private packed arm. Both shared groups still consumed more total PSS
+than the Python baseline. Single-worker shared p50 fell from 2.97 to
+1.32 ms and from 2.02 to 1.17 ms versus Python. The private packed
+arm also improved on Python. Sharing alone yielded no consistent throughput
+advantage across the two targets. Keep this an opt-in experiment for the
+closed, single-patch workload; process startup, per-worker environment
+memory and broader rule coverage matter for deployment.
+
+To reproduce on Linux, build the locked PyO3 extension at the revision above and use its Python environment with the pinned Task 06 seed and policies.
+
+```sh
+PYTHONHASHSEED=7 python artifacts/task_06/project030-middle/shared_checkpoints.py \
+  SEED /path/to/benchmarks/project030/native/shared_worker.py "$SKFD_RPN_EXPERIMENT" KNIFE
+```
+
+[Per-worker memory, per-candidate times and release record](../../../artifacts/task_06/project030-middle/shared-checkpoints.json)
