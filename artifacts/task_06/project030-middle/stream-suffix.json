@@ -1,0 +1,118 @@
+{
+  "dc_parity_table": {
+    "proof_steps": 54783,
+    "edit_offset": 27577,
+    "full_deletion_rejection_codes": {
+      "mmverify": 1,
+      "knife": 1
+    },
+    "first_diagnostic": {
+      "code": "floating_type",
+      "offset": 28652,
+      "rule": "pm3.2i",
+      "expected": [
+        "wff"
+      ],
+      "actual": [
+        "|-"
+      ]
+    },
+    "replayed_prefix_steps": 57,
+    "checked_from_edit_to_diagnostic": 1076,
+    "warm_rejected_median_ms": 2.830878,
+    "warm_accepted_median_ms": 1.540754,
+    "window_packet_bytes": 19126,
+    "full_packet_bytes": 329684,
+    "patch_response_bytes": 371,
+    "full_response_bytes": 310986,
+    "reuse_suffix": true,
+    "feedback_samples_ms": [
+      506.85848,
+      1.540754,
+      2.830878,
+      1.438253,
+      2.7654,
+      1.500092,
+      2.758682,
+      1.773401,
+      4.407971,
+      1.798437,
+      2.875971
+    ],
+    "checked_steps_per_request": [
+      1133,
+      64,
+      1133,
+      64,
+      1133,
+      64,
+      1133,
+      64,
+      1133,
+      64,
+      1133
+    ],
+    "first_feedback_ms": 506.85848,
+    "warm_median_ms": 2.2785595,
+    "rejected_checked_steps": 1133,
+    "accepted_checked_steps": 64
+  },
+  "dc_payer_bijection_table": {
+    "proof_steps": 53527,
+    "edit_offset": 26900,
+    "full_deletion_rejection_codes": {
+      "mmverify": 1,
+      "knife": 1
+    },
+    "first_diagnostic": {
+      "code": "floating_type",
+      "offset": 28429,
+      "rule": "pm3.2i",
+      "expected": [
+        "wff"
+      ],
+      "actual": [
+        "|-"
+      ]
+    },
+    "replayed_prefix_steps": 20,
+    "checked_from_edit_to_diagnostic": 1530,
+    "warm_rejected_median_ms": 3.518895,
+    "warm_accepted_median_ms": 1.637336,
+    "window_packet_bytes": 24824,
+    "full_packet_bytes": 327784,
+    "patch_response_bytes": 380,
+    "full_response_bytes": 303397,
+    "reuse_suffix": true,
+    "feedback_samples_ms": [
+      514.455001,
+      1.637336,
+      3.500042,
+      1.536237,
+      3.461137,
+      1.47463,
+      4.914367,
+      2.399855,
+      3.683029,
+      1.646602,
+      3.518895
+    ],
+    "checked_steps_per_request": [
+      1550,
+      64,
+      1550,
+      64,
+      1550,
+      64,
+      1550,
+      64,
+      1550,
+      64,
+      1550
+    ],
+    "first_feedback_ms": 514.455001,
+    "warm_median_ms": 2.9304959999999998,
+    "rejected_checked_steps": 1550,
+    "accepted_checked_steps": 64
+  }
+}
