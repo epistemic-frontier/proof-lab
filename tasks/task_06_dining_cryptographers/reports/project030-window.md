@@ -767,3 +767,35 @@ resident memory and model time are outside these measurements.
 Run `python artifacts/task_06/project030-middle/continuation_latency.py SEED`
 with the pinned ProofScaffold revision and policies from the continuation
 experiment above. [Per-candidate first and terminal timings, requests and executed steps](../../../artifacts/task_06/project030-middle/continuation-latency.json)
+
+### Separate allowances for first feedback and continuations
+
+Each target ran the same 24 candidates through three warm suffix-reuse
+streams with one retained slot each. The initial and continuation
+allowances vary independently. Each of the six possible stream orders
+ran once per target. The table reports the median of six sums of the 48
+candidate completion times, and nearest-rank p95 over 288 candidate
+observations per configuration. First feedback can be a provisional
+step-limit response. Terminal feedback carries the verdict.
+
+| First / resume step limit | Requests per 48 candidates | First feedback p95 (ms) | Terminal p95 (ms) | Summed terminal time (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 64 / 64 | 388 | 2.02 | 6.94 | 153.13 |
+| 64 / 1,024 | 82 | 1.87 | 4.08 | 108.29 |
+| 1,024 / 1,024 | 60 | 3.48 | 3.91 | 104.26 |
+
+With the initial ceiling fixed at 64 steps, the larger continuation
+allowance removed 306 requests and reduced summed time by 29%. The two
+64-step configurations execute the same first slice; the small difference
+between their first-feedback timings is subject to measurement variability.
+The fixed 1,024-step stream gave the shortest completion time here, with a
+higher p95 latency to first feedback than the mixed stream. These measurements
+exclude startup and model generation. They cover one host and this candidate mix.
+
+All 864 terminal replies matched the audited verdicts, diagnostic digests
+and normalized work counters. Every configuration executed 24,107 RPN
+steps per 48 candidates. Reproduce with
+`python artifacts/task_06/project030-middle/resume_allowance.py SEED`
+using ProofScaffold revision `792e5e00f2a95ec3bff47e789550627955203927`
+and the archived regression policies.
+[Paired timing samples and run order](../../../artifacts/task_06/project030-middle/resume-allowance.json)

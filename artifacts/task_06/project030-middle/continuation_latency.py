@@ -52,6 +52,8 @@ def batch(
     budget: int,
     initial: subprocess.Popen[bytes],
     fallback: subprocess.Popen[bytes] | None,
+    *,
+    resume_steps: int | None = None,
 ) -> dict[str, object]:
     first_ms, terminal_ms = [], []
     replies = {}
@@ -62,11 +64,12 @@ def batch(
         first = perf_counter_ns()
         calls = 1
         prior = 0
+        allowance = budget
         while msg["status"] == "step_limit":
             prior += msg["checked_steps"]
             if (
                 msg["target"] != target
-                or msg["checked_steps"] != budget
+                or msg["checked_steps"] != allowance
                 or msg["next_offset"] != cases[i]["prefix"]["reused"] + prior
                 or prior >= cases[i]["suffix"]["checked"]
             ):
@@ -77,6 +80,7 @@ def batch(
                     "action": "resume",
                     "token": msg["token"],
                 }
+                allowance = resume_steps if resume_steps is not None else budget
                 msg = json.loads(exchange(initial, encode(control) + b"\n"))
             else:
                 if calls != 1 or "token" in msg:
@@ -86,6 +90,8 @@ def batch(
         end = perf_counter_ns() if calls > 1 else first
         executed += prior + msg["checked_steps"]
         if fallback is None:
+            if msg["checked_steps"] > allowance:
+                raise ValueError("terminal check exceeded step allowance")
             msg["checked_steps"] += prior
             msg["reused_steps"] -= prior
         replies[i] = encode(msg)
