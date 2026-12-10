@@ -799,3 +799,40 @@ steps per 48 candidates. Reproduce with
 using ProofScaffold revision `792e5e00f2a95ec3bff47e789550627955203927`
 and the archived regression policies.
 [Paired timing samples and run order](../../../artifacts/task_06/project030-middle/resume-allowance.json)
+
+### Memory cost and lifetime of suspended candidates
+
+Each fresh CLI worker received the same 24 distinct Task 06 edits for its
+target with an initial allowance of 63 steps. Every edit suspended.
+One configuration discarded each child. The other retained up to 24,
+then submitted one more request to exercise the capacity bound. Both used
+suffix checkpoints. Six paired trials alternated configuration order.
+
+| Worker PSS (MiB, median) | Parity | Payer |
+| --- | ---: | ---: |
+| Ready, retention enabled | 32.41 | 32.92 |
+| 8 candidates retained | 35.84 | 36.28 |
+| 16 candidates retained | 40.33 | 40.53 |
+| 24 candidates retained | 44.73 | 45.75 |
+| After cancelling all 24 | 34.74 | 34.29 |
+| After refilling all 24 slots | 44.23 | 46.41 |
+| After completing the refilled candidates | 37.93 | 34.95 |
+| Control, after 24 discarded candidates | 32.42 | 32.93 |
+
+Subtracting the control worker's ready-to-24 PSS growth from the retaining
+worker's growth within each pair gave median differences of 12.30 and
+12.81 MiB. These Linux smaps_rollup samples measure the worker process at
+phase boundaries. Per-slot cost can vary with proof length, patch and stack.
+
+At capacity, the extra request returned a step limit without a token.
+After cancellation, resuming each of the 288 cancelled tokens across
+the two targets and six rounds failed. All slots admitted a fresh candidate.
+The driver resumed those candidates in reverse order with a 2,048-step
+allowance. All 288 terminal replies matched their archived verdicts,
+diagnostic digests and normalized counters. Cancelling or completing work
+freed the slots, while the process retained some resident memory.
+
+Run `python artifacts/task_06/project030-middle/suspended_memory.py SEED`
+on Linux with the same policies and ProofScaffold revision
+`792e5e00f2a95ec3bff47e789550627955203927`.
+[Per-process PSS samples and trial order](../../../artifacts/task_06/project030-middle/suspended-memory.json)
