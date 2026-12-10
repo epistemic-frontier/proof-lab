@@ -1154,3 +1154,30 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Per-edit work, timings, memory samples and verifier receipt](../../../artifacts/task_06/project030-middle/bounded-history.json)
+
+### Trimming restored seed labels before replay
+
+Both arms replay the same 35 cumulative edits with an eight-range history and the same Rust extension. With trimming enabled, the worker scans backward through the replacement labels and the seed interval until they differ or one side is exhausted. Exactly matching labels can return to the implicit original suffix, shortening the payload passed to Rust and allowing an earlier stack comparison. The submitted edit still invalidates the same checkpoints. The verifier requires the full stack to match before it reuses the suffix. [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/214fe2804774d3afae8e5063697f9624cc683f31/benchmarks/project030/native)
+
+| Target | Arm | Steps checked on 11 backward edits | Steps checked on final 4 | Labels encoded on final 4 | Final 4 round trips (ms) | Backward p95 (ms) | All 35 round trips (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | control | 63,552 | 40,064 | 43,636 | 14.32 | 4.48 | 54.28 |
+| dc_parity_table | trimmed | 11,840 | 11,392 | 15,020 | 4.99 | 2.48 | 40.10 |
+| dc_payer_bijection_table | control | 38,336 | 25,152 | 26,236 | 9.28 | 3.13 | 38.12 |
+| dc_payer_bijection_table | trimmed | 5,120 | 4,672 | 5,756 | 2.57 | 1.24 | 27.67 |
+
+Six paired rounds alternate the two arm orders, launching fresh workers each round. Latency columns show the median across rounds. Each backward p95 uses nearest rank on eleven requests. Step and label columns are totals across the indicated edits in one trajectory. Payload lengths were collected in an untimed replay that compared every composed candidate token-for-token with a freshly assembled proof. Worker round trips include Python scanning, composition and encoding as well as Rust checking. Seed warmup and final verification occur outside the timer.
+
+Trimming reduced rechecked steps over the final four reversals by 71.6% on parity and 81.4% on payer. The first 24 forward edits had identical payloads and checked-step counts in both arms. Median worker peak RSS above warm RSS was 4 KiB for both arms on both targets. On the very last edit both trimmed workers checked 64 steps. They still encoded 3,755 and 1,439 labels respectively for a final proof that differed from its seed at only one site. The remaining prefix of matching labels is visible in those payloads.
+
+All 840 timed replies agreed with independent cold Python replay on revision, verdict and full diagnostic. The control reproduced every archived eight-range checked/reused count. Every worker committed the expected proof hash. The trimmed commits reproduced the archived edit digest, audit and cold rebuild. Both mmverify and knife accepted the 993,150-byte artifact with SHA-256 `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+
+To reproduce, build the pinned extension and run from the Proof Lab checkout on Linux with the Task 06 seed and its adjacent policies.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/revision_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --compare-tail
+```
+
+[Per-edit encoded lengths, checked steps, timings, memory samples and verification record](../../../artifacts/task_06/project030-middle/restored-tail.json)
