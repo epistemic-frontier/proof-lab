@@ -52,19 +52,27 @@ def verdict(result: LocalResult) -> dict[str, object]:
     }
 
 
+def replay_options(mode: str) -> dict[str, object]:
+    if mode == "trim-8":
+        return {"revisions": "resume", "history_size": 8, "trim_restored_tail": True}
+    options: dict[str, object] = {"revisions": "seed" if mode == "seed" else "resume"}
+    limit = HISTORY_LIMITS.get(mode, 1)
+    if limit > 1:
+        options["history_size"] = limit
+    return options
+
+
 def worker(args: argparse.Namespace) -> None:
     shared_replay = importlib.import_module("shared_worker").shared_replay
 
     session = Handoff.load(args.task).workspace.session(args.target)
-    limit = HISTORY_LIMITS.get(args.mode, 1)
     context = (
         nullcontext()
         if args.mode == "python"
         else shared_replay(
             args.extension,
             {args.target: (args.fd, args.sha)},
-            revisions="resume" if args.mode in HISTORY_LIMITS else args.mode,
-            **({"history_size": limit} if limit > 1 else {}),
+            **replay_options(args.mode),
         )
     )
     with context:
@@ -169,13 +177,20 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     oracle = Handoff.load(task)
     integrated = Handoff.load(task)
     records = {}
-    modes = tuple(HISTORY_LIMITS) if args.compare_history else ("python", "seed", "resume")
-    limits = tuple(HISTORY_LIMITS.values()) if args.compare_history else (1,)
-    previous = (
-        json.loads((ARCHIVE / "revision-replay.json").read_bytes())
-        if args.compare_history
-        else None
-    )
+    modes: tuple[str, ...]
+    if args.compare_tail:
+        modes = ("resume-8", "trim-8")
+        previous = json.loads((ARCHIVE / "bounded-history.json").read_bytes())
+    elif args.compare_history:
+        modes = tuple(HISTORY_LIMITS)
+        previous = json.loads((ARCHIVE / "revision-replay.json").read_bytes())
+    else:
+        modes = ("python", "seed", "resume")
+        previous = None
+    profile_modes = modes if previous is not None else ("resume",)
+    orders = list(permutations(modes))
+    if args.compare_tail:
+        orders *= 3  # Six paired rounds alternating which worker runs first.
     with ExitStack() as stack:
         images = {
             name: stack.enter_context(adapter.checkpoint_image(oracle.workspace.session(name)))
@@ -199,33 +214,44 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                 cold.rollback()
             profiles = {}
             final_session = integrated.workspace.session(name)
-            for limit in limits:
-                options = {"history_size": limit} if args.compare_history else {}
-                with adapter.shared_replay(args.extension, images, revisions="resume", **options):
+            encoded_labels = {}
+            for mode in profile_modes:
+                with adapter.shared_replay(args.extension, images, **replay_options(mode)):
                     attempt = final_session.start_attempt(reuse_suffix=True)
                     attempt.check()
                     rev = 0
                     samples = []
+                    widths = []
+                    current_proof = session.proof_tokens
                     for edit, ref in zip(edits, expected, strict=True):
                         rev = attempt.replace_steps(*edit, revision=rev)
+                        if args.compare_tail:
+                            start, stop, labels = edit
+                            current_proof = current_proof[:start] + labels + current_proof[stop:]
+                            if attempt.edit.materialize() != current_proof:
+                                raise ValueError("encoded splice differs from cumulative proof")
+                            widths.append(len(attempt.edit.steps))
                         if args.compare_history:
                             samples.append(history_sample(attempt.verified_tails))
                         if json.loads(encode(verdict(attempt.check()))) != ref:
                             raise ValueError("release replay differs from reference")
                         if args.compare_history:
                             samples.append(history_sample(attempt.verified_tails))
+                    if args.compare_tail:
+                        encoded_labels[mode] = widths
                     if args.compare_history:
+                        limit = HISTORY_LIMITS[mode]
                         if max(count for count, _ in samples) > limit:
                             raise ValueError("retained history exceeded its configured limit")
                         profiles[str(limit)] = samples
-                    if limit == limits[-1]:
+                    if mode == profile_modes[-1]:
                         attempt.commit(revision=rev)
                         if final_session.proof_tokens != proof:
                             raise ValueError("release proof content mismatch")
                     else:
                         attempt.rollback()
             rounds = []
-            for order in permutations(modes):
+            for order in orders:
                 rounds.append(
                     {
                         mode: trial(
@@ -242,12 +268,14 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                     }
                 )
             if previous is not None:
-                reference = previous["targets"][name]["rounds"][0]["resume"]["edits"]
+                control = modes[0]
+                reference = previous["targets"][name]["rounds"][0][control]["edits"]
                 counts = [entry[1:] for entry in reference]
-                if any([entry[1:] for entry in r["resume"]["edits"]] != counts for r in rounds):
-                    raise ValueError("single-range control disagrees with archived step counts")
+                if any([entry[1:] for entry in r[control]["edits"]] != counts for r in rounds):
+                    raise ValueError(f"{control} control disagrees with archived step counts")
             records[name] = {
                 **({"history_samples": profiles} if args.compare_history else {}),
+                **({"encoded_labels": encoded_labels} if args.compare_tail else {}),
                 "seed_steps": len(session.proof_tokens),
                 "edits": edits,
                 "expected": expected,
@@ -277,11 +305,12 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                 "history_limits": HISTORY_LIMITS,
                 "history_sample_columns": ["ranges", "retained_bytes"],
                 "history_sample_order": ["after_replace", "after_check"],
-                "release_history_size": limits[-1],
+                "release_history_size": HISTORY_LIMITS[profile_modes[-1]],
             }
             if args.compare_history
             else {}
         ),
+        **({"history_size": 8, "release_mode": "trim-8"} if args.compare_tail else {}),
         "targets": records,
         "release": release,
         "seed_sha256": digest(args.seed.read_bytes()),
@@ -299,12 +328,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument(
+    comparisons = parser.add_mutually_exclusive_group()
+    comparisons.add_argument(
         "--compare-history",
         action="store_true",
         help="compare one, four and eight retained checkpoint ranges",
     )
-    parser.add_argument("--mode", choices=("python", "seed", *HISTORY_LIMITS))
+    comparisons.add_argument(
+        "--compare-tail",
+        action="store_true",
+        help="compare eight ranges with and without restored-tail trimming",
+    )
+    parser.add_argument("--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8"))
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
     parser.add_argument("--fd", type=int)
