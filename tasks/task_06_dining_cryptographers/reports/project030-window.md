@@ -512,3 +512,33 @@ and S (prefix plus suffix reuse).
 [All samples](../../../artifacts/task_06/project030-prefix/converged-suffix.json) ·
 [Release receipt](../../../artifacts/task_06/project030-middle/verification.json) ·
 [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/68)
+
+### Length-changing edits in an unchanged suffix
+
+For each long theorem, the benchmark finds the `wph id` nearest its archived
+middle window, expands those two tokens to the seed's 14-token proof of
+`id`, then measures the inverse edit on the checked expanded parent. Both
+operations move the remaining proof by 12 positions. Mode S compares the
+full stack and hole state at translated checkpoints. Mode C resumes from
+the valid prefix and mode B rechecks the whole candidate.
+
+| Warm middle edit | C checked | S checked | C p50 (ms) | S p50 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Parity, expand | 27,339 | 76 | 44.53 | 1.25 |
+| Parity, contract | 27,327 | 52 | 44.99 | 1.16 |
+| Payer, expand | 26,723 | 76 | 43.44 | 1.24 |
+| Payer, contract | 26,711 | 52 | 43.98 | 1.18 |
+
+All three modes accepted all four edits over 20 trials per mode and case,
+with rotating order on one host. Timings cover fork, edit and local check.
+These candidates deliberately preserve the formula at the end of the edit.
+For each theorem the expanded S candidate was committed to the same
+workspace. Audit, mmverify and knife accepted the resulting artifact, and
+the independent cold rebuild reproduced its digest.
+
+With ProofScaffold at `8ffda4d98799638fe6ae16fac1fbabab59ddac2f`, run
+`python artifacts/task_06/project030-prefix/shifted.py SEED --knife KNIFE --receipt OUT.json`
+from Proof Lab. Use the Task 06 seed directory containing the axiom and export policies.
+[Raw samples](../../../artifacts/task_06/project030-prefix/shifted.json) ·
+[Verification receipt](../../../artifacts/task_06/project030-prefix/shifted-verification.json) ·
+[Implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/69)
