@@ -1,0 +1,364 @@
+{
+  "seed_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "archive_sha256": "28d2a94add0087c69f21ad08207aeead7474a0f9968595ffbb584276837b3615",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.12.13",
+  "allowed_cpus": [
+    0,
+    1
+  ],
+  "targets": {
+    "dc_parity_table": [
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33179,
+            "after_1": 33195,
+            "after_4": 33199,
+            "after_8": 33199,
+            "after_16": 33199,
+            "after_24": 33199,
+            "after_overflow": 33199
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33188,
+            "after_1": 33204,
+            "after_4": 34752,
+            "after_8": 36704,
+            "after_16": 41300,
+            "after_24": 45804,
+            "after_overflow": 46248,
+            "after_cancel": 36996,
+            "after_refill": 45444,
+            "after_completion": 37040
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33181,
+            "after_1": 33197,
+            "after_4": 34745,
+            "after_8": 36697,
+            "after_16": 41293,
+            "after_24": 45797,
+            "after_overflow": 46241,
+            "after_cancel": 36989,
+            "after_refill": 45437,
+            "after_completion": 37033
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33145,
+            "after_1": 33161,
+            "after_4": 33165,
+            "after_8": 33165,
+            "after_16": 33165,
+            "after_24": 33165,
+            "after_overflow": 33165
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33173,
+            "after_1": 33189,
+            "after_4": 33193,
+            "after_8": 33193,
+            "after_16": 33193,
+            "after_24": 33193,
+            "after_overflow": 33193
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33190,
+            "after_1": 33206,
+            "after_4": 34754,
+            "after_8": 36706,
+            "after_16": 41302,
+            "after_24": 45806,
+            "after_overflow": 46250,
+            "after_cancel": 36998,
+            "after_refill": 45446,
+            "after_completion": 37042
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33184,
+            "after_1": 33200,
+            "after_4": 34748,
+            "after_8": 36700,
+            "after_16": 41296,
+            "after_24": 45800,
+            "after_overflow": 46244,
+            "after_cancel": 34164,
+            "after_refill": 45148,
+            "after_completion": 40672
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33151,
+            "after_1": 33167,
+            "after_4": 33171,
+            "after_8": 33171,
+            "after_16": 33171,
+            "after_24": 33171,
+            "after_overflow": 33171
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33184,
+            "after_1": 33200,
+            "after_4": 33204,
+            "after_8": 33204,
+            "after_16": 33204,
+            "after_24": 33204,
+            "after_overflow": 33204
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33185,
+            "after_1": 33201,
+            "after_4": 34749,
+            "after_8": 36701,
+            "after_16": 41297,
+            "after_24": 45801,
+            "after_overflow": 46245,
+            "after_cancel": 34165,
+            "after_refill": 45149,
+            "after_completion": 40673
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33151,
+            "after_1": 33167,
+            "after_4": 34715,
+            "after_8": 36667,
+            "after_16": 41263,
+            "after_24": 45767,
+            "after_overflow": 46211,
+            "after_cancel": 34131,
+            "after_refill": 45115,
+            "after_completion": 40639
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33188,
+            "after_1": 33204,
+            "after_4": 33208,
+            "after_8": 33208,
+            "after_16": 33208,
+            "after_24": 33208,
+            "after_overflow": 33208
+          }
+        }
+      ]
+    ],
+    "dc_payer_bijection_table": [
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33672,
+            "after_1": 33688,
+            "after_4": 33688,
+            "after_8": 33692,
+            "after_16": 33692,
+            "after_24": 33692,
+            "after_overflow": 33696
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33706,
+            "after_1": 33722,
+            "after_4": 35234,
+            "after_8": 37146,
+            "after_16": 41498,
+            "after_24": 46846,
+            "after_overflow": 47282,
+            "after_cancel": 35110,
+            "after_refill": 47526,
+            "after_completion": 35782
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33716,
+            "after_1": 33732,
+            "after_4": 35244,
+            "after_8": 37156,
+            "after_16": 41508,
+            "after_24": 46856,
+            "after_overflow": 47292,
+            "after_cancel": 35120,
+            "after_refill": 47536,
+            "after_completion": 35792
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33704,
+            "after_1": 33720,
+            "after_4": 33720,
+            "after_8": 33724,
+            "after_16": 33724,
+            "after_24": 33724,
+            "after_overflow": 33728
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33670,
+            "after_1": 33686,
+            "after_4": 33686,
+            "after_8": 33690,
+            "after_16": 33690,
+            "after_24": 33690,
+            "after_overflow": 33694
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33674,
+            "after_1": 33690,
+            "after_4": 35202,
+            "after_8": 37114,
+            "after_16": 41462,
+            "after_24": 46814,
+            "after_overflow": 47246,
+            "after_cancel": 35078,
+            "after_refill": 47494,
+            "after_completion": 35750
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33710,
+            "after_1": 33726,
+            "after_4": 35238,
+            "after_8": 37150,
+            "after_16": 41498,
+            "after_24": 46850,
+            "after_overflow": 47282,
+            "after_cancel": 35114,
+            "after_refill": 47530,
+            "after_completion": 35786
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33699,
+            "after_1": 33715,
+            "after_4": 33715,
+            "after_8": 33719,
+            "after_16": 33719,
+            "after_24": 33719,
+            "after_overflow": 33723
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33703,
+            "after_1": 33719,
+            "after_4": 33719,
+            "after_8": 33723,
+            "after_16": 33723,
+            "after_24": 33723,
+            "after_overflow": 33727
+          }
+        },
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33720,
+            "after_1": 33736,
+            "after_4": 35248,
+            "after_8": 37160,
+            "after_16": 41512,
+            "after_24": 46860,
+            "after_overflow": 47296,
+            "after_cancel": 35124,
+            "after_refill": 47540,
+            "after_completion": 35796
+          }
+        }
+      ],
+      [
+        {
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33703,
+            "after_1": 33719,
+            "after_4": 35230,
+            "after_8": 37143,
+            "after_16": 41491,
+            "after_24": 46843,
+            "after_overflow": 47275,
+            "after_cancel": 35107,
+            "after_refill": 47523,
+            "after_completion": 35779
+          }
+        },
+        {
+          "capacity": 0,
+          "worker_pss_kib": {
+            "ready": 33710,
+            "after_1": 33726,
+            "after_4": 33726,
+            "after_8": 33730,
+            "after_16": 33730,
+            "after_24": 33730,
+            "after_overflow": 33734
+          }
+        }
+      ]
+    ]
+  }
+}
