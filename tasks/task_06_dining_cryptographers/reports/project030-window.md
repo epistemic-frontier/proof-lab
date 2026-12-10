@@ -343,3 +343,48 @@ directory as `RECEIPTS`. Run the benchmark at the pinned revision:
 
 [All trials, limits and tool hashes](../../../artifacts/task_06/project030-cycle/projected/verifier-budget.json) ·
 [Benchmark revision](https://github.com/epistemic-frontier/proof-scaffold/blob/1ddd554d8c14dd4a06b02f53cf1245c7fdfe1530/benchmarks/project030/task06_verifier_budget.py)
+
+### Paired resident full recheck and prefix reuse
+
+Replay the archived one-step edits on both long table proofs. B checks from
+the first RPN instruction. C resumes at a valid checkpoint before the edit.
+Both modes check the same starting proof before timing. Every candidate
+forks that initial revision, so a preceding deletion or repair cannot warm
+the next candidate's suffix. Each mode runs 20 trials per case, alternating
+which mode goes first. The timer includes the fork, patch and local check.
+Snapshot loading, the initial proof check, JSON transport and release
+verification are outside the timer.
+
+Both modes accepted all four replacements and rejected all four deletions.
+For every pair, the complete diagnostic (code, offset, rule, expected and
+actual formulas) and stopping point matched. Middle deletions first failed
+at a later rule's floating-type check. Suffix deletions reached the final
+stack-size check. The table reports median latency; the archive also includes
+p95, every timing sample, and a digest of each full rejection diagnostic.
+
+| Target | Edit | B steps | C steps | B p50 (ms) | C p50 (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| dc_parity_table | middle delete | 28,653 | 1,133 | 44.76 | 2.69 |
+| dc_parity_table | middle replace | 54,783 | 27,263 | 88.56 | 52.42 |
+| dc_payer_bijection_table | middle delete | 28,430 | 1,550 | 44.01 | 3.28 |
+| dc_payer_bijection_table | middle replace | 53,527 | 26,647 | 84.87 | 49.25 |
+| dc_parity_table | suffix delete | 54,782 | 62 | 81.30 | 0.74 |
+| dc_parity_table | suffix replace | 54,783 | 63 | 88.23 | 5.72 |
+| dc_payer_bijection_table | suffix delete | 53,526 | 22 | 79.06 | 0.73 |
+| dc_payer_bijection_table | suffix replace | 53,527 | 23 | 84.25 | 5.54 |
+
+Suffix replacement rechecks at most 63 instructions here. Middle replacement
+still checks over 26,000 instructions in either target. The repeated candidates
+measure local latency with a resident seed; these samples do not estimate
+distinct-candidate search throughput.
+
+To reproduce, use the pinned ProofScaffold interpreter at
+`1ddd554d8c14dd4a06b02f53cf1245c7fdfe1530`,
+the Task 06 control's `seed.mm`, and this Lab checkout:
+
+```sh
+"$SCAFFOLD/.venv/bin/python" "$LAB/artifacts/task_06/project030-prefix/compare.py" \
+  "$CONTROL/seed.mm" > prefix-comparison.json
+```
+
+[Paired comparison script and raw results](../../../artifacts/task_06/project030-prefix)
