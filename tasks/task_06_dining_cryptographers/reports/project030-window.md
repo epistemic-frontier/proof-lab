@@ -113,3 +113,41 @@ that directory and `REC` to the absolute live evidence directory:
 Compare the artifact digest to the recorded value. Binary and Python
 versions contribute to the verification record's own digest.
 [Assignments, exact replies, host task references, and receipts](../../../artifacts/task_06/project030-live) · [Pinned handoff implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/9219cc4952863fef44698cc73a5a2c5877b3ddc0/src/skfd/proof/agent_handoff.py)
+
+## Concurrent helper and caller edits
+
+Two workers shared the verified Task 06 seed and received separate packets.
+The helper worker (`/root/helper_worker`) replaced the entire proof of
+`id0` with a 40-step derivation of `|- ( ph -> ph )` using `ax-1`,
+`ax-2` and two applications of `ax-mp`. The caller worker
+(`/root/caller_worker`) used the pinned helper contract to change step
+26,776 (zero-based) of `dc_payer_bijection_table` from `id` to `id0`.
+Both reported local acceptance. The archived response hashes match their
+respective worker reports.
+
+As a negative control, the coordinator committed only the caller edit in
+memory and invoked the final audit. It rejected the seed helper with
+`forbidden dependency: id0 -> mpd` and produced no verification record.
+With both edits committed, the final audit covered 58 axiom frames, six
+public frames and one additional internal helper frame. Both mmverify and
+knife accepted the same 993,248 bytes. Caller-first and helper-first reply
+delivery produced byte-identical artifacts under the fixed helper-first
+commit order. The cold rebuild matched SHA-256
+`ac30a3baa1e6d8ed00a13d92d94cf95fe663731b4da25563f15c02ac5d3692a2`.
+
+To replay, use the pinned ProofScaffold checkout and Task 06 control inputs
+above. Set `REC` to the absolute dependent-experiment evidence directory,
+`CONTROL` to the directory containing the original six-frame export policy
+and seed, and `RUN` to a fresh directory. The supplemental frame applies
+only to this experiment.
+
+```sh
+mkdir -p "$RUN"
+cp "$CONTROL/seed.mm" "$CONTROL/axioms.policy" "$REC/task.json" "$RUN/"
+cat "$CONTROL/exports.policy" "$REC/helper-export.policy" > "$RUN/exports.policy"
+.venv/bin/python -m skfd.proof.agent_handoff integrate "$RUN/task.json" \
+  "$REC/responses/dc_payer_bijection_table.json" "$REC/responses/id0.json" \
+  --knife "$KNIFE" --out "$RUN/final"
+```
+
+[Dependent experiment inputs, worker responses and verification receipts](../../../artifacts/task_06/project030-dependent)

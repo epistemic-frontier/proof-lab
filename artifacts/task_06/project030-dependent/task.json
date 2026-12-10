@@ -1,0 +1,49 @@
+{
+  "approved_axioms": "axioms.policy",
+  "base": "seed.mm",
+  "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "expected_exports": "exports.policy",
+  "proof_windows": {
+    "id0": [
+      0,
+      14
+    ],
+    "dc_payer_bijection_table": [
+      26776,
+      26777
+    ]
+  },
+  "schema": "skfd.agent-task.v1",
+  "targets": {
+    "id0": [
+      "ax-2",
+      "ax-mp"
+    ],
+    "dc_payer_bijection_table": [
+      "id0"
+    ]
+  },
+  "commit_order": [
+    "id0",
+    "dc_payer_bijection_table"
+  ],
+  "required_references": {
+    "id0": [
+      "ax-2",
+      "ax-mp"
+    ],
+    "dc_payer_bijection_table": [
+      "id0"
+    ]
+  },
+  "forbidden_references": {
+    "id0": [
+      "mpd"
+    ]
+  },
+  "final_forbidden_dependencies": {
+    "id0": [
+      "mpd"
+    ]
+  }
+}
