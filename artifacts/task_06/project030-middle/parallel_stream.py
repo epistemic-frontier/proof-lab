@@ -6,10 +6,13 @@ import os
 import platform
 import subprocess
 import sys
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any
 from time import perf_counter_ns
 
 from distinct_stream import ARCHIVE, digest, encode
@@ -39,9 +42,36 @@ def pss_kib(proc: subprocess.Popen[bytes]) -> int:
     return int(next(line for line in lines if line.startswith("Pss:")).split()[1])
 
 
+def validate(target: str, cases: list[dict[str, Any]], replies: dict[int, bytes]) -> None:
+    if set(replies) != set(range(len(cases))):
+        raise ValueError("missing or extra worker result")
+    for i, case in enumerate(cases):
+        msg = json.loads(replies[i])
+        diag = msg["diagnostic"]
+        if (
+            msg["target"],
+            msg["status"],
+            digest(encode(diag)) if diag else None,
+            msg["checked_steps"],
+            msg["reused_steps"],
+        ) != (
+            target,
+            case["status"],
+            case["diagnostic_sha256"],
+            case["suffix"]["checked"],
+            case["suffix"]["reused"],
+        ):
+            raise ValueError(f"worker disagrees with archive at {target} candidate {i}")
+
+
 def trial(
-    task: Path, target: str, requests: list[bytes], count: int
-) -> tuple[dict[str, object], dict[int, bytes]]:
+    task: Path,
+    target: str,
+    requests: list[bytes],
+    count: int,
+    batches: int,
+    check: Callable[[dict[int, bytes]], None],
+) -> dict[str, object]:
     # Assign deletion/repair pairs together so each worker gets the same mix.
     shards: list[list[tuple[int, bytes]]] = [[] for _ in range(count)]
     for index, request in enumerate(requests):
@@ -70,13 +100,21 @@ def trial(
                     raise ValueError("warmup failed")
             setup_ms = (perf_counter_ns() - start) / 1e6
             before = [pss_kib(proc) for proc in workers]
-            start = perf_counter_ns()
-            pending = [
-                threads.submit(send_batch, proc, batch) for proc, batch in zip(workers, shards)
-            ]
-            replies = dict(row for f in pending for row in f.result(timeout=60))
-            seconds = (perf_counter_ns() - start) / 1e9
-            after = [pss_kib(proc) for proc in workers]
+            elapsed_ms = []
+            memory = {}
+            for index in range(1, batches + 1):
+                batch_start = perf_counter_ns()
+                pending = [
+                    threads.submit(send_batch, proc, batch) for proc, batch in zip(workers, shards)
+                ]
+                replies = dict(row for f in pending for row in f.result(timeout=60))
+                finish = perf_counter_ns()
+                seconds = (finish - batch_start) / 1e9
+                elapsed_ms.append((finish - start) / 1e6)
+                check(replies)
+                if index == 1 or index % 8 == 0 or index == batches:
+                    memory[index] = [pss_kib(proc) for proc in workers]
+            after = memory[batches]
             for proc in workers:
                 assert proc.stdin
                 proc.stdin.close()
@@ -86,6 +124,14 @@ def trial(
             for proc in workers:
                 if proc.poll() is None:
                     proc.kill()
+    if batches > 1:
+        return {
+            "workers": count,
+            "ready_ms": setup_ms,
+            "elapsed_ms": elapsed_ms,
+            "worker_pss_kib_before": before,
+            "worker_pss_kib_by_batch": memory,
+        }
     return {
         "workers": count,
         "ready_ms": setup_ms,
@@ -93,10 +139,12 @@ def trial(
         "distinct_per_second": len(requests) / seconds,
         "worker_pss_kib_before": before,
         "worker_pss_kib_after": after,
-    }, replies
+    }
 
 
-def replay(seed: Path, task_path: Path) -> dict[str, object]:
+def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
+    if batches < 1:
+        raise ValueError("expected a positive number of batches")
     archive = json.loads((ARCHIVE / "distinct-stream.json").read_bytes())
     manifest = json.loads((ARCHIVE / "task.json").read_bytes())
     if digest(seed.read_bytes()) != archive["seed_sha256"]:
@@ -133,26 +181,9 @@ def replay(seed: Path, task_path: Path) -> dict[str, object]:
         trials = []
         for iteration in range(ROUNDS):
             for count in (1, 2) if iteration % 2 == 0 else (2, 1):
-                metrics, replies = trial(task_path, target, requests, count)
-                if set(replies) != set(range(len(cases))):
-                    raise ValueError("missing or extra worker result")
-                for i, case in enumerate(cases):
-                    msg = json.loads(replies[i])
-                    diag = msg["diagnostic"]
-                    if (
-                        msg["target"],
-                        msg["status"],
-                        digest(encode(diag)) if diag else None,
-                        msg["checked_steps"],
-                        msg["reused_steps"],
-                    ) != (
-                        target,
-                        case["status"],
-                        case["diagnostic_sha256"],
-                        case["suffix"]["checked"],
-                        case["suffix"]["reused"],
-                    ):
-                        raise ValueError(f"worker disagrees with archive at {target} candidate {i}")
+                metrics = trial(
+                    task_path, target, requests, count, batches, partial(validate, target, cases)
+                )
                 trials.append(metrics)
         output[target] = trials
     return {
@@ -162,6 +193,7 @@ def replay(seed: Path, task_path: Path) -> dict[str, object]:
         "platform": platform.platform(),
         "python": platform.python_version(),
         "rounds": ROUNDS,
+        "batches_per_trial": batches,
         "targets": output,
     }
 
@@ -169,6 +201,7 @@ def replay(seed: Path, task_path: Path) -> dict[str, object]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path)
+    parser.add_argument("--batches", type=int, default=1)
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
-        print(json.dumps(replay(args.seed, Path(directory) / "task.json"), indent=2))
+        print(json.dumps(replay(args.seed, Path(directory) / "task.json", args.batches), indent=2))
