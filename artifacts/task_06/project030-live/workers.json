@@ -1,0 +1,92 @@
+{
+  "dc_parity_table": {
+    "coordinator_replayed_feedback": [
+      {
+        "base_version": 0,
+        "checked_steps": 1,
+        "diagnostic": {
+          "actual": [
+            "|-"
+          ],
+          "code": "floating_type",
+          "expected": [
+            "wff"
+          ],
+          "offset": 27456,
+          "rule": "notnoti"
+        },
+        "reused_steps": 27456,
+        "revision": 1,
+        "snapshot_digest": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "status": "rejected",
+        "target": "dc_parity_table"
+      },
+      {
+        "base_version": 0,
+        "checked_steps": 27327,
+        "diagnostic": null,
+        "reused_steps": 27456,
+        "revision": 1,
+        "snapshot_digest": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "status": "accepted_locally",
+        "target": "dc_parity_table"
+      }
+    ],
+    "full_deletion_rejection_codes": {
+      "knife": 1,
+      "mmverify": 1
+    },
+    "host_task": "/root/parity_worker",
+    "response_sha256": "ed184489cf34b2e87b225c636c7aa8e6c75003febfb8a3538dadd5e66aa59930",
+    "worker_reported_finish_utc": "2026-12-10T05:13:24Z",
+    "worker_reported_start_utc": "2026-12-10T05:13:01Z"
+  },
+  "dc_payer_bijection_table": {
+    "coordinator_replayed_feedback": [
+      {
+        "base_version": 0,
+        "checked_steps": 25,
+        "diagnostic": {
+          "actual": [
+            "wff",
+            "ph"
+          ],
+          "code": "essential_mismatch",
+          "expected": [
+            "|-",
+            "(",
+            "ph",
+            "->",
+            "ph",
+            ")"
+          ],
+          "offset": 26776,
+          "rule": "notnoti"
+        },
+        "reused_steps": 26752,
+        "revision": 1,
+        "snapshot_digest": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "status": "rejected",
+        "target": "dc_payer_bijection_table"
+      },
+      {
+        "base_version": 0,
+        "checked_steps": 26775,
+        "diagnostic": null,
+        "reused_steps": 26752,
+        "revision": 1,
+        "snapshot_digest": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "status": "accepted_locally",
+        "target": "dc_payer_bijection_table"
+      }
+    ],
+    "full_deletion_rejection_codes": {
+      "knife": 1,
+      "mmverify": 1
+    },
+    "host_task": "/root/bijection_worker",
+    "response_sha256": "4b329d776a72c1c0467efbe01bc855fb08d9a0cccde58d1b62a3a9798b256b62",
+    "worker_reported_finish_utc": "2026-12-10T05:13:25.703468Z",
+    "worker_reported_start_utc": "2026-12-10T05:13:07Z"
+  }
+}
