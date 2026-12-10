@@ -8,7 +8,7 @@ assignment through five children.
 from math import comb
 from itertools import combinations
 
-from proof_lab.epistemic import Atom, Not
+from proof_lab.epistemic import Atom, Implies, Knows, Not, knows_whether
 from proof_lab.tasks.task_05_epistemic_puzzles import (
     CHERYL_SOLUTION,
     solve_cheryl_birthday,
@@ -30,6 +30,40 @@ def test_five_hat_public_announcements_validate_the_bridge_and_conclusion() -> N
     assert all(
         outcome.after_bob.holds(world, Not(Atom("carol_black")))
         for world in outcome.after_bob.worlds
+    )
+
+
+def test_task04_premises_use_the_model_at_the_speakers_turn() -> None:
+    outcome = solve_five_hat_semantics()
+    initial, after_alice = outcome.initial, outcome.after_alice
+    alice_unknown = Not(knows_whether("alice", Atom("alice_black")))
+    carol_black = Atom("carol_black")
+    bob_knows_white = Knows("bob", Not(Atom("bob_black")))
+    bob_unknown = Not(knows_whether("bob", Atom("bob_black")))
+
+    # hats.1 selects the worlds where the post-announcement part of hats.3 applies.
+    assert set(after_alice.worlds) == {w for w in initial.worlds if initial.holds(w, alice_unknown)}
+    bridge = Implies(carol_black, bob_knows_white)
+    assert all(after_alice.holds(w, bridge) for w in after_alice.worlds)
+
+    # Hold the worlds fixed and evaluate Bob's knowledge one announcement too early.
+    stale_failures = {w for w in after_alice.worlds if not initial.holds(w, bridge)}
+    assert stale_failures == {(False, False, True), (True, False, True)}
+
+    for world in stale_failures:
+        assert initial.accessibility["bob"][world] - after_alice.accessibility["bob"][world] == {
+            (False, True, True)
+        }
+
+    # Bob's actual announcement supplies the weaker premise hats.2.
+    survivors = {w for w in after_alice.worlds if after_alice.holds(w, bob_unknown)}
+    assert survivors == set(outcome.after_bob.worlds)
+    assert len(survivors) == 4
+    assert all(after_alice.holds(w, Not(bob_knows_white)) for w in survivors)
+    # Even the weakened premise suffices for the formal conclusion in this model.
+    assert all(
+        after_alice.holds(w, Implies(Not(bob_knows_white), Not(carol_black)))
+        for w in after_alice.worlds
     )
 
 
@@ -61,7 +95,6 @@ def test_muddy_children_eliminate_one_cardinality_layer_per_no_round() -> None:
                 for no_round, trace in enumerate(outcome.traces[1:], start=1):
                     # After round r, exactly the worlds with more than r muddy children survive.
                     expected = sum(
-                        comb(child_count, size)
-                        for size in range(no_round + 1, child_count + 1)
+                        comb(child_count, size) for size in range(no_round + 1, child_count + 1)
                     )
                     assert trace.after_count == expected

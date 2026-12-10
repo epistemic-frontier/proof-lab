@@ -30,3 +30,26 @@
   additionally uses the source's exhaustive two-color inventory.
 - **Reason:** This keeps the proof's propositional vocabulary minimal and the domain assumption
   visible.
+
+### Announcement timing control for the three hypotheses
+
+Evaluate `hats.1` (Alice's ignorance) in the initial seven worlds. Six worlds
+satisfy it. In those six, evaluate the consequent of `hats.3` using Bob's
+knowledge **after Alice speaks and before Bob speaks**. In each Carol-black
+world left at that point, Bob knows he wears white.
+
+Holding those same six worlds fixed but evaluating Bob's knowledge before
+Alice speaks produces exactly two counterexamples to that consequent. The
+actual colors, in Alice–Bob–Carol order, are white–white–black and
+black–white–black. Before Alice speaks, Bob can also consider
+white–black–black possible. Alice would know her own hat is white in that
+world, so her announcement removes it. This explains why the timing matters
+even when the actual hats stay the same.
+
+Bob's announcement of ignorance holds in four of the six surviving worlds
+and supplies the weaker premise `hats.2` in all four. Throughout the six-world
+model, whenever this weaker premise holds, Carol wears no black hat.
+This check uses Task 05's finite model. The Task 04 Metamath theorem continues
+to take the bridge as an essential hypothesis.
+
+Reproduce with `uv run --frozen pytest -q tests/test_epistemic_puzzles.py -k speakers_turn`.
