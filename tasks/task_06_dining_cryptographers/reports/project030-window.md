@@ -542,3 +542,30 @@ from Proof Lab. Use the Task 06 seed directory containing the axiom and export p
 [Raw samples](../../../artifacts/task_06/project030-prefix/shifted.json) ·
 [Verification receipt](../../../artifacts/task_06/project030-prefix/shifted-verification.json) ·
 [Implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/69)
+
+### Resident worker feedback with optional suffix reuse
+
+The same pinned middle responses were sent over stdin to the worker CLI.
+Each mode started one process per target and alternated deletion and repair
+for eleven requests. Round trips include pipe I/O, JSON handling, response
+binding, policy checks, proof editing and checking. The first request
+includes startup. The medians below use five warm requests per outcome on
+one host. The default mode ran first and the opt-in mode second.
+
+| Target | Repair checked steps, default / opt-in | Repair median (ms), default / opt-in | Deletion median (ms), default / opt-in |
+| --- | ---: | ---: | ---: |
+| dc_parity_table | 27,263 / 64 | 47.65 / 1.54 | 3.12 / 2.83 |
+| dc_payer_bijection_table | 26,647 / 64 | 45.83 / 1.64 | 3.74 / 3.52 |
+
+The deletion diagnostics matched the archived offsets and formulas. Both
+native knife and bundled mmverify rejected the two deleted databases. The
+integrated repairs reproduced the archived response bytes, handoff and
+verification records, including the cold rebuild digest.
+
+At ProofScaffold revision `0716983`, run the Task 06 replay command above
+with `--position middle`, then repeat with `--position middle --reuse-suffix`
+in a fresh output directory. These are scripted submissions to the worker
+protocol. Model generation time is outside the measurements.
+[Default stream samples](../../../artifacts/task_06/project030-middle/stream-prefix.json) ·
+[Suffix reuse stream samples](../../../artifacts/task_06/project030-middle/stream-suffix.json) ·
+[Integration receipt](../../../artifacts/task_06/project030-middle/verification.json)
