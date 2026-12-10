@@ -1,0 +1,24 @@
+{
+  "dc_parity_table": {
+    "proof_steps": 54783,
+    "window_packet_bytes": 19126,
+    "full_packet_bytes": 329684,
+    "patch_response_bytes": 371,
+    "full_response_bytes": 310986,
+    "first_feedback_ms": 524.783369,
+    "warm_median_ms": 5.1109265,
+    "rejected_checked_steps": 62,
+    "accepted_checked_steps": 63
+  },
+  "dc_payer_bijection_table": {
+    "proof_steps": 53527,
+    "window_packet_bytes": 24824,
+    "full_packet_bytes": 327784,
+    "patch_response_bytes": 380,
+    "full_response_bytes": 303397,
+    "first_feedback_ms": 519.828427,
+    "warm_median_ms": 5.245421,
+    "rejected_checked_steps": 22,
+    "accepted_checked_steps": 23
+  }
+}
