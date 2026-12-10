@@ -95,6 +95,7 @@ def test_muddy_children_eliminate_one_cardinality_layer_per_no_round() -> None:
                 for no_round, trace in enumerate(outcome.traces[1:], start=1):
                     # After round r, exactly the worlds with more than r muddy children survive.
                     expected = sum(
-                        comb(child_count, size) for size in range(no_round + 1, child_count + 1)
+                        comb(child_count, size)
+                        for size in range(no_round + 1, child_count + 1)
                     )
                     assert trace.after_count == expected
