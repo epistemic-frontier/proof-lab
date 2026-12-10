@@ -1125,3 +1125,32 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Individual edits, reference verdicts, per-round measurements and release record](../../../artifacts/task_06/project030-middle/revision-replay.json)
+
+### Retaining earlier checkpoints for backward edits
+
+This run repeats the preceding 35-edit trajectories with history capacities of one, four and eight verified ranges per attempt. All three arms use the same Rust binary, shared seed image and Python adapter. Each range records a current offset, the corresponding seed offset and the end of the unchanged interval. After each edit the worker discards invalid ranges, clips the survivors and selects the furthest usable mapped checkpoint. The capacity bounds distinct retained ranges in insertion order. [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/f9514ab37ddb3d010a4b8f6999f8776486fb2cd6/benchmarks/project030/native)
+
+| Target | Range limit | Backward checked steps (11 edits) | Backward p50 (ms) | Backward p95 (ms) | All 35 round trips (ms) | Peak retained metadata (bytes) | Peak worker RSS (MiB) | Peak above warm RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | 1 | 116,672 | 3.10 | 5.22 | 65.34 | 188 | 39.65 | 0 |
+| dc_parity_table | 4 | 87,616 | 3.19 | 3.79 | 58.11 | 632 | 39.62 | 4 |
+| dc_parity_table | 8 | 63,552 | 2.72 | 3.95 | 55.27 | 1,224 | 39.60 | 4 |
+| dc_payer_bijection_table | 1 | 71,744 | 1.98 | 3.33 | 41.08 | 188 | 39.59 | 0 |
+| dc_payer_bijection_table | 4 | 53,952 | 1.87 | 2.86 | 39.46 | 632 | 39.59 | 4 |
+| dc_payer_bijection_table | 8 | 38,336 | 1.60 | 2.88 | 37.67 | 1,224 | 39.58 | 4 |
+
+Checked steps are deterministic sums. Timing and RSS figures are medians across six fresh-worker rounds covering all arm orders. Each within-round p95 uses nearest rank on 11 backward edits. RSS is the Linux worker high-water reading over the edit loop with the opening and closing RSS included. Timing and RSS exclude seed preparation, commit and final verification. The metadata column comes from a separate untimed replay sampled after each edit and check. It sums CPython object sizes for the tuple, its slotted records and their distinct integer objects. Sharing with other owners, allocator overhead and transient allocations affect actual memory use.
+
+Four ranges saved about 25% of backward replay steps on both theorems. Eight saved 45.5% on parity and 46.6% on payer. Moving from one to eight ranges added 1,036 bytes of retained metadata per attempt at the sampled maximum. The 24 forward edits took the same 13,208 and 10,899 checked steps at all three limits. For the first backward edit, eight ranges cut 10,944 and 6,656 replayed steps to 64 each. For the final four backward edits the eight-range and one-range step counts were identical. The worker still encodes the full interval spanning previous edits and waits until its end before checking suffix convergence. The timing data include that work. On this trace eight ranges gave the shortest median full trajectory on both targets. Four gave the lowest backward p95 on both.
+
+The 1,260 timed responses agreed with cold Python replay on revision, verdict and complete diagnostic. Every worker committed the expected proof hash. Every single-range checked/reused count reproduced the previous archive. The two eight-range commits reproduced the archived edit digest, policy audit and cold-rebuild hash. Both mmverify and knife accepted the 993,150-byte artifact with SHA-256 `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+
+Build the locked extension at the implementation revision above. Run on Linux with the archived seed and adjacent policies.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/revision_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --compare-history
+```
+
+[Per-edit work, timings, memory samples and verifier receipt](../../../artifacts/task_06/project030-middle/bounded-history.json)

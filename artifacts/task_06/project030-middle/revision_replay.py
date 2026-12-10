@@ -13,7 +13,7 @@ from itertools import permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
-from typing import Any
+from typing import Any, TypedDict
 
 from distinct_stream import ARCHIVE, digest, encode
 from parallel_stream import archived_requests, exchange
@@ -22,6 +22,7 @@ from skfd.proof.session import LocalResult
 from suspended_memory import rss_window
 
 Edit = tuple[int, int, tuple[str, ...]]
+HISTORY_LIMITS = {"resume": 1, "resume-4": 4, "resume-8": 8}
 
 
 def trajectory(target: str, cases: list[dict[str, Any]], seed_proof: tuple[str, ...]) -> list[Edit]:
@@ -55,10 +56,16 @@ def worker(args: argparse.Namespace) -> None:
     shared_replay = importlib.import_module("shared_worker").shared_replay
 
     session = Handoff.load(args.task).workspace.session(args.target)
+    limit = HISTORY_LIMITS.get(args.mode, 1)
     context = (
         nullcontext()
         if args.mode == "python"
-        else shared_replay(args.extension, {args.target: (args.fd, args.sha)}, revisions=args.mode)
+        else shared_replay(
+            args.extension,
+            {args.target: (args.fd, args.sha)},
+            revisions="resume" if args.mode in HISTORY_LIMITS else args.mode,
+            **({"history_size": limit} if limit > 1 else {}),
+        )
     )
     with context:
         attempt = session.start_attempt(reuse_suffix=True)
@@ -77,6 +84,11 @@ def worker(args: argparse.Namespace) -> None:
         print(session.proof_hash, flush=True)
 
 
+class Trial(TypedDict):
+    edits: list[list[int]]
+    rss_kib: dict[str, int]
+
+
 def trial(
     args: argparse.Namespace,
     mode: str,
@@ -86,7 +98,7 @@ def trial(
     task: Path,
     expected: list[dict[str, object]],
     final_hash: str,
-) -> dict[str, object]:
+) -> Trial:
     fd, sha = image
     cmd = [
         sys.executable,
@@ -137,6 +149,16 @@ def trial(
     return {"edits": rows, "rss_kib": memory["edits"]}
 
 
+def history_sample(tails: tuple[Any, ...]) -> list[int]:
+    # Count objects once within the retained tuple. External owners can share
+    # offsets as well. Mapped stacks and transient allocations are excluded.
+    objects = {id(tails): tails}
+    for tail in tails:
+        for obj in (tail, tail.begin, tail.seed_begin, tail.end):
+            objects[id(obj)] = obj
+    return [len(tails), sum(sys.getsizeof(obj) for obj in objects.values())]
+
+
 def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     adapter = importlib.import_module("shared_worker")
     if not adapter.__file__ or Path(adapter.__file__).resolve() != args.adapter.resolve():
@@ -147,6 +169,13 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     oracle = Handoff.load(task)
     integrated = Handoff.load(task)
     records = {}
+    modes = tuple(HISTORY_LIMITS) if args.compare_history else ("python", "seed", "resume")
+    limits = tuple(HISTORY_LIMITS.values()) if args.compare_history else (1,)
+    previous = (
+        json.loads((ARCHIVE / "revision-replay.json").read_bytes())
+        if args.compare_history
+        else None
+    )
     with ExitStack() as stack:
         images = {
             name: stack.enter_context(adapter.checkpoint_image(oracle.workspace.session(name)))
@@ -168,20 +197,35 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                     raise ValueError(f"unexpected cumulative reference outcome: {name} {revision}")
                 expected.append(json.loads(encode(verdict(result) | {"revision": revision})))
                 cold.rollback()
-            with adapter.shared_replay(args.extension, images, revisions="resume"):
-                final_session = integrated.workspace.session(name)
-                attempt = final_session.start_attempt(reuse_suffix=True)
-                attempt.check()
-                rev = 0
-                for edit, ref in zip(edits, expected, strict=True):
-                    rev = attempt.replace_steps(*edit, revision=rev)
-                    if json.loads(encode(verdict(attempt.check()))) != ref:
-                        raise ValueError("release replay differs from reference")
-                attempt.commit(revision=rev)
-                if final_session.proof_tokens != proof:
-                    raise ValueError("release proof content mismatch")
+            profiles = {}
+            final_session = integrated.workspace.session(name)
+            for limit in limits:
+                options = {"history_size": limit} if args.compare_history else {}
+                with adapter.shared_replay(args.extension, images, revisions="resume", **options):
+                    attempt = final_session.start_attempt(reuse_suffix=True)
+                    attempt.check()
+                    rev = 0
+                    samples = []
+                    for edit, ref in zip(edits, expected, strict=True):
+                        rev = attempt.replace_steps(*edit, revision=rev)
+                        if args.compare_history:
+                            samples.append(history_sample(attempt.verified_tails))
+                        if json.loads(encode(verdict(attempt.check()))) != ref:
+                            raise ValueError("release replay differs from reference")
+                        if args.compare_history:
+                            samples.append(history_sample(attempt.verified_tails))
+                    if args.compare_history:
+                        if max(count for count, _ in samples) > limit:
+                            raise ValueError("retained history exceeded its configured limit")
+                        profiles[str(limit)] = samples
+                    if limit == limits[-1]:
+                        attempt.commit(revision=rev)
+                        if final_session.proof_tokens != proof:
+                            raise ValueError("release proof content mismatch")
+                    else:
+                        attempt.rollback()
             rounds = []
-            for order in permutations(("python", "seed", "resume")):
+            for order in permutations(modes):
                 rounds.append(
                     {
                         mode: trial(
@@ -197,7 +241,13 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                         for mode in order
                     }
                 )
+            if previous is not None:
+                reference = previous["targets"][name]["rounds"][0]["resume"]["edits"]
+                counts = [entry[1:] for entry in reference]
+                if any([entry[1:] for entry in r["resume"]["edits"]] != counts for r in rounds):
+                    raise ValueError("single-range control disagrees with archived step counts")
             records[name] = {
+                **({"history_samples": profiles} if args.compare_history else {}),
                 "seed_steps": len(session.proof_tokens),
                 "edits": edits,
                 "expected": expected,
@@ -222,6 +272,16 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
         } != {"mmverify": 0, "knife": 0}:
             raise ValueError("release gate failed")
     return {
+        **(
+            {
+                "history_limits": HISTORY_LIMITS,
+                "history_sample_columns": ["ranges", "retained_bytes"],
+                "history_sample_order": ["after_replace", "after_check"],
+                "release_history_size": limits[-1],
+            }
+            if args.compare_history
+            else {}
+        ),
         "targets": records,
         "release": release,
         "seed_sha256": digest(args.seed.read_bytes()),
@@ -239,7 +299,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument("--mode", choices=("python", "seed", "resume"))
+    parser.add_argument(
+        "--compare-history",
+        action="store_true",
+        help="compare one, four and eight retained checkpoint ranges",
+    )
+    parser.add_argument("--mode", choices=("python", "seed", *HISTORY_LIMITS))
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
     parser.add_argument("--fd", type=int)
