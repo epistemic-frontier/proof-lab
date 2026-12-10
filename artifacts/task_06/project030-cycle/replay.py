@@ -12,6 +12,36 @@ from skfd.proof.workspace import ProofWorkspace
 SEED_SHA256 = "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756"
 
 
+def measure_normal_emission(data: bytes) -> dict[str, object]:
+    """Account for the pinned normal emitter's one-statement-per-line layout."""
+    sizes: dict[str, int] = {}
+    counts: dict[str, int] = {}
+    proof_steps = 0
+    for line in data.splitlines(keepends=True):
+        fields = line.split(maxsplit=2)
+        tag = fields[0] if fields[0].startswith(b"$") else fields[1]
+        kind = tag.decode("ascii")
+        counts[kind] = counts.get(kind, 0) + 1
+        size = len(line)
+        if tag == b"$p":
+            _, proof = line.split(b" $= ", 1)
+            payload = proof.removesuffix(b" $.\n")
+            if payload == proof or payload.startswith(b"("):
+                raise ValueError("expected a complete normal proof on this line")
+            proof_steps += len(payload.split())
+            sizes["rpn"] = sizes.get("rpn", 0) + len(payload)
+            size -= len(payload)
+        sizes[kind] = sizes.get(kind, 0) + size
+    assert sum(sizes.values()) == len(data)
+    return {
+        "artifact_bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "proof_steps": proof_steps,
+        "statements": counts,
+        "bytes": sizes,
+    }
+
+
 def replay(control: Path, knife: Path, output: Path) -> None:
     seed = (control / "seed.mm").read_bytes()
     axioms = (control / "axioms.policy").read_text()
@@ -23,6 +53,7 @@ def replay(control: Path, knife: Path, output: Path) -> None:
     repair = tuple(reply["replace_steps"]["steps"])
     output.mkdir(parents=True, exist_ok=False)
 
+    profiles = {}
     for first, second in (("id", "id0"), ("id0", "id")):
         workspace = ProofWorkspace(
             seed,
@@ -66,7 +97,16 @@ def replay(control: Path, knife: Path, output: Path) -> None:
             final_forbidden_dependencies={first: {"mpd"}, second: {"mpd"}},
             record_path=output / f"{first}-first.json",
         )
+        archived = Path(__file__).with_name(f"{first}-first.json")
+        expected = json.loads(archived.read_bytes())["artifact_sha256"]
+        profile = measure_normal_emission(data)
+        assert profile["sha256"] == expected
+        profiles[first + "-first"] = profile
         print(first, diagnostic.path, len(data), hashlib.sha256(data).hexdigest())
+
+    (output / "emission-profile.json").write_text(
+        json.dumps(profiles, indent=2, sort_keys=True) + "\n"
+    )
 
 
 if __name__ == "__main__":
