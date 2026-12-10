@@ -282,3 +282,31 @@ and compressed digests against the receipts for the selected revision.
 
 [Original emitter receipts](../../../artifacts/task_06/project030-cycle) ·
 [Projected emitter receipts](../../../artifacts/task_06/project030-cycle/projected)
+
+### Failure replay on a long compressed proof
+
+The positive control is the 554,210-byte projected forward-reference release.
+The fault fixture appends compressed instruction `A` to the 53,527-step
+`dc_payer_bijection_table` proof. This pushes its first mandatory hypothesis
+onto an already finished stack. Both mmverify and knife rejected the resulting
+monolith with exit code 1. Each verifier's actual rejection was passed to
+the release diagnostic driver with two different normal proof inputs.
+
+| Normal proof supplied for replay | Outcome with each verifier | Diagnostic |
+| --- | --- | --- |
+| Verified 53,527-step proof | `encoding` | The single-theorem normal replay passed. |
+| Same proof with the matching hypothesis appended | `proof` | `final_stack_size` at end-of-proof offset 53,528. |
+
+Offset 53,528 is the check after the last instruction. The appended label
+itself occupies zero-based offset 53,527. In both cases the driver requested
+only the named theorem. Each case preserved the exact rejected bytes and
+produced a development slice containing one theorem. Under the same input,
+the two verifiers produced identical normal replay file digests.
+
+To reproduce, add `--diagnostics` to the `--projected --compressed` replay
+above. The output directory retains the damaged monolith, both verifier logs,
+and separate rejected and replay files for each verifier and input. The
+archived summary pins the relevant digests and classifications. These are
+controlled faults for testing the diagnostic driver.
+
+[Diagnostic controls and digest record](../../../artifacts/task_06/project030-cycle/projected/diagnostics.json)
