@@ -569,3 +569,37 @@ protocol. Model generation time is outside the measurements.
 [Default stream samples](../../../artifacts/task_06/project030-middle/stream-prefix.json) ·
 [Suffix reuse stream samples](../../../artifacts/task_06/project030-middle/stream-suffix.json) ·
 [Integration receipt](../../../artifacts/task_06/project030-middle/verification.json)
+
+### Throughput of distinct worker candidates
+
+The Task 06 replay at ProofScaffold revision
+`0716983a5ae1802209f87cd454a17ad603342ba4` selects twelve separate
+`pm3.2i` sites near each archived middle window. Each widened window
+admits one alternate helper. For each site the worker deletes the rule
+and then replaces it with `pm3.2i0`, submitting each as an independent
+edit against the seed. The resulting 48 normal proofs have distinct token
+digests. Each candidate was checked on its own full monolith with both
+mmverify and knife before timing the worker streams.
+
+| Target, 24 candidates each | Candidates/s, prefix / suffix | Round-trip p95 (ms), prefix / suffix |
+| --- | ---: | ---: |
+| dc_parity_table | 41.7 / 436.0 | 53.06 / 3.49 |
+| dc_payer_bijection_table | 42.1 / 498.9 | 51.38 / 3.44 |
+
+Both stream modes agreed with both independent verifiers on all 24
+accepted repairs and all 24 rejected deletions. Each repair checked 64
+steps with suffix reuse. Every deletion reached the same error with the
+same work counters and full diagnostic digest in the two modes.
+
+The figures measure one serial batch per mode and target on one host.
+An invalid warmup request completes startup before timing. Each case
+includes writing the prepared response and reading one JSON line back.
+Mode order is reversed for the second theorem. These scripted edits use a
+50% acceptance mix and exclude model generation and final verification
+from the throughput denominator.
+
+Run `python artifacts/task_06/project030-middle/distinct_stream.py SEED KNIFE`
+in the pinned ProofScaffold environment. Place the archived regression
+policies beside the seed. The replay checks their digests before dispatching
+the candidates.
+[Candidate digests, diagnostics, timings and verifier outcomes](../../../artifacts/task_06/project030-middle/distinct-stream.json)
