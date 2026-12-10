@@ -44,13 +44,15 @@ def measure_normal_emission(data: bytes) -> dict[str, object]:
     }
 
 
-def assertion_frames(data: bytes) -> _Frames:
+def assertion_frames(data: bytes, edges: dict[str, frozenset[str]] | None = None) -> _Frames:
     text = data.decode("ascii")
     labels = {label for label, kind in pairwise(iter_mm_tokens(text)) if kind == "$p"}
-    return _frames(text, policy=False, export_labels=labels)
+    return _frames(text, policy=False, export_labels=labels, edges=edges)
 
 
-def replay(control: Path, knife: Path, output: Path, receipts: Path) -> None:
+def replay(
+    control: Path, knife: Path, output: Path, receipts: Path, compressed: bool = False
+) -> None:
     seed = (control / "seed.mm").read_bytes()
     seed_frames = assertion_frames(seed)
     axioms = (control / "axioms.policy").read_text()
@@ -106,13 +108,38 @@ def replay(control: Path, knife: Path, output: Path, receipts: Path) -> None:
             final_forbidden_dependencies={first: {"mpd"}, second: {"mpd"}},
             record_path=output / f"{first}-first.json",
         )
-        assert assertion_frames(data) == seed_frames
+        normal_edges: dict[str, frozenset[str]] = {}
+        assert assertion_frames(data, normal_edges if compressed else None) == seed_frames
         archived = receipts / f"{first}-first.json"
         expected = json.loads(archived.read_bytes())["artifact_sha256"]
         profile = measure_normal_emission(data)
         assert profile["sha256"] == expected
         profiles[first + "-first"] = profile
         print(first, diagnostic.path, len(data), hashlib.sha256(data).hexdigest())
+
+        if compressed:
+            name = f"{first}-first-compressed.json"
+            packed = workspace.verify_full(
+                knife=knife,
+                approved_axioms=axioms,
+                expected_exports=exports,
+                final_forbidden_dependencies={first: {"mpd"}, second: {"mpd"}},
+                compressed=True,
+                record_path=output / name,
+            )
+            packed_edges: dict[str, frozenset[str]] = {}
+            assert assertion_frames(packed, packed_edges) == seed_frames
+            assert packed_edges == normal_edges
+            starts = [
+                token
+                for mark, token in pairwise(iter_mm_tokens(packed.decode("ascii")))
+                if mark == "$="
+            ]
+            assert len(starts) == len(normal_edges) and all(token == "(" for token in starts)
+            packed_digest = hashlib.sha256(packed).hexdigest()
+            expected_digest = json.loads((receipts / name).read_bytes())["artifact_sha256"]
+            assert packed_digest == expected_digest
+            print(name, len(packed), packed_digest)
 
     (output / "emission-profile.json").write_text(
         json.dumps(profiles, indent=2, sort_keys=True) + "\n"
@@ -126,6 +153,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--projected", action="store_true", help="compare with projected-frame receipts"
     )
+    parser.add_argument(
+        "--compressed",
+        action="store_true",
+        help="also verify compressed release bytes and compare direct dependencies",
+    )
     args = parser.parse_args()
     receipts = Path(__file__).resolve().parent
     replay(
@@ -133,4 +165,5 @@ if __name__ == "__main__":
         args.knife,
         args.output,
         receipts / "projected" if args.projected else receipts,
+        args.compressed,
     )
