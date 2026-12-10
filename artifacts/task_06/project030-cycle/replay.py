@@ -139,6 +139,7 @@ def replay(
     receipts: Path,
     compressed: bool = False,
     diagnostics: bool = False,
+    save_artifacts: bool = False,
 ) -> None:
     seed = (control / "seed.mm").read_bytes()
     seed_frames = assertion_frames(seed)
@@ -201,6 +202,8 @@ def replay(
         expected = json.loads(archived.read_bytes())["artifact_sha256"]
         profile = measure_normal_emission(data)
         assert profile["sha256"] == expected
+        if save_artifacts:
+            (output / f"{first}-first.mm").write_bytes(data)
         profiles[first + "-first"] = profile
         print(first, diagnostic.path, len(data), hashlib.sha256(data).hexdigest())
 
@@ -226,6 +229,8 @@ def replay(
             packed_digest = hashlib.sha256(packed).hexdigest()
             expected_digest = json.loads((receipts / name).read_bytes())["artifact_sha256"]
             assert packed_digest == expected_digest
+            if save_artifacts:
+                (output / f"{first}-first-compressed.mm").write_bytes(packed)
             print(name, len(packed), packed_digest)
             if diagnostics and first == "id":
                 check_failed_release(data, packed, knife, output)
@@ -252,6 +257,11 @@ if __name__ == "__main__":
         action="store_true",
         help="exercise failed-proof replay on the projected forward-reference release",
     )
+    parser.add_argument(
+        "--save-artifacts",
+        action="store_true",
+        help="retain verified monoliths for external measurements",
+    )
     args = parser.parse_args()
     if args.diagnostics and not (args.projected and args.compressed):
         parser.error("--diagnostics requires --projected and --compressed")
@@ -263,4 +273,5 @@ if __name__ == "__main__":
         receipts / "projected" if args.projected else receipts,
         args.compressed,
         args.diagnostics,
+        args.save_artifacts,
     )
