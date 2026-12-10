@@ -640,3 +640,39 @@ as the distinct-candidate experiment above. The script reuses its per-proof
 hashes and verifier verdicts. No new proofs are admitted by this replay.
 [Timing and PSS samples](../../../artifacts/task_06/project030-middle/parallel-stream.json) ·
 [Verified candidates](../../../artifacts/task_06/project030-middle/distinct-stream.json)
+
+### Amortizing worker startup over a sustained run
+
+Each process stays open for 96 batches of 24 requests. These are repeated
+submissions of the same verified candidates. Each round starts fresh
+one-worker and two-worker configurations on the same target and alternates
+their order across six rounds. The clock starts before launching the worker
+processes and stops at each batch's last reply. It includes the driver's
+checks and memory sampling between batches. Teardown is outside the clock.
+
+For each batch number, take the median of the six paired elapsed-time
+differences (two workers minus one). The crossover is the first batch
+after which that median stays negative through batch 96, including the
+crossing batch. Individual rounds can cross later or never cross.
+
+| Target | Sustained crossover (batch / requests) | Pairs faster with two at batch 96 | Median elapsed at batch 96 (s), one / two | Total worker PSS at batch 96 (MiB), one / two |
+| --- | ---: | ---: | ---: | ---: |
+| dc_parity_table | 85 / 2040 | 3/6 | 5.65 / 5.56 | 32.4 / 61.7 |
+| dc_payer_bijection_table | 71 / 1704 | 4/6 | 5.22 / 5.06 | 32.9 / 62.7 |
+
+At batch 96 the two-worker configuration won only seven of the twelve
+individual pairs. The small elapsed-time advantage and nearly doubled
+worker PSS favor keeping a single worker as the default on this host.
+Median summed worker PSS increased by under 0.3 MiB from batch 1 to batch
+96 for each target and configuration.
+
+All 55,296 replies matched the archived target, verdict, diagnostic digest
+and checked/reused step counts. Each theorem still contributes only 24
+distinct candidate proofs. Aggregate worker PSS was sampled after warmup
+and after batches 1, 8, 16 and every eighth batch thereafter. These samples
+exclude driver memory and allocations between sample points.
+
+Reproduce the experiment with the preceding Linux replay command and
+`--batches 96`. The observations apply to the recorded two-CPU affinity
+and candidate mix. They do not establish a general pool-size threshold.
+[Per-round cumulative times and memory samples](../../../artifacts/task_06/project030-middle/sustained-stream.json)
