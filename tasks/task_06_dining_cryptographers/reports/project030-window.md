@@ -451,3 +451,36 @@ Reproduce with the paired benchmark command and ProofScaffold revision
 reproduced the archived dual-verifier and cold-rebuild receipt byte for byte.
 [All candidate samples](../../../artifacts/task_06/project030-prefix/patch-dependency-counts.json) ·
 [Implementation and regression test](https://github.com/epistemic-frontier/proof-scaffold/pull/67)
+
+### Where warm middle edits spend their time
+
+On the same ProofScaffold revision `6d5f145f4f1cc6e606127fabbf07b966eb24670b`,
+the paired benchmark timed three public operations separately. Each trial
+forks the accepted parent, applies its one-token edit, and calls `check()`.
+Rollback and destruction of the child occur outside the timed window. The
+edit phase includes tuple construction, checkpoint invalidation and dependency
+count updates. The check includes RPN replay and, on acceptance, the workspace
+cycle check. The timer cannot attribute time within either operation.
+
+| Accepted edit, warm mode C | Rechecked steps | Fork p50 (ms) | Edit p50 (ms) | Check p50 (ms) | Total p50 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parity, middle | 27,263 | 0.031 | 0.827 | 44.330 | 45.155 |
+| Payer, middle | 26,647 | 0.030 | 0.798 | 42.495 | 43.339 |
+| Parity, suffix | 63 | 0.027 | 0.661 | 0.350 | 1.066 |
+| Payer, suffix | 23 | 0.025 | 0.591 | 0.325 | 0.940 |
+
+Across 20 repetitions per case and mode, the median within-trial share
+spent in the check was 98.1% for both accepted middle edits. For middle
+deletions the checker stopped early with the archived diagnostic after
+1,133 and 1,550 steps respectively. All eight cases reproduced the previous
+verdict, diagnostic digest and work counters in modes B and C.
+Individual phase medians and total medians are computed independently.
+
+For these two middle repairs, profile the replay loop or measure how soon
+the edited stack reaches the original state on the unchanged suffix.
+The short suffix repairs have a different cost distribution. This run
+measures local feedback only and makes no new release-verification claim.
+Repeat the paired benchmark command above with this revision of
+`compare.py`. Raw samples list each trial's fork, edit and check times in
+the order named by `phase_columns`.
+[Phase timings](../../../artifacts/task_06/project030-prefix/edit-phases.json)

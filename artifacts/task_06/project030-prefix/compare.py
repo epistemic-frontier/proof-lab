@@ -57,16 +57,26 @@ def compare(seed: Path) -> dict[str, object]:
 
             for edit, steps in (("delete", ()), ("replace", tuple(patch["steps"]))):
                 times: dict[str, list[float]] = {"B": [], "C": []}
+                phases: dict[str, list[tuple[float, float, float]]] = {"B": [], "C": []}
                 work: dict[str, tuple[int, int]] = {}
                 reference = None
                 for trial in range(TRIALS):
                     for mode in ("B", "C") if trial % 2 == 0 else ("C", "B"):
                         begin = perf_counter_ns()
                         child = parents[mode].fork(revision=0)
+                        forked = perf_counter_ns()
                         child.replace_steps(start, stop, steps, revision=0)
+                        edited = perf_counter_ns()
                         result = child.check()
-                        times[mode].append((perf_counter_ns() - begin) / 1e6)
+                        checked = perf_counter_ns()
+                        times[mode].append((checked - begin) / 1e6)
+                        phases[mode].append((
+                            (forked - begin) / 1e6,
+                            (edited - forked) / 1e6,
+                            (checked - edited) / 1e6,
+                        ))
                         child.rollback()
+                        del child
                         verdict = (result.status, result.diagnostic)
                         if reference is None:
                             reference = verdict
@@ -114,6 +124,7 @@ def compare(seed: Path) -> dict[str, object]:
                                 "p50_ms": median(values),
                                 "p95_ms": sorted(values)[math.ceil(0.95 * len(values)) - 1],
                                 "samples_ms": values,
+                                "phase_samples_ms": phases[mode],
                             }
                             for mode, values in times.items()
                         },
@@ -125,6 +136,7 @@ def compare(seed: Path) -> dict[str, object]:
         "platform": platform.platform(),
         "python": platform.python_version(),
         "available_cpus": len(os.sched_getaffinity(0)),
+        "phase_columns": ["fork", "replace_steps", "check"],
         "cases": results,
     }
 
