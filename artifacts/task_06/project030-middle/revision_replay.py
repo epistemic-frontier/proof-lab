@@ -53,8 +53,15 @@ def verdict(result: LocalResult) -> dict[str, object]:
 
 
 def replay_options(mode: str) -> dict[str, object]:
-    if mode == "trim-8":
-        return {"revisions": "resume", "history_size": 8, "trim_restored_tail": True}
+    if mode in ("trim-8", "trim-both-8"):
+        trim_options: dict[str, object] = {
+            "revisions": "resume",
+            "history_size": 8,
+            "trim_restored_tail": True,
+        }
+        if mode == "trim-both-8":
+            trim_options["trim_restored_prefix"] = True
+        return trim_options
     options: dict[str, object] = {"revisions": "seed" if mode == "seed" else "resume"}
     limit = HISTORY_LIMITS.get(mode, 1)
     if limit > 1:
@@ -178,7 +185,11 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     integrated = Handoff.load(task)
     records = {}
     modes: tuple[str, ...]
-    if args.compare_tail:
+    compare_trimming = args.compare_tail or args.compare_prefix
+    if args.compare_prefix:
+        modes = ("trim-8", "trim-both-8")
+        previous = json.loads((ARCHIVE / "restored-tail.json").read_bytes())
+    elif args.compare_tail:
         modes = ("resume-8", "trim-8")
         previous = json.loads((ARCHIVE / "bounded-history.json").read_bytes())
     elif args.compare_history:
@@ -189,8 +200,10 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
         previous = None
     profile_modes = modes if previous is not None else ("resume",)
     orders = list(permutations(modes))
-    if args.compare_tail:
-        orders *= 3  # Six paired rounds alternating which worker runs first.
+    if compare_trimming:
+        # Alternate arm order. Take twelve samples of the final edit per arm
+        # for the prefix comparison, where only one request may change width.
+        orders *= 6 if args.compare_prefix else 3
     with ExitStack() as stack:
         images = {
             name: stack.enter_context(adapter.checkpoint_image(oracle.workspace.session(name)))
@@ -225,7 +238,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                     current_proof = session.proof_tokens
                     for edit, ref in zip(edits, expected, strict=True):
                         rev = attempt.replace_steps(*edit, revision=rev)
-                        if args.compare_tail:
+                        if compare_trimming:
                             start, stop, labels = edit
                             current_proof = current_proof[:start] + labels + current_proof[stop:]
                             if attempt.edit.materialize() != current_proof:
@@ -237,7 +250,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                             raise ValueError("release replay differs from reference")
                         if args.compare_history:
                             samples.append(history_sample(attempt.verified_tails))
-                    if args.compare_tail:
+                    if compare_trimming:
                         encoded_labels[mode] = widths
                     if args.compare_history:
                         limit = HISTORY_LIMITS[mode]
@@ -269,13 +282,19 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                 )
             if previous is not None:
                 control = modes[0]
-                reference = previous["targets"][name]["rounds"][0][control]["edits"]
+                prior = previous["targets"][name]
+                if (
+                    args.compare_prefix
+                    and encoded_labels[control] != prior["encoded_labels"][control]
+                ):
+                    raise ValueError("tail-only payload widths differ from the archive")
+                reference = prior["rounds"][0][control]["edits"]
                 counts = [entry[1:] for entry in reference]
                 if any([entry[1:] for entry in r[control]["edits"]] != counts for r in rounds):
                     raise ValueError(f"{control} control disagrees with archived step counts")
             records[name] = {
                 **({"history_samples": profiles} if args.compare_history else {}),
-                **({"encoded_labels": encoded_labels} if args.compare_tail else {}),
+                **({"encoded_labels": encoded_labels} if compare_trimming else {}),
                 "seed_steps": len(session.proof_tokens),
                 "edits": edits,
                 "expected": expected,
@@ -310,7 +329,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
             if args.compare_history
             else {}
         ),
-        **({"history_size": 8, "release_mode": "trim-8"} if args.compare_tail else {}),
+        **({"history_size": 8, "release_mode": profile_modes[-1]} if compare_trimming else {}),
         "targets": records,
         "release": release,
         "seed_sha256": digest(args.seed.read_bytes()),
@@ -339,7 +358,14 @@ if __name__ == "__main__":
         action="store_true",
         help="compare eight ranges with and without restored-tail trimming",
     )
-    parser.add_argument("--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8"))
+    comparisons.add_argument(
+        "--compare-prefix",
+        action="store_true",
+        help="compare tail-only and tail-plus-prefix trimming with eight checkpoint ranges",
+    )
+    parser.add_argument(
+        "--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8", "trim-both-8")
+    )
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
     parser.add_argument("--fd", type=int)
