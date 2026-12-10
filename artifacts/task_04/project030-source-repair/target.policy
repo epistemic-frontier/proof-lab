@@ -1,0 +1,11 @@
+$( Task 04 claim ledger: HAT-FACT-A-UNKNOWN, HAT-FACT-B-NOT-KNOW-WHITE,
+   HAT-BRIDGE imply HAT-CONCLUSION-NOT-BLACK. $)
+$c wff |- ( ) -> -. $.
+$v a b c $.
+fa $f wff a $.
+fb $f wff b $.
+fc $f wff c $.
+${ alice $e |- a $.
+   bob $e |- -. c $.
+   bridge $e |- ( a -> ( b -> c ) ) $.
+   five_hat_conclusion $a |- -. b $. $}

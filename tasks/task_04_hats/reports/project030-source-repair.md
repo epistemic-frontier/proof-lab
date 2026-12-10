@@ -87,3 +87,44 @@ as the first operand and running the package command again produced the
 original 996,874 bytes. Both mmverify and knife accepted the repaired package.
 
 [Diagnostic and repair record](../../../artifacts/task_04/project030-source-repair/diagnostic.json)
+
+## Target frame and dependency audit
+
+The audit reads the repaired bytes from the source experiment and the
+package's 58-frame regression policy from the locked Task 06 control.
+It pins both inputs by digest. The Task 04 export policy independently spells
+out the three ordered essential premises and the conclusion from the claim
+ledger. A separate proposed basis specifies the complete canonical frames of
+the six permitted propositional assertions, including the two syntax
+constructors. The audit compares these six frames with the package policy
+and forbids the target from reaching any of the remaining 52 axioms.
+
+The target directly calls `ax-mp`, `con3`, `wi` and `wn`. Its closure contains
+27 theorems including the target. The only reachable axioms are `ax-1`,
+`ax-2`, `ax-3`, `ax-mp`, `wi` and `wn`. The workspace verified the repaired
+996,874 bytes with mmverify and knife and reproduced the artifact digest on
+its no-edit cold path. The preceding source repair provides the separate
+Python rebuild evidence.
+
+| Control | Observed outcome |
+| --- | --- |
+| Add an unused fourth essential premise to the emitted target | Both verifiers accept the proof. The export audit rejects the changed theorem frame. |
+| Exclude `ax-3` from the target basis | The dependency audit rejects the path `five_hat_conclusion → con3 → con3d → con1d → con4d → con4 → ax-3`. |
+
+To replay, use the ProofScaffold interpreter pinned in the structured diagnostic
+experiment. Set `LAB` to this report's checkout, `REPAIRED` to the rebuilt
+package file, `CONTROL` to the Task 06 control directory containing
+`axioms.policy`, and `RUN` to a fresh directory. The script retains the
+negative-control file locally and compares the new closure with the archive.
+
+```sh
+"$SCAFFOLD/.venv/bin/python" "$LAB/artifacts/task_04/project030-source-repair/release_audit.py" \
+  "$REPAIRED" "$CONTROL/axioms.policy" "$KNIFE" "$RUN"
+```
+
+The full package policy is a regression fixture derived from the pinned reference
+build. Independent governance approval of the proposed manifests remains open.
+The epistemic bridge remains an essential premise, with its semantic evidence in
+Task 05.
+
+[Target policies, verification receipt and closure](../../../artifacts/task_04/project030-source-repair)
