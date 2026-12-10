@@ -3,11 +3,17 @@
 import argparse
 import hashlib
 import json
+import subprocess
+import sys
+from dataclasses import replace
 from itertools import pairwise
 from pathlib import Path
 
+from skfd.driver.replay import ReplaySource, diagnose_compressed
 from skfd.proof.session import Diagnostic
-from skfd.proof.workspace import ProofWorkspace
+from skfd.proof.slice import Contract, TheoremSlice
+from skfd.proof.workspace import ProofWorkspace, _normal_source
+from skfd.verifier import VerificationFailure
 from skfd.verifier.axiom_audit import _Frames, _frames, iter_mm_tokens
 
 
@@ -50,8 +56,89 @@ def assertion_frames(data: bytes, edges: dict[str, frozenset[str]] | None = None
     return _frames(text, policy=False, export_labels=labels, edges=edges)
 
 
+def check_failed_release(normal: bytes, packed: bytes, knife: Path, output: Path) -> None:
+    target = "dc_payer_bijection_table"
+    env = TheoremSlice.from_verified(
+        normal, target, verified_sha256=hashlib.sha256(normal).hexdigest()
+    )
+    mandatory = Contract.from_active(
+        tuple(env.hypotheses.values()), env.conclusion, env.variables, env.disjoint
+    ).hypotheses
+    extra = mandatory[0].label  # Metamath compressed instruction A.
+    start = packed.index(b"\n" + target.encode() + b" $p ")
+    end = packed.index(b"\n$.\n", start)
+    damaged = packed[:end] + b"\n  A" + packed[end:]
+    digest = hashlib.sha256(damaged).hexdigest()
+    path = output / "damaged.compressed.mm"
+    path.write_bytes(damaged)
+    source = _normal_source(normal, target)
+    results = []
+    for verifier, command in (
+        ("mmverify", [sys.executable, "-m", "skfd.verifier.mmverify"]),
+        ("knife", [str(knife), "--verify"]),
+    ):
+        result = subprocess.run([*command, str(path)], capture_output=True, text=True, timeout=60)
+        assert result.returncode > 0
+        log = result.stdout + result.stderr
+        (output / f"{verifier}-rejection.txt").write_text(log)
+        failure = VerificationFailure("rejected control", result.returncode, log)
+        for expected in ("encoding", "proof"):
+            selected = (
+                source if expected == "encoding" else replace(source, proof=(*source.proof, extra))
+            )
+            requests = []
+
+            def lookup(label: str) -> ReplaySource:
+                requests.append(label)
+                assert label == target
+                return selected
+
+            report = diagnose_compressed(
+                path, failure, command, lookup, evidence_dir=output / verifier / expected
+            )
+            assert (report.kind, report.theorem, requests) == (expected, target, [target]), report
+            assert report.sha256 == digest and Path(report.evidence).read_bytes() == damaged
+            local = Path(report.evidence).with_name("normal.dev.mm").read_bytes()
+            assert local.count(b" $p ") == 1 and b"DEV_STUBBED" in local
+            step = report.step
+            if expected == "proof":
+                assert step and (step.code, step.offset) == (
+                    "final_stack_size",
+                    len(selected.proof),
+                )
+            else:
+                assert step is None
+            results.append(
+                {
+                    "verifier": verifier,
+                    "returncode": result.returncode,
+                    "classification": report.kind,
+                    "replay_sha256": hashlib.sha256(local).hexdigest(),
+                    "diagnostic": None
+                    if step is None
+                    else {"code": step.code, "offset": step.offset},
+                }
+            )
+    summary = {
+        "target": target,
+        "normal_steps": len(source.proof),
+        "extra_hypothesis": extra,
+        "verified_compressed_sha256": hashlib.sha256(packed).hexdigest(),
+        "rejected_sha256": digest,
+        "results": results,
+    }
+    (output / "diagnostics.json").write_text(json.dumps(summary, indent=2) + "\n")
+    archived = Path(__file__).with_name("projected") / "diagnostics.json"
+    assert summary == json.loads(archived.read_bytes())
+
+
 def replay(
-    control: Path, knife: Path, output: Path, receipts: Path, compressed: bool = False
+    control: Path,
+    knife: Path,
+    output: Path,
+    receipts: Path,
+    compressed: bool = False,
+    diagnostics: bool = False,
 ) -> None:
     seed = (control / "seed.mm").read_bytes()
     seed_frames = assertion_frames(seed)
@@ -140,6 +227,8 @@ def replay(
             expected_digest = json.loads((receipts / name).read_bytes())["artifact_sha256"]
             assert packed_digest == expected_digest
             print(name, len(packed), packed_digest)
+            if diagnostics and first == "id":
+                check_failed_release(data, packed, knife, output)
 
     (output / "emission-profile.json").write_text(
         json.dumps(profiles, indent=2, sort_keys=True) + "\n"
@@ -158,7 +247,14 @@ if __name__ == "__main__":
         action="store_true",
         help="also verify compressed release bytes and compare direct dependencies",
     )
+    parser.add_argument(
+        "--diagnostics",
+        action="store_true",
+        help="exercise failed-proof replay on the projected forward-reference release",
+    )
     args = parser.parse_args()
+    if args.diagnostics and not (args.projected and args.compressed):
+        parser.error("--diagnostics requires --projected and --compressed")
     receipts = Path(__file__).resolve().parent
     replay(
         args.control,
@@ -166,4 +262,5 @@ if __name__ == "__main__":
         args.output,
         receipts / "projected" if args.projected else receipts,
         args.compressed,
+        args.diagnostics,
     )

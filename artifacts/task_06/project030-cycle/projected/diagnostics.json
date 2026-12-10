@@ -1,0 +1,43 @@
+{
+  "target": "dc_payer_bijection_table",
+  "normal_steps": 53527,
+  "extra_hypothesis": "ws.h5607",
+  "verified_compressed_sha256": "9dffa883c69fb9b762615253bde267fddd7181b7374ed7835dc8f4dd29e7afe1",
+  "rejected_sha256": "a65968d128b6e67a5d7a47f35a22783fd73bac81c7f8a7648de915b5d396c4af",
+  "results": [
+    {
+      "verifier": "mmverify",
+      "returncode": 1,
+      "classification": "encoding",
+      "replay_sha256": "8985802ad25d38c34c1ef6afdc79bfa39cfeec4f44ff3a8f435bd7127b7d49b7",
+      "diagnostic": null
+    },
+    {
+      "verifier": "mmverify",
+      "returncode": 1,
+      "classification": "proof",
+      "replay_sha256": "95cb1280d7131d53bd6c7deb40f8add1962e6c65c3333a32a43ff00909a6efd4",
+      "diagnostic": {
+        "code": "final_stack_size",
+        "offset": 53528
+      }
+    },
+    {
+      "verifier": "knife",
+      "returncode": 1,
+      "classification": "encoding",
+      "replay_sha256": "8985802ad25d38c34c1ef6afdc79bfa39cfeec4f44ff3a8f435bd7127b7d49b7",
+      "diagnostic": null
+    },
+    {
+      "verifier": "knife",
+      "returncode": 1,
+      "classification": "proof",
+      "replay_sha256": "95cb1280d7131d53bd6c7deb40f8add1962e6c65c3333a32a43ff00909a6efd4",
+      "diagnostic": {
+        "code": "final_stack_size",
+        "offset": 53528
+      }
+    }
+  ]
+}
