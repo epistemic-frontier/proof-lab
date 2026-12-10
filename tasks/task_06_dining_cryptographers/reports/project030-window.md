@@ -872,3 +872,32 @@ both the memory held during suspension and the cost to resume checking.
 Run `python artifacts/task_06/project030-middle/retained_allocations.py SEED`
 using ProofScaffold revision `792e5e00f2a95ec3bff47e789550627955203927`.
 [Allocation sites, source lines, block counts and phase snapshots](../../../artifacts/task_06/project030-middle/retained-allocations.json)
+
+### Compact storage while waiting for continuation
+
+Both arms retain all 24 candidates for a target at the 63-step boundary.
+The default stores an edited RPN tuple for each child. The compact option
+holds the immutable parent tuple and the edit bounds and replacement
+tokens. It rebuilds the edited tuple on resume while preserving the saved
+stack and checkpoint state. Each trial fills all slots, checks overflow,
+cancels and refills them, then resumes the 24 candidates in reverse order.
+Six fresh-process pairs alternate configuration order.
+
+| Target | Worker PSS at 24 (MiB), default / compact | Resume p50 (ms), default / compact | Resume p95 (ms), default / compact |
+| --- | ---: | ---: | ---: |
+| dc_parity_table | 44.77 / 33.52 | 1.38 / 2.22 | 3.65 / 3.74 |
+| dc_payer_bijection_table | 45.76 / 33.95 | 1.09 / 1.80 | 4.03 / 4.95 |
+
+PSS is the median at the first full set of slots. Latencies cover one
+resume request through its decoded terminal response with a 2,048-step
+allowance. All 576 terminal replies matched the independently verified
+archive, including diagnostics and normalized work counters. Compact
+storage reduces memory while waiting at the cost of tuple reconstruction
+on continuation. These phase samples exclude transient allocation peaks
+during edits and resumes. The default remains suitable for latency-sensitive
+workers.
+
+Run `python artifacts/task_06/project030-middle/suspended_memory.py SEED --compare-compact`
+with ProofScaffold revision `4662438ea634d6e9e86b6566efefc2772c66dee7`
+on Linux with the pinned policies.
+[Paired PSS and resume samples](../../../artifacts/task_06/project030-middle/compact-suspension.json)

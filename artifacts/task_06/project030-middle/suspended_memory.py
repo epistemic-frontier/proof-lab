@@ -7,6 +7,7 @@ import platform
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter_ns
 from typing import Any
 
 from continuation_latency import worker
@@ -23,13 +24,22 @@ def control(proc: subprocess.Popen[bytes], action: str, token: str) -> dict[str,
 
 
 def trial(
-    task: Path, target: str, cases: list[dict[str, Any]], requests: list[bytes], retain: bool
+    task: Path,
+    target: str,
+    cases: list[dict[str, Any]],
+    requests: list[bytes],
+    retain: bool,
+    *,
+    compact: bool = False,
 ) -> dict[str, object]:
     capacity = len(cases) if retain else 0
     opts = ["--max-suspended", str(capacity), "--max-checked-steps", "63"]
     if retain:
         opts.extend(["--resume-steps", "2048"])
+    if compact:
+        opts.append("--compact-suspended")
     with worker(task, target, *opts) as proc:
+        resume_ms = []
         samples = {"ready": pss_kib(proc)}
         tokens: list[str] = []
         used: set[str] = set()
@@ -72,20 +82,37 @@ def trial(
             samples["after_refill"] = pss_kib(proc)
             replies = {}
             for i in reversed(range(len(tokens))):
+                begin = perf_counter_ns()
                 msg = control(proc, "resume", tokens[i])
+                resume_ms.append((perf_counter_ns() - begin) / 1e6)
                 msg["checked_steps"] += 63
                 msg["reused_steps"] -= 63
                 replies[i] = encode(msg)
             validate(target, cases, replies)
             samples["after_completion"] = pss_kib(proc)
-        return {"capacity": capacity, "worker_pss_kib": samples}
+        return {
+            "capacity": capacity,
+            "worker_pss_kib": samples,
+            "compact": compact,
+            "resume_ms_reverse_order": resume_ms,
+        }
 
 
-def replay(seed: Path, task: Path) -> dict[str, object]:
+def replay(seed: Path, task: Path, compare_compact: bool = False) -> dict[str, object]:
     results = {}
     for target, cases, requests in archived_requests(seed, task):
         results[target] = [
-            [trial(task, target, cases, requests, retain) for retain in order]
+            [
+                trial(
+                    task,
+                    target,
+                    cases,
+                    requests,
+                    compare_compact or arm,
+                    compact=compare_compact and arm,
+                )
+                for arm in order
+            ]
             for order in [(False, True), (True, False)] * (ROUNDS // 2)
         ]
     return {
@@ -101,6 +128,15 @@ def replay(seed: Path, task: Path) -> dict[str, object]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path)
+    parser.add_argument(
+        "--compare-compact",
+        action="store_true",
+        help="retain 24 candidates in both arms and compare tuple versus splice storage",
+    )
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
-        print(json.dumps(replay(args.seed, Path(directory) / "task.json"), indent=2))
+        print(
+            json.dumps(
+                replay(args.seed, Path(directory) / "task.json", args.compare_compact), indent=2
+            )
+        )
