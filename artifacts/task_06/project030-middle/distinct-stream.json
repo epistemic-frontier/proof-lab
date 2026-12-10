@@ -1,0 +1,1260 @@
+{
+  "seed_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "knife_sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a",
+  "python": "3.12.13",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "targets": {
+    "dc_parity_table": {
+      "window": [
+        23823,
+        34732
+      ],
+      "order": [
+        "prefix",
+        "suffix"
+      ],
+      "summary": {
+        "prefix": {
+          "batch_seconds": 0.574944358,
+          "distinct_per_second": 41.743169866883015,
+          "p50_ms": 18.8994155,
+          "p95_ms": 53.064725
+        },
+        "suffix": {
+          "batch_seconds": 0.055045963,
+          "distinct_per_second": 435.99927573253643,
+          "p50_ms": 2.0280735,
+          "p95_ms": 3.488285
+        }
+      },
+      "cases": [
+        {
+          "offset": 23823,
+          "steps": [],
+          "proof_sha256": "7f77371022ec28b45d9e4bc28f74f6b64c1599f2cddcb1e4005b0b497ded3634",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 24840,
+          "diagnostic_sha256": "dcef7d7e50471889600a95829be8152a5aaa8389a8eba8580b7898a8ab0dfe37",
+          "covered_steps": 24841,
+          "prefix": {
+            "round_trip_ms": 2.679754,
+            "checked": 1033,
+            "reused": 23808
+          },
+          "suffix": {
+            "round_trip_ms": 2.794335,
+            "checked": 1033,
+            "reused": 23808
+          }
+        },
+        {
+          "offset": 23823,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "c29d3a346474a3e92d59bc20f4e4ae5bcce0427e18115869a90739ed421cd2b5",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 53.064725,
+            "checked": 30975,
+            "reused": 23808
+          },
+          "suffix": {
+            "round_trip_ms": 2.107076,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 24841,
+          "steps": [],
+          "proof_sha256": "dd41989109d1d2c553fa0a6397f87fdc925afebccc693fc7ea9a672f85155760",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 25681,
+          "diagnostic_sha256": "3830dca6ccd26416d2f960a5ebe41d004097f80fd24770f8eb913ebb7c4dd686",
+          "covered_steps": 25682,
+          "prefix": {
+            "round_trip_ms": 2.74745,
+            "checked": 850,
+            "reused": 24832
+          },
+          "suffix": {
+            "round_trip_ms": 3.488285,
+            "checked": 850,
+            "reused": 24832
+          }
+        },
+        {
+          "offset": 24841,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "df13122f248124afda1ea297e11d0ae21f04f5c99575eaaaa77eb7a874043e66",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 55.126842,
+            "checked": 29951,
+            "reused": 24832
+          },
+          "suffix": {
+            "round_trip_ms": 1.582137,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 25682,
+          "steps": [],
+          "proof_sha256": "50867892fc191c17158649625d412d1986e21264c0f5b604206c8c925f8dac83",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 26604,
+          "diagnostic_sha256": "d9b0af3e017d3e621f5efa2d42f0ea61f389c114e5a0373ef52a52de4c035953",
+          "covered_steps": 26605,
+          "prefix": {
+            "round_trip_ms": 2.811009,
+            "checked": 941,
+            "reused": 25664
+          },
+          "suffix": {
+            "round_trip_ms": 2.494521,
+            "checked": 941,
+            "reused": 25664
+          }
+        },
+        {
+          "offset": 25682,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "e3e9b7c2362f8f625c6df7c76a5c44d83771ca615a7b64983cc5dfab08558db2",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 49.108849,
+            "checked": 29119,
+            "reused": 25664
+          },
+          "suffix": {
+            "round_trip_ms": 1.488215,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 26605,
+          "steps": [],
+          "proof_sha256": "6bcdc077ba7e266ab3bbaf73cccd61fcce5ec1fb83ff64e1bb6fb7d3921ec631",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 27576,
+          "diagnostic_sha256": "82ad510e85a37d4052687fbb9f48c62ea3b974883359d3cf45bede0ef0b5ec1b",
+          "covered_steps": 27577,
+          "prefix": {
+            "round_trip_ms": 2.936088,
+            "checked": 1017,
+            "reused": 26560
+          },
+          "suffix": {
+            "round_trip_ms": 2.607103,
+            "checked": 1017,
+            "reused": 26560
+          }
+        },
+        {
+          "offset": 26605,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "a1dddec4243166771207e93c0d20ea24cfa3a679dd3217813aa9a32acfec0eb8",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 50.587574,
+            "checked": 28223,
+            "reused": 26560
+          },
+          "suffix": {
+            "round_trip_ms": 1.637048,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 27577,
+          "steps": [],
+          "proof_sha256": "b007d351aa3e931753910c709962755fcdeee2386cfabc3998891b9a7532a561",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 28652,
+          "diagnostic_sha256": "c3131dc15f72bad096821b32245c4298ab5ecfa9b28a168b99e66a3834dbd3c7",
+          "covered_steps": 28653,
+          "prefix": {
+            "round_trip_ms": 3.08719,
+            "checked": 1133,
+            "reused": 27520
+          },
+          "suffix": {
+            "round_trip_ms": 2.834751,
+            "checked": 1133,
+            "reused": 27520
+          }
+        },
+        {
+          "offset": 27577,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "5a092f31a04b747171f64a1717c864845704dcc5c38fd91e325381bee503e73c",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 45.928116,
+            "checked": 27263,
+            "reused": 27520
+          },
+          "suffix": {
+            "round_trip_ms": 1.503505,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 28653,
+          "steps": [],
+          "proof_sha256": "bd3e6377a473bc145120894e6fecb2b8f814b0f46c546ef28a45f2f38eb38b63",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 29179,
+          "diagnostic_sha256": "5ee8459837b26c88ddf8c46ec9b79db4ed9005d93ea6ea1f1b60f85d811ce714",
+          "covered_steps": 29180,
+          "prefix": {
+            "round_trip_ms": 2.20644,
+            "checked": 572,
+            "reused": 28608
+          },
+          "suffix": {
+            "round_trip_ms": 1.867103,
+            "checked": 572,
+            "reused": 28608
+          }
+        },
+        {
+          "offset": 28653,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "93df3a057985a22f461f4fce0c945ff175ad6ca433752408f888d74192aa33da",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 44.340899,
+            "checked": 26175,
+            "reused": 28608
+          },
+          "suffix": {
+            "round_trip_ms": 1.427824,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 29180,
+          "steps": [],
+          "proof_sha256": "54eb8b7232ca147699ba0e9d2d42f691a28f4ff372e5dca5a29817f606141270",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 30375,
+          "diagnostic_sha256": "a2df0eeb97248d2b9dfb36ed4d580ccb1f6359631d747d50622544ba0a6995c7",
+          "covered_steps": 30376,
+          "prefix": {
+            "round_trip_ms": 3.311725,
+            "checked": 1256,
+            "reused": 29120
+          },
+          "suffix": {
+            "round_trip_ms": 2.98568,
+            "checked": 1256,
+            "reused": 29120
+          }
+        },
+        {
+          "offset": 29180,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "6d40bd4aae34cf39a076884be2749b923098b74237995fd82af5373d4a3a8e52",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 46.053703,
+            "checked": 25663,
+            "reused": 29120
+          },
+          "suffix": {
+            "round_trip_ms": 1.570326,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 30376,
+          "steps": [],
+          "proof_sha256": "702a5acb93884a422648d9a589654f203569eab826c04f90a1dd2588460f6ed2",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 31290,
+          "diagnostic_sha256": "160d76be1a40d3e3b7fa28d34d7b5b30f583b3f32ddcac3b85bc8bc170ca3b40",
+          "covered_steps": 31291,
+          "prefix": {
+            "round_trip_ms": 2.808829,
+            "checked": 955,
+            "reused": 30336
+          },
+          "suffix": {
+            "round_trip_ms": 2.504759,
+            "checked": 955,
+            "reused": 30336
+          }
+        },
+        {
+          "offset": 30376,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "6d34db22fdb0e69031d7abea533f4d7f53a42324a33278efab7f739eb84dd047",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 41.986579,
+            "checked": 24447,
+            "reused": 30336
+          },
+          "suffix": {
+            "round_trip_ms": 1.514787,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 31291,
+          "steps": [],
+          "proof_sha256": "19c2427fe97c0e2b5f79b8082f0224ae5decca1acc0b3d364bd2b23c6f129393",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 32382,
+          "diagnostic_sha256": "9a00b7c4e03edca652dd993ad2293c313ee468da51b77db7c45f08a42cf4c4ed",
+          "covered_steps": 32383,
+          "prefix": {
+            "round_trip_ms": 3.139152,
+            "checked": 1151,
+            "reused": 31232
+          },
+          "suffix": {
+            "round_trip_ms": 2.874505,
+            "checked": 1151,
+            "reused": 31232
+          }
+        },
+        {
+          "offset": 31291,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "9e8be2058f9cf51df44abe886d4edb26d9a04744bc440b2021b2f4038ac32780",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 40.907454,
+            "checked": 23551,
+            "reused": 31232
+          },
+          "suffix": {
+            "round_trip_ms": 1.574036,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 32383,
+          "steps": [],
+          "proof_sha256": "cb9fca1e564e7704b68325eb96a8d333a7944ad4713ef96286b448018a90424a",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 33509,
+          "diagnostic_sha256": "fd7f6196a49c7dac35fe52c14e951b2e86a2b1296058b05bcef2e6700c13e91e",
+          "covered_steps": 33510,
+          "prefix": {
+            "round_trip_ms": 3.143912,
+            "checked": 1190,
+            "reused": 32320
+          },
+          "suffix": {
+            "round_trip_ms": 4.940104,
+            "checked": 1190,
+            "reused": 32320
+          }
+        },
+        {
+          "offset": 32383,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "fefe6c1799397f193da94881fce8764fc703f5eb09a6c660b211dd1aa7372ef3",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 40.041262,
+            "checked": 22463,
+            "reused": 32320
+          },
+          "suffix": {
+            "round_trip_ms": 1.949071,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 33510,
+          "steps": [],
+          "proof_sha256": "60724793487f1d11081f9240d5c303f0bfa31f39f6c024a3f575857eb7cf2391",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 34730,
+          "diagnostic_sha256": "8833c20a4a8378ea4b0feb3264f356827e2c9c7ac9b5fe7a0f297dc491e30ecc",
+          "covered_steps": 34731,
+          "prefix": {
+            "round_trip_ms": 3.283725,
+            "checked": 1259,
+            "reused": 33472
+          },
+          "suffix": {
+            "round_trip_ms": 3.097094,
+            "checked": 1259,
+            "reused": 33472
+          }
+        },
+        {
+          "offset": 33510,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "ca11945aab071a4c02dcf2134a4bc747851ddefb337fa70a0ba2518efc574cf7",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 37.73606,
+            "checked": 21311,
+            "reused": 33472
+          },
+          "suffix": {
+            "round_trip_ms": 1.617521,
+            "checked": 64,
+            "reused": 54719
+          }
+        },
+        {
+          "offset": 34731,
+          "steps": [],
+          "proof_sha256": "b56916e29882f44e76bab877d57f30337c65ec19ed40a66c5e7a3e283c9b8ef4",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 35770,
+          "diagnostic_sha256": "fd8090318dce0ef24b2f2453dfce6fa3430dc7038d95b6874a27faa68438d6a7",
+          "covered_steps": 35771,
+          "prefix": {
+            "round_trip_ms": 3.454095,
+            "checked": 1083,
+            "reused": 34688
+          },
+          "suffix": {
+            "round_trip_ms": 2.811061,
+            "checked": 1083,
+            "reused": 34688
+          }
+        },
+        {
+          "offset": 34731,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "38c7e00cdbcb9588b29125f6723eb8d42319b69a58cc2cce63cded3e2604655e",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 54783,
+          "prefix": {
+            "round_trip_ms": 34.344736,
+            "checked": 20095,
+            "reused": 34688
+          },
+          "suffix": {
+            "round_trip_ms": 1.677487,
+            "checked": 64,
+            "reused": 54719
+          }
+        }
+      ]
+    },
+    "dc_payer_bijection_table": {
+      "window": [
+        25462,
+        32021
+      ],
+      "order": [
+        "suffix",
+        "prefix"
+      ],
+      "summary": {
+        "suffix": {
+          "batch_seconds": 0.048103354,
+          "distinct_per_second": 498.92570900565477,
+          "p50_ms": 1.6232315000000002,
+          "p95_ms": 3.442356
+        },
+        "prefix": {
+          "batch_seconds": 0.570664604,
+          "distinct_per_second": 42.05622677799726,
+          "p50_ms": 21.099733,
+          "p95_ms": 51.376594
+        }
+      },
+      "cases": [
+        {
+          "offset": 25462,
+          "steps": [],
+          "proof_sha256": "bcf5a5508bc8926d747c03e5108403abf68a1df737a1da0af0a6a2bd87d1b85a",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 25719,
+          "diagnostic_sha256": "a6c8df685f510fd2e6268af40f5cf5e4479b8b72bc5c40227c2e00385bb9b233",
+          "covered_steps": 25720,
+          "suffix": {
+            "round_trip_ms": 1.632095,
+            "checked": 312,
+            "reused": 25408
+          },
+          "prefix": {
+            "round_trip_ms": 1.539864,
+            "checked": 312,
+            "reused": 25408
+          }
+        },
+        {
+          "offset": 25462,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "04c02f2962a7808d15f8a3a6457daddede4c9fdfce5f5a7b449450bd75b280e9",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.431454,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 51.376594,
+            "checked": 28119,
+            "reused": 25408
+          }
+        },
+        {
+          "offset": 25720,
+          "steps": [],
+          "proof_sha256": "e67224176e4ebcc5a034db9dce8c75ce846ca00542219d5209bfc6291fba961b",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 26900,
+          "diagnostic_sha256": "a122d3c0a503a243d8146b30395417e310cac8aa0c61257f0306f22e57a8971e",
+          "covered_steps": 26901,
+          "suffix": {
+            "round_trip_ms": 2.97867,
+            "checked": 1237,
+            "reused": 25664
+          },
+          "prefix": {
+            "round_trip_ms": 3.303788,
+            "checked": 1237,
+            "reused": 25664
+          }
+        },
+        {
+          "offset": 25720,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "39ad8e828738ea6d2e1e2f54f5cbdd736ff259453dbdc2a83a4b41cf4662ae59",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.493344,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 48.912975,
+            "checked": 27863,
+            "reused": 25664
+          }
+        },
+        {
+          "offset": 26394,
+          "steps": [],
+          "proof_sha256": "f30623468e7ac0f56e93e49525b49fd809766c030645255e07b2e536fa6d135e",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 26899,
+          "diagnostic_sha256": "996de6f972ab7aae6976c0a42bae336a5b823fa249cac6ebe366f9fbd1a53598",
+          "covered_steps": 26900,
+          "suffix": {
+            "round_trip_ms": 1.841256,
+            "checked": 532,
+            "reused": 26368
+          },
+          "prefix": {
+            "round_trip_ms": 2.169478,
+            "checked": 532,
+            "reused": 26368
+          }
+        },
+        {
+          "offset": 26394,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "de80d8728f43167b975f9f9c602e018d2801c7193a823973f8e37c289ea70b7c",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.39075,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 46.491585,
+            "checked": 27159,
+            "reused": 26368
+          }
+        },
+        {
+          "offset": 26900,
+          "steps": [],
+          "proof_sha256": "b666b823555b2d25130ca25f0802a96c39152f1463b835cc6d5dfd6bb4e047f9",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 28429,
+          "diagnostic_sha256": "452aed91677b4ce719eeda12574b5bf4a8f5b1ded570bce41ef3df65a0794fb6",
+          "covered_steps": 28430,
+          "suffix": {
+            "round_trip_ms": 3.442356,
+            "checked": 1550,
+            "reused": 26880
+          },
+          "prefix": {
+            "round_trip_ms": 3.677827,
+            "checked": 1550,
+            "reused": 26880
+          }
+        },
+        {
+          "offset": 26900,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "f8bc430a980e4aa947fc1720917d3545f358fdbc6008a2eec160032c133275c0",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.52292,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 51.05548,
+            "checked": 26647,
+            "reused": 26880
+          }
+        },
+        {
+          "offset": 27873,
+          "steps": [],
+          "proof_sha256": "900cee14216050cee9aa95fc818b8545630b2766455ad35afd5ad37be722737d",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 28428,
+          "diagnostic_sha256": "38abbd170c9a05fbcde31d5d5d1540f217f0580269f9de08fe671cc4e2b10374",
+          "covered_steps": 28429,
+          "suffix": {
+            "round_trip_ms": 2.311323,
+            "checked": 589,
+            "reused": 27840
+          },
+          "prefix": {
+            "round_trip_ms": 2.609527,
+            "checked": 589,
+            "reused": 27840
+          }
+        },
+        {
+          "offset": 27873,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "2db0716ed552fd1ca2e86ff1fd65799914417c00bbae83ca166b1e1b46bfe46f",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.867137,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 44.207256,
+            "checked": 25687,
+            "reused": 27840
+          }
+        },
+        {
+          "offset": 28429,
+          "steps": [],
+          "proof_sha256": "196ccc597998454fc4eb7b446e57cd20ec24e7a3ede31ad34b4c493405af9cef",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 29399,
+          "diagnostic_sha256": "ff52d77b255edab58074b1a30725be8e2e79f4e277af3d8da261ff60c0854446",
+          "covered_steps": 29400,
+          "suffix": {
+            "round_trip_ms": 3.51912,
+            "checked": 984,
+            "reused": 28416
+          },
+          "prefix": {
+            "round_trip_ms": 2.803615,
+            "checked": 984,
+            "reused": 28416
+          }
+        },
+        {
+          "offset": 28429,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "3f61c1d6d212ea9dc99ee08c1fe26ca66c95c0f47535211ed0a296fbcc181068",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.597741,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 43.044111,
+            "checked": 25111,
+            "reused": 28416
+          }
+        },
+        {
+          "offset": 29193,
+          "steps": [],
+          "proof_sha256": "a98f51fc160076b584aed4e8d1e837929f844a3d9e8629ecff1f69ac656e0539",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 29398,
+          "diagnostic_sha256": "452dfc41bad8f4f2ffda5ecbfb236b633c1952f4ee54aa5fe854a4cde8059e30",
+          "covered_steps": 29399,
+          "suffix": {
+            "round_trip_ms": 1.351143,
+            "checked": 215,
+            "reused": 29184
+          },
+          "prefix": {
+            "round_trip_ms": 1.601437,
+            "checked": 215,
+            "reused": 29184
+          }
+        },
+        {
+          "offset": 29193,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "b76266d565fb81f1e9eee34d96e9639773ac3e81b0b95dec7831c0f8127baea4",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.281389,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 43.091183,
+            "checked": 24343,
+            "reused": 29184
+          }
+        },
+        {
+          "offset": 29399,
+          "steps": [],
+          "proof_sha256": "1f41fc4c44003c09906104b85b58121d7561b5f0a59835b1d8b640ebd5b500de",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 30541,
+          "diagnostic_sha256": "ca97d8bacefd0879417c3da36c8c2c763184c2a9610d87b59135d02f0a9a22ab",
+          "covered_steps": 30542,
+          "suffix": {
+            "round_trip_ms": 2.790397,
+            "checked": 1166,
+            "reused": 29376
+          },
+          "prefix": {
+            "round_trip_ms": 4.002063,
+            "checked": 1166,
+            "reused": 29376
+          }
+        },
+        {
+          "offset": 29399,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "c17f3b3b633354eb31b3cc4a37253de8c911c90755abd0b7844c60f397f1368d",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.47781,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 52.660511,
+            "checked": 24151,
+            "reused": 29376
+          }
+        },
+        {
+          "offset": 30283,
+          "steps": [],
+          "proof_sha256": "b50e40b7e8194e674320b391a1e56cac649be776fac192305a9e058db215a576",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 30540,
+          "diagnostic_sha256": "ba69f80a028cee0d11c1b47b03c342b893371cabd79cf036315a84ae5f97c5ea",
+          "covered_steps": 30541,
+          "suffix": {
+            "round_trip_ms": 1.373071,
+            "checked": 269,
+            "reused": 30272
+          },
+          "prefix": {
+            "round_trip_ms": 1.703713,
+            "checked": 269,
+            "reused": 30272
+          }
+        },
+        {
+          "offset": 30283,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "93d307a0cf06d6bec7a4f7558c577bec4f59c594f248115e0261f213a38048b2",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.306399,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 40.271109,
+            "checked": 23255,
+            "reused": 30272
+          }
+        },
+        {
+          "offset": 30541,
+          "steps": [],
+          "proof_sha256": "c7424c580549c67927e0cdc27497f5ab816b4be7b57a652e3792dfaf6c83f380",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 32020,
+          "diagnostic_sha256": "067954942267df274f74d56854f7b5ec60b9c112a7056c7af0a904ced0802a38",
+          "covered_steps": 32021,
+          "suffix": {
+            "round_trip_ms": 3.306575,
+            "checked": 1493,
+            "reused": 30528
+          },
+          "prefix": {
+            "round_trip_ms": 3.57079,
+            "checked": 1493,
+            "reused": 30528
+          }
+        },
+        {
+          "offset": 30541,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "ec76781a40354fd512136f5472f701c88f9bcfb41348cf7d648847bb2e9e7227",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.793399,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 40.278705,
+            "checked": 22999,
+            "reused": 30528
+          }
+        },
+        {
+          "offset": 31514,
+          "steps": [],
+          "proof_sha256": "e598f9b23a9aaf105bda8f38da9ee585b1b20a6939f8479a9ed24066ad649429",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 32019,
+          "diagnostic_sha256": "742197f03384216df81f72ea730b7665801117c2f2623428a2dd4d65de01137a",
+          "covered_steps": 32020,
+          "suffix": {
+            "round_trip_ms": 2.04963,
+            "checked": 532,
+            "reused": 31488
+          },
+          "prefix": {
+            "round_trip_ms": 2.139011,
+            "checked": 532,
+            "reused": 31488
+          }
+        },
+        {
+          "offset": 31514,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "30fb08eb64010a740d2f4bb2f7ecb9e6365a0f2c329425be7315c8b2e7e302b0",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.501116,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 38.599864,
+            "checked": 22039,
+            "reused": 31488
+          }
+        },
+        {
+          "offset": 32020,
+          "steps": [],
+          "proof_sha256": "a5f1ea57ba28a59d4e638a25f652613710562d250e9a44d7ac19fa42d4b0fc22",
+          "status": "rejected",
+          "verifier_codes": {
+            "mmverify": 1,
+            "knife": 1
+          },
+          "error_code": "floating_type",
+          "error_offset": 33251,
+          "diagnostic_sha256": "4678329457a18c325b2da1c757b9a5e79480bc10fc0baf5209ae1187559f32e6",
+          "covered_steps": 33252,
+          "suffix": {
+            "round_trip_ms": 3.137009,
+            "checked": 1252,
+            "reused": 32000
+          },
+          "prefix": {
+            "round_trip_ms": 3.251032,
+            "checked": 1252,
+            "reused": 32000
+          }
+        },
+        {
+          "offset": 32020,
+          "steps": [
+            "pm3.2i0"
+          ],
+          "proof_sha256": "2b9aba19fdf7e612d42839f9d31db005786f402c99f3f6830c39f98b3a683d93",
+          "status": "accepted_locally",
+          "verifier_codes": {
+            "mmverify": 0,
+            "knife": 0
+          },
+          "error_code": null,
+          "error_offset": null,
+          "diagnostic_sha256": null,
+          "covered_steps": 53527,
+          "suffix": {
+            "round_trip_ms": 1.614368,
+            "checked": 64,
+            "reused": 53463
+          },
+          "prefix": {
+            "round_trip_ms": 38.197403,
+            "checked": 21527,
+            "reused": 32000
+          }
+        }
+      ]
+    }
+  }
+}
