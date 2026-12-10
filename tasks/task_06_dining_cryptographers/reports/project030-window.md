@@ -35,3 +35,29 @@ approval of policies and its separate epistemic evidence retain their own
 admission paths. Wall times and executable hashes are host-specific.
 
 [Inputs, exact replies, measurements and verification records](../../../artifacts/task_06/project030-window) · [Pinned replay implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/e05cec07d6648426ef84eafe91591268d9ba7a8a/benchmarks/project030/task06_handoff.py)
+
+## Middle edit control
+
+With the same seed and verifier versions, pass `--position middle` to the
+updated replay implementation. Use a fresh output directory. Each worker
+edits the single `pm3.2i` occurrence closest to the midpoint of its proof.
+
+| Target | Edit offset | First error offset | Prefix steps replayed | Steps from deletion through error | Steps for successful replacement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | 27,577 | 28,652 | 57 | 1,076 | 27,263 |
+| dc_payer_bijection_table | 26,900 | 28,429 | 20 | 1,530 | 26,647 |
+
+Offsets are zero-based. In both cases the first failure occurred when a later
+`pm3.2i` expected `wff` and received `|-`. A fresh full local check returned
+the same diagnostic, and mmverify and knife each rejected the corresponding
+deleted monolith. The successful replies remained 371 and 380 compact bytes.
+They changed one instruction while the checker replayed the remainder of
+each proof. Five warm samples per outcome gave median rejection times of
+5.72 / 3.87 ms and acceptance times of 102.81 / 52.40 ms on this run.
+
+Both tools verified the integrated replacements, and the cold rebuild produced
+the same SHA-256, `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+This run uses scripted workers in sequence and the pinned control's regression
+policies.
+
+[Middle run evidence](../../../artifacts/task_06/project030-middle) · [Replay implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/6d572e1ad4ac48e02ea608c7c85c424854afc8f5/benchmarks/project030/task06_handoff.py)
