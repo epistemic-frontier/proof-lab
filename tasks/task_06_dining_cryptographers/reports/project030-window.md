@@ -1181,3 +1181,30 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Per-edit encoded lengths, checked steps, timings, memory samples and verification record](../../../artifacts/task_06/project030-middle/restored-tail.json)
+
+### Trimming a restored prefix before integer encoding
+
+The last revision of each Task 06 trajectory restores the seed everywhere except at the designated repair. The prior tail-only worker still passed several thousand labels to Rust for this revision. Both arms in this comparison use tail trimming, the same eight-range history and the same Rust binary. The new arm also compares the leading replacement labels with the corresponding seed interval and advances the splice start over exact matches. The original edit coordinates still drive checkpoint invalidation. [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/b5b25a204a9f401b42bd8085cd1593ad8bbde2b0/benchmarks/project030/native)
+
+| Target | Trimming | Final encoded labels | Final checked steps | Final round trip (ms) | Encoded labels over 35 edits | All 35 round trips (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | tail only | 3,755 | 64 | 0.705 | 186,800 | 37.48 |
+| dc_parity_table | tail + prefix | 1 | 64 | 0.374 | 183,046 | 36.39 |
+| dc_payer_bijection_table | tail only | 1,439 | 64 | 0.419 | 111,141 | 26.28 |
+| dc_payer_bijection_table | tail + prefix | 1 | 64 | 0.313 | 109,703 | 27.51 |
+
+Twelve fresh-worker pairs per target alternate which arm runs first. Each timing column reports the median across the twelve runs of that arm. The timer covers the JSON request and response, splice composition and scanning, Python-to-Rust encoding, replay and the graph check. Widths are the actual numbers of integer labels supplied to the kernel, collected from a separate untimed replay. That replay also materializes every cumulative proof and compares it with the cold reference. Startup, commit and release verification occur outside the timer.
+
+Only revision 35 had a different payload width. The two arms checked and reused the same number of RPN steps on every revision. The final round trip was faster with prefix trimming in all twelve pairs on both theorems. The median within-pair saving was 0.325 ms on parity and 0.114 ms on payer. The complete trajectory was faster in seven of twelve pairs on parity and three of twelve on payer. These measurements support a local latency benefit when a long prefix has been restored. They give no consistent overall speedup on this workload. They include all effects of the adapter option, including the extra prefix comparison and smaller encoded list.
+
+All 1,680 timed responses matched cold Python replay on revision, verdict and diagnostic. The tail-only control reproduced the archived widths and work counts. Every worker committed the expected proof hash. The two tail-plus-prefix commits reproduced the archived edit digest, audit and cold rebuild. Both mmverify and knife accepted the 993,150-byte artifact with SHA-256 `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+
+Build the locked extension at the implementation revision above. Run from the Proof Lab checkout on Linux with the pinned Task 06 seed and adjacent policies.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/revision_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --compare-prefix
+```
+
+[Per-revision widths, counters, timings, RSS samples and release receipt](../../../artifacts/task_06/project030-middle/restored-prefix.json)
