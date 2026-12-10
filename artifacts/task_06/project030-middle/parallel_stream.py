@@ -6,7 +6,7 @@ import os
 import platform
 import subprocess
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from functools import partial
@@ -142,9 +142,9 @@ def trial(
     }
 
 
-def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
-    if batches < 1:
-        raise ValueError("expected a positive number of batches")
+def archived_requests(
+    seed: Path, task_path: Path
+) -> Iterator[tuple[str, list[dict[str, Any]], list[bytes]]]:
     archive = json.loads((ARCHIVE / "distinct-stream.json").read_bytes())
     manifest = json.loads((ARCHIVE / "task.json").read_bytes())
     if digest(seed.read_bytes()) != archive["seed_sha256"]:
@@ -160,7 +160,6 @@ def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
         manifest["proof_windows"][target] = record["window"]
     task_path.write_bytes(encode(manifest))
     handoff = Handoff.load(task_path)
-    output = {}
     for target, record in archive["targets"].items():
         template = handoff.packet(target)["response_template"]
         proof = handoff.workspace.session(target).proof_tokens
@@ -178,6 +177,14 @@ def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
                 encode(template | {"replace_steps": {"start": i, "stop": i + 1, "steps": steps}})
                 + b"\n"
             )
+        yield target, cases, requests
+
+
+def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
+    if batches < 1:
+        raise ValueError("expected a positive number of batches")
+    output = {}
+    for target, cases, requests in archived_requests(seed, task_path):
         trials = []
         for iteration in range(ROUNDS):
             for count in (1, 2) if iteration % 2 == 0 else (2, 1):
@@ -187,7 +194,7 @@ def replay(seed: Path, task_path: Path, batches: int = 1) -> dict[str, object]:
                 trials.append(metrics)
         output[target] = trials
     return {
-        "seed_sha256": archive["seed_sha256"],
+        "seed_sha256": digest(seed.read_bytes()),
         "archive_sha256": digest((ARCHIVE / "distinct-stream.json").read_bytes()),
         "allowed_cpus": sorted(os.sched_getaffinity(0)),
         "platform": platform.platform(),

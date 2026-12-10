@@ -676,3 +676,34 @@ Reproduce the experiment with the preceding Linux replay command and
 `--batches 96`. The observations apply to the recorded two-CPU affinity
 and candidate mix. They do not establish a general pool-size threshold.
 [Per-round cumulative times and memory samples](../../../artifacts/task_06/project030-middle/sustained-stream.json)
+
+### Step budgets at the resident worker interface
+
+Both Task 06 targets replay their 24 distinct edits in suffix-reuse mode.
+Each stream receives a fixed per-submission ceiling. For a candidate that
+stops, the checker must return the exact count and the next zero-based
+offset in the edited proof. The driver retries each incomplete submission
+from the pinned seed in an uncapped process.
+
+| RPN step ceiling | Accepted | Rejected with diagnostic | Incomplete and retried |
+| ---: | ---: | ---: | ---: |
+| 63 | 0 | 0 | 48 |
+| 64 | 24 | 0 | 24 |
+| 1,024 | 24 | 12 | 12 |
+
+Every repair reached a matching suffix checkpoint on its 64th step.
+Deletion errors surfaced later. Across the three ceilings, all 84 retries
+and all 60 completed first attempts reproduced the previously verified
+candidate verdicts, diagnostic digests and checked/reused counters. The
+driver also checked each reported stopping offset against the archived
+starting checkpoint plus the step allowance.
+
+The limit bounds executed RPN steps. Parsing and validating a packet,
+preparing its edit, and establishing the initial seed checkpoints still
+take time outside the allowance. Retrying starts a new child and can repeat
+work. A step-limit response carries no local verdict.
+
+Run `python artifacts/task_06/project030-middle/stream_budget.py SEED`
+with ProofScaffold revision `2c4b6a120d60e830abe78fe2d4d6cbbf0f776d75`
+and the same pinned policies. [Counts and offsets](../../../artifacts/task_06/project030-middle/stream-budget.json) ·
+[Independent verifier results for the candidate corpus](../../../artifacts/task_06/project030-middle/distinct-stream.json)
