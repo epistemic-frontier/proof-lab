@@ -603,3 +603,40 @@ in the pinned ProofScaffold environment. Place the archived regression
 policies beside the seed. The replay checks their digests before dispatching
 the candidates.
 [Candidate digests, diagnostics, timings and verifier outcomes](../../../artifacts/task_06/project030-middle/distinct-stream.json)
+
+### One or two resident worker processes
+
+Each trial replays the same 24 distinct candidates for one theorem. Both
+configurations enable suffix reuse. The two-process variant assigns whole
+deletion/repair pairs to alternating workers, keeping both work queues
+balanced by verdict. The driver uses one I/O thread per worker and measures
+wall time until all replies arrive. Six paired rounds alternate which
+configuration starts first. Every trial starts fresh processes and warms
+each with a request before timing the candidate batch.
+
+| Target | Workers | Warm candidates/s | Workers' total PSS after batch (MiB) | Startup to ready (ms) | Startup + warm batch (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parity | 1 | 437.1 | 32.2 | 519 | 573 |
+| Parity | 2 | 488.3 | 61.5 | 940 | 991 |
+| Payer | 1 | 467.4 | 32.7 | 515 | 574 |
+| Payer | 2 | 551.5 | 62.5 | 935 | 978 |
+
+Values are medians over six trials per configuration. Startup plus warm
+batch sums those two intervals within each trial, excluding memory sampling
+and teardown. PSS is sampled from Linux smaps_rollup before and after each
+batch and excludes the driver. The process affinity mask allowed two CPUs.
+
+Across 576 replies, the target, verdict, diagnostic digest, checked steps
+and reused steps matched the independently verified candidate archive.
+On this host two processes improved warmed throughput by 12% and 18%
+respectively. For a fresh batch of this size the extra startup time exceeded
+the saved checking time. The measurements support retaining one process as
+the initial configuration for these short runs. Longer-lived pools or other
+CPU allocations need their own measurements.
+
+Run `python artifacts/task_06/project030-middle/parallel_stream.py SEED` on
+Linux with the same interpreter, seed, policies and ProofScaffold revision
+as the distinct-candidate experiment above. The script reuses its per-proof
+hashes and verifier verdicts. No new proofs are admitted by this replay.
+[Timing and PSS samples](../../../artifacts/task_06/project030-middle/parallel-stream.json) ·
+[Verified candidates](../../../artifacts/task_06/project030-middle/distinct-stream.json)
