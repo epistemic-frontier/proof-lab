@@ -484,3 +484,31 @@ Repeat the paired benchmark command above with this revision of
 `compare.py`. Raw samples list each trial's fork, edit and check times in
 the order named by `phase_columns`.
 [Phase timings](../../../artifacts/task_06/project030-prefix/edit-phases.json)
+
+### Reusing a closed suffix after stack convergence
+
+The optional S mode checks the edited proof from the last valid prefix.
+For an equal-width edit it may stop replay at a checkpoint beyond the edit
+when the complete stack and open-hole state match the closed parent proof.
+The remaining tokens occupy the original offsets in the same session.
+
+| Accepted middle edit | C checked steps | S checked steps | C p50 / p95 (ms) | S p50 / p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Parity | 27,263 | 64 | 44.95 / 47.33 | 1.29 / 1.77 |
+| Payer | 26,647 | 64 | 43.58 / 79.66 | 1.42 / 1.85 |
+
+All three modes reached identical verdicts and diagnostics on the eight
+cases. The four deletion controls and both successful final-token edits
+checked the same number of steps in C and S. Time differences for these
+controls include run variability. Each mode ran 20 trials per case with
+rotating execution order. Timings cover warmed local feedback on one host.
+Both S middle edits were also committed to a single workspace and verified
+with mmverify and knife. The resulting receipt, including the cold rebuild
+digest, was byte-identical to the archived middle run.
+
+Use the paired benchmark command above with `--compare-suffix` and
+ProofScaffold revision `8263e40` to run B (full check), C (prefix reuse)
+and S (prefix plus suffix reuse).
+[All samples](../../../artifacts/task_06/project030-prefix/converged-suffix.json) ·
+[Release receipt](../../../artifacts/task_06/project030-middle/verification.json) ·
+[ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/68)

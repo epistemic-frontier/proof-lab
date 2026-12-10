@@ -18,10 +18,11 @@ ARCHIVES = Path(__file__).resolve().parents[1]
 TRIALS = 20
 
 
-def compare(seed: Path) -> dict[str, object]:
+def compare(seed: Path, *, compare_suffix: bool = False) -> dict[str, object]:
     data = seed.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     results = []
+    modes = ("B", "C", "S") if compare_suffix else ("B", "C")
     for position, archive_name in (
         ("middle", "project030-middle"),
         ("suffix", "project030-window"),
@@ -47,21 +48,23 @@ def compare(seed: Path) -> dict[str, object]:
             session = workspace.session(target)
             parents = {
                 mode: session.start_attempt(
-                    reuse_prefix=mode == "C", expected_proof_hash=reply["proof_hash"]
+                    reuse_prefix=mode != "B", expected_proof_hash=reply["proof_hash"],
+                    **({"reuse_suffix": True} if mode == "S" else {}),
                 )
-                for mode in ("B", "C")
+                for mode in modes
             }
             for parent in parents.values():
                 if parent.check().status != "accepted_locally":
                     raise ValueError("seed rejected")
 
             for edit, steps in (("delete", ()), ("replace", tuple(patch["steps"]))):
-                times: dict[str, list[float]] = {"B": [], "C": []}
-                phases: dict[str, list[tuple[float, float, float]]] = {"B": [], "C": []}
+                times: dict[str, list[float]] = {mode: [] for mode in modes}
+                phases: dict[str, list[tuple[float, float, float]]] = {mode: [] for mode in modes}
                 work: dict[str, tuple[int, int]] = {}
                 reference = None
                 for trial in range(TRIALS):
-                    for mode in ("B", "C") if trial % 2 == 0 else ("C", "B"):
+                    rotate = trial % len(modes)
+                    for mode in modes[rotate:] + modes[:rotate]:
                         begin = perf_counter_ns()
                         child = parents[mode].fork(revision=0)
                         forked = perf_counter_ns()
@@ -90,7 +93,7 @@ def compare(seed: Path) -> dict[str, object]:
                 if (
                     work["B"][0] != 0
                     or not (0 < work["C"][0] <= start)
-                    or sum(work["B"]) != sum(work["C"])
+                    or any(sum(counts) != sum(work["B"]) for counts in work.values())
                 ):
                     raise ValueError("checkpoint runs must reach the same stopping point")
                 diagnostic = None
@@ -144,5 +147,6 @@ def compare(seed: Path) -> dict[str, object]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path)
+    parser.add_argument("--compare-suffix", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(compare(args.seed), indent=2))
+    print(json.dumps(compare(args.seed, compare_suffix=args.compare_suffix), indent=2))
