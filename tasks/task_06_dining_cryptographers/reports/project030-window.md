@@ -901,3 +901,24 @@ Run `python artifacts/task_06/project030-middle/suspended_memory.py SEED --compa
 with ProofScaffold revision `4662438ea634d6e9e86b6566efefc2772c66dee7`
 on Linux with the pinned policies.
 [Paired PSS and resume samples](../../../artifacts/task_06/project030-middle/compact-suspension.json)
+
+### Worker RSS peaks during editing and resumption
+
+Each of six pairs per target used fresh workers and alternated the arm order. The edit window starts after warmup and covers 24 edit-and-suspend requests. After cancellation and refill, the resume window covers the 24 continuations in reverse order. Each arm matched the archived verdicts, diagnostics and normalized step counts (576 terminal replies overall).
+
+| Target | Edit and suspend (MiB), default / compact | Resume to completion (MiB), default / compact |
+| --- | ---: | ---: |
+| dc_parity_table | 51.52 / 40.07 | 51.54 / 40.17 |
+| dc_payer_bijection_table | 52.30 / 40.51 | 52.97 / 40.53 |
+
+Cells show medians of per-worker phase peaks. Immediately before each window the coordinator resets the Linux RSS high-water mark via `/proc/PID/clear_refs` (5). It takes the maximum of opening VmRSS, closing VmHWM and closing VmRSS. Raw counters are retained because Linux RSS accounting is approximate and the closing high-water reading can fall below the opening RSS. RSS counts resident shared pages in full. The earlier suspended-slot table reports PSS. These phase-level measurements exclude startup and cannot resolve the size or lifetime of an individual tuple allocation.
+
+On these two retained queues, compact storage lowered the observed worker RSS peak in both windows. The earlier paired latency experiment quantifies the additional time spent resuming compact candidates.
+
+Reproduce on Linux with ProofScaffold `30c42426e2448ab85be9e086c3c05636515b8a87` and the pinned seed and policies:
+
+```sh
+python artifacts/task_06/project030-middle/suspended_memory.py SEED --compare-compact --phase-peaks
+```
+
+[Raw paired phase measurements](../../../artifacts/task_06/project030-middle/phase-rss.json)
