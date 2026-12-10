@@ -59,3 +59,31 @@ independent verification of the repaired propositional theorem. A structured
 author-step diagnostic and a Proof Lab release record with independently
 approved axiom and export manifests remain separate acceptance items.
 Task 04's existing epistemic bridge assumption applies throughout.
+
+## Structured diagnostic at the author call
+
+Repeating the same invalid edit with ProofScaffold
+`a74fd10f3da31999c83e21ed1c4aa88b8a72c14a` produced the same JSON diagnostic
+through the package and standalone script entry points. Both commands returned
+failure. The diagnostic identifies proof `five_hat_conclusion`, step `s4`,
+rule `mp`, and ordered operands `hats.1` and `s3`. The source location is line
+33 of `five_hat_conclusion.py`, where the author calls `proof.mp`. The
+underlying message reports an antecedent mismatch. These fields are available
+before a Metamath proof is emitted.
+
+Use the pinned Lab revision and the source mutation from the baseline above.
+With the mutated checkout as the working directory, run both commands before
+restoring the original operand:
+
+```sh
+export PYTHONPATH="$PWD/src:$SCAFFOLD/src"
+.venv/bin/python -m skfd.cli verify proof-lab --level 1 --coverage declared
+.venv/bin/python -m skfd.cli verify src/proof_lab/tasks/task_04_hats/proofs/five_hat_conclusion.py
+```
+
+Read the stderr JSON line with error code `E_PROOF_RULE_SHAPE`. The archived
+record expresses its file path relative to the checkout. Restoring `hats.2`
+as the first operand and running the package command again produced the
+original 996,874 bytes. Both mmverify and knife accepted the repaired package.
+
+[Diagnostic and repair record](../../../artifacts/task_04/project030-source-repair/diagnostic.json)
