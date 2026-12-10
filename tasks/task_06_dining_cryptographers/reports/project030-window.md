@@ -218,3 +218,30 @@ scope counts include their complete lines and terminating newlines. These
 counts describe the pinned emitter's normal text layout.
 
 [Machine-readable byte counts and artifact hashes](../../../artifacts/task_06/project030-cycle/emission-profile.json)
+
+### Projected delayed frames
+
+The candidate emitter restores the variables needed by the conclusion, every
+active essential premise and any floating hypothesis referenced by the edited
+proof. It preserves the active disjointness pairs among these variables. A
+ProofScaffold regression covers a proof-only dummy variable and its required
+disjointness pair.
+
+| Task 06 normal artifact | Original bytes | Projected bytes | RPN steps |
+| --- | ---: | ---: | ---: |
+| Earlier calls later | 4,488,122 | 1,560,078 | 180,601 |
+| Later calls earlier | 993,198 | 993,198 | 180,601 |
+
+For the forward reference, floating declarations fell from 90,951 to 5,699.
+The artifact shrank by 2,928,044 bytes (65.2%). The reverse-direction
+control reproduced its original SHA-256. In both cases the replay compared all
+1,863 theorem frames and all 58 axiom frames with the verified seed, reproduced
+the cold-build digest and verified the released bytes with mmverify and knife.
+
+To reproduce, use the replay command above with ProofScaffold at
+`cae810e297af6307f4f86252133b76df14ef7766`, a fresh output directory and
+the additional flag `--projected`. The default replay still checks the
+original emitter's archived digests.
+
+[Emitter change](https://github.com/epistemic-frontier/proof-scaffold/pull/63) ·
+[Projected byte counts and release receipts](../../../artifacts/task_06/project030-cycle/projected)

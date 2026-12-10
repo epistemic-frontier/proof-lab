@@ -3,10 +3,12 @@
 import argparse
 import hashlib
 import json
+from itertools import pairwise
 from pathlib import Path
 
 from skfd.proof.session import Diagnostic
 from skfd.proof.workspace import ProofWorkspace
+from skfd.verifier.axiom_audit import _Frames, _frames, iter_mm_tokens
 
 
 SEED_SHA256 = "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756"
@@ -42,8 +44,15 @@ def measure_normal_emission(data: bytes) -> dict[str, object]:
     }
 
 
-def replay(control: Path, knife: Path, output: Path) -> None:
+def assertion_frames(data: bytes) -> _Frames:
+    text = data.decode("ascii")
+    labels = {label for label, kind in pairwise(iter_mm_tokens(text)) if kind == "$p"}
+    return _frames(text, policy=False, export_labels=labels)
+
+
+def replay(control: Path, knife: Path, output: Path, receipts: Path) -> None:
     seed = (control / "seed.mm").read_bytes()
+    seed_frames = assertion_frames(seed)
     axioms = (control / "axioms.policy").read_text()
     exports = (control / "exports.policy").read_text()
     for target in ("id", "id0"):
@@ -97,7 +106,8 @@ def replay(control: Path, knife: Path, output: Path) -> None:
             final_forbidden_dependencies={first: {"mpd"}, second: {"mpd"}},
             record_path=output / f"{first}-first.json",
         )
-        archived = Path(__file__).with_name(f"{first}-first.json")
+        assert assertion_frames(data) == seed_frames
+        archived = receipts / f"{first}-first.json"
         expected = json.loads(archived.read_bytes())["artifact_sha256"]
         profile = measure_normal_emission(data)
         assert profile["sha256"] == expected
@@ -113,5 +123,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("control", "knife", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument(
+        "--projected", action="store_true", help="compare with projected-frame receipts"
+    )
     args = parser.parse_args()
-    replay(args.control, args.knife, args.output)
+    receipts = Path(__file__).resolve().parent
+    replay(
+        args.control,
+        args.knife,
+        args.output,
+        receipts / "projected" if args.projected else receipts,
+    )
