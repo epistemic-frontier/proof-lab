@@ -1095,3 +1095,33 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Per-worker memory samples, per-candidate times, binary digests and release record](../../../artifacts/task_06/project030-middle/splice-feedback.json)
+
+### Consecutive edits on one resident attempt
+
+Each Task 06 theorem starts with one warm attempt on its verified seed. At each of 12 archived sites in increasing offset order, the worker deletes a label, checks the shortened proof, inserts its replacement, and checks again. The next edit builds on all previous changes. The worker then visits 11 sites in decreasing offset order and restores their original labels, leaving the designated archived repair in place. Each trajectory contains 12 rejected and 23 accepted revisions. The final two commits come from those live attempts. [ProofScaffold revision experiment](https://github.com/epistemic-frontier/proof-scaffold/tree/fc51720de626bd528a34ec29ec37f001f495d05f/benchmarks/project030/native)
+
+The Python arm uses normal prefix and suffix checkpoints. Both native arms compose the identical edit interval against the same sealed image. The seed arm checks it from the common seed prefix on every call. The resume arm also remembers the last suffix where the current stack matched the seed stack. It can restore a later mapped stack while the corresponding prefix remains valid. Editing earlier discards that range.
+
+| Target | Arm | Forward checked steps (24 edits) | Backward checked steps (11 edits) | Forward p50 (ms) | Backward p50 (ms) | All edits p95 (ms) | 35 round trips (ms) | Peak RSS (MiB) | Peak above warm RSS (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | python | 321,613 | 641 | 19.86 | 1.40 | 49.60 | 573.04 | 41.71 | 1.88 |
+| dc_parity_table | seed | 138,136 | 116,672 | 1.52 | 3.11 | 3.33 | 73.42 | 39.48 | 0.00 |
+| dc_parity_table | resume | 13,208 | 116,672 | 0.88 | 3.04 | 3.33 | 56.13 | 39.49 | 0.00 |
+| dc_payer_bijection_table | python | 309,031 | 704 | 21.23 | 1.39 | 47.87 | 561.74 | 42.29 | 1.85 |
+| dc_payer_bijection_table | seed | 87,955 | 71,744 | 1.11 | 1.98 | 2.47 | 51.72 | 39.42 | 0.00 |
+| dc_payer_bijection_table | resume | 10,899 | 71,744 | 0.63 | 1.95 | 2.10 | 37.97 | 39.46 | 0.00 |
+
+Six fresh-process rounds cover all six orders of the three arms. The table reports medians across rounds. Each round-trip timer covers the request and JSON response through the experiment’s resident worker API. The 35-round-trip column sums those durations per round. The edit window starts after seed warmup and ends before commit. Linux high-water RSS was reset at the opening boundary. The observed peak includes that high-water reading and the two boundary RSS readings. These process totals include resident shared mappings. A small change at this granularity cannot establish an allocation bound.
+
+Carrying the last verified suffix forward cut native checked steps by 90.4% on parity and 87.6% on payer during the ascending phase. In the descending phase each early change invalidated the saved suffix and the two native arms replayed the same number of steps. Python retained more intermediate checkpoints and checked just 641 and 704 steps during the 11 backward edits. Editing direction and the survival of a verified prefix explain why one overall latency number would hide an important limitation. The native adapter also copies and encodes the cumulative interval spanning the modified sites.
+
+Across 1,260 timed replies, revision numbers, verdicts and complete diagnostics agreed with an independent full Python replay of each cumulative proof from step zero. Every worker committed the expected proof hash. The two resume-mode commits were integrated, audited and independently checked by mmverify and knife. Both accepted the 993,150-byte artifact. Its SHA-256 and the cold-rebuild SHA-256 matched the archive at `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`. The workload covers two closed, unbudgeted normal-RPN targets with DV-free imports.
+
+Build the locked extension at the revision above and run from the Proof Lab checkout on Linux with the pinned seed and its two policy files.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/revision_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE"
+```
+
+[Individual edits, reference verdicts, per-round measurements and release record](../../../artifacts/task_06/project030-middle/revision-replay.json)
