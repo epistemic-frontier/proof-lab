@@ -421,3 +421,33 @@ seed and interpreter. Compare the baseline at
 `d416ff76f5ea00d6b9ca3f3bce22b1f86267fa4d`.
 [Candidate samples](../../../artifacts/task_06/project030-prefix/distinct-labels.json) ·
 [Implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/66)
+
+### Updating direct dependencies on a local patch
+
+The next candidate carries an occurrence count for each directly referenced
+import. Forks share the initial counts, and a short patch copies the index
+and updates counts for the removed and inserted labels. Removing the last
+occurrence drops the edge. A large rewrite discards the index and rebuilds
+it on acceptance. Cycle checks at local acceptance and commit still consult
+the current workspace graph.
+
+Using the same seed and paired benchmark, all eight cases retained their
+verdict, full diagnostic digest and B/C step counts from the distinct-label
+baseline. Times below are for the warm prefix-reuse path.
+
+| Accepted suffix replacement | Distinct-label scan p50 / p95 (ms) | Patch counts p50 / p95 (ms) |
+| --- | ---: | ---: |
+| dc_parity_table | 2.07 / 3.13 | 1.37 / 1.80 |
+| dc_payer_bijection_table | 1.99 / 2.56 | 1.31 / 1.42 |
+
+These times include the fork, immutable proof-tuple edit and local check.
+Only dependency maintenance avoids revisiting the untouched proof tokens.
+Middle replacements still rechecked 26,647 or 27,263 steps. Their candidate
+p50 values were 44.01 and 45.89 ms respectively; payer-table middle p95 rose
+from 80.19 to 87.94 ms in these 20 trials.
+
+Reproduce with the paired benchmark command and ProofScaffold revision
+`6d5f145f4f1cc6e606127fabbf07b966eb24670b`. The full suffix handoff also
+reproduced the archived dual-verifier and cold-rebuild receipt byte for byte.
+[All candidate samples](../../../artifacts/task_06/project030-prefix/patch-dependency-counts.json) ·
+[Implementation and regression test](https://github.com/epistemic-frontier/proof-scaffold/pull/67)
