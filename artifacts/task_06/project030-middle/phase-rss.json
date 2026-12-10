@@ -1,0 +1,1384 @@
+{
+  "seed_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "archive_sha256": "28d2a94add0087c69f21ad08207aeead7474a0f9968595ffbb584276837b3615",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.12.13",
+  "allowed_cpus": [
+    0,
+    1
+  ],
+  "targets": {
+    "dc_parity_table": [
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39932,
+              "kernel_hwm": 52752,
+              "end": 52752,
+              "observed_peak": 52752
+            },
+            "resume_to_completion": {
+              "start": 52780,
+              "kernel_hwm": 52496,
+              "end": 44620,
+              "observed_peak": 52780
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33215,
+            "after_1": 33239,
+            "after_4": 34787,
+            "after_8": 36747,
+            "after_16": 40499,
+            "after_24": 46035,
+            "after_overflow": 46475,
+            "after_cancel": 33543,
+            "after_refill": 46063,
+            "after_completion": 37903
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            0.887427,
+            2.64142,
+            1.338942,
+            3.424496,
+            0.853152,
+            3.43444,
+            0.928473,
+            2.453499,
+            0.916206,
+            2.350198,
+            0.905173,
+            4.201211,
+            0.940146,
+            1.573447,
+            0.694041,
+            2.291332,
+            0.700866,
+            2.105454,
+            0.709581,
+            2.013563,
+            0.715025,
+            1.833763,
+            0.634018,
+            2.047254
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39968,
+              "kernel_hwm": 41060,
+              "end": 41060,
+              "observed_peak": 41060
+            },
+            "resume_to_completion": {
+              "start": 41100,
+              "kernel_hwm": 41160,
+              "end": 41160,
+              "observed_peak": 41160
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33226,
+            "after_1": 33250,
+            "after_4": 33318,
+            "after_8": 33558,
+            "after_16": 33838,
+            "after_24": 34318,
+            "after_overflow": 34334,
+            "after_cancel": 34334,
+            "after_refill": 34358,
+            "after_completion": 34418
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            3.0038,
+            3.813218,
+            3.733978,
+            5.435447,
+            2.916096,
+            3.990486,
+            1.537365,
+            3.663695,
+            2.831761,
+            3.268769,
+            1.403391,
+            3.200448,
+            1.65356,
+            1.923409,
+            1.369936,
+            2.730492,
+            1.4195,
+            3.770455,
+            1.773154,
+            3.070133,
+            1.403604,
+            2.535288,
+            1.29965,
+            2.655915
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39924,
+              "kernel_hwm": 41016,
+              "end": 41016,
+              "observed_peak": 41016
+            },
+            "resume_to_completion": {
+              "start": 41056,
+              "kernel_hwm": 41116,
+              "end": 41116,
+              "observed_peak": 41116
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33229,
+            "after_1": 33253,
+            "after_4": 33321,
+            "after_8": 33561,
+            "after_16": 33841,
+            "after_24": 34321,
+            "after_overflow": 34337,
+            "after_cancel": 34337,
+            "after_refill": 34361,
+            "after_completion": 34421
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.621466,
+            2.799128,
+            1.714359,
+            3.062177,
+            1.658483,
+            3.420664,
+            1.469536,
+            3.773441,
+            1.462651,
+            3.276245,
+            1.578442,
+            4.870632,
+            1.677184,
+            2.782869,
+            1.793555,
+            3.159778,
+            1.943667,
+            3.212474,
+            1.704536,
+            2.845224,
+            2.025123,
+            2.524996,
+            1.496069,
+            3.193739
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39936,
+              "kernel_hwm": 52756,
+              "end": 52756,
+              "observed_peak": 52756
+            },
+            "resume_to_completion": {
+              "start": 52784,
+              "kernel_hwm": 52592,
+              "end": 44624,
+              "observed_peak": 52784
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33241,
+            "after_1": 33265,
+            "after_4": 34813,
+            "after_8": 36773,
+            "after_16": 40525,
+            "after_24": 46061,
+            "after_overflow": 46501,
+            "after_cancel": 33569,
+            "after_refill": 46089,
+            "after_completion": 37929
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            0.983886,
+            3.791632,
+            1.217949,
+            3.37981,
+            0.863232,
+            3.909467,
+            0.873716,
+            3.820741,
+            1.343671,
+            2.237389,
+            0.810486,
+            2.677247,
+            0.949554,
+            1.601138,
+            0.862503,
+            2.502092,
+            0.790476,
+            2.285163,
+            0.785674,
+            2.06908,
+            0.755132,
+            1.908257,
+            0.787614,
+            2.197472
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39944,
+              "kernel_hwm": 52764,
+              "end": 52764,
+              "observed_peak": 52764
+            },
+            "resume_to_completion": {
+              "start": 52792,
+              "kernel_hwm": 52688,
+              "end": 44632,
+              "observed_peak": 52792
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33215,
+            "after_1": 33239,
+            "after_4": 34787,
+            "after_8": 36747,
+            "after_16": 40499,
+            "after_24": 46035,
+            "after_overflow": 46475,
+            "after_cancel": 33543,
+            "after_refill": 46063,
+            "after_completion": 37903
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.166572,
+            3.857715,
+            1.295282,
+            4.26532,
+            1.081252,
+            4.019048,
+            0.992844,
+            3.280799,
+            1.219249,
+            2.734903,
+            0.909099,
+            3.752911,
+            1.548355,
+            3.369623,
+            2.397601,
+            3.73373,
+            1.596489,
+            2.991796,
+            1.333033,
+            2.022951,
+            0.787774,
+            2.216919,
+            0.773354,
+            2.667528
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39944,
+              "kernel_hwm": 41036,
+              "end": 41036,
+              "observed_peak": 41036
+            },
+            "resume_to_completion": {
+              "start": 41076,
+              "kernel_hwm": 41136,
+              "end": 41136,
+              "observed_peak": 41136
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33233,
+            "after_1": 33257,
+            "after_4": 33325,
+            "after_8": 33565,
+            "after_16": 33845,
+            "after_24": 34325,
+            "after_overflow": 34341,
+            "after_cancel": 34341,
+            "after_refill": 34365,
+            "after_completion": 34425
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.239976,
+            3.062427,
+            1.598641,
+            3.291489,
+            1.509572,
+            4.658116,
+            2.858092,
+            3.120177,
+            1.496551,
+            3.090701,
+            1.781503,
+            3.576398,
+            1.621737,
+            1.80173,
+            1.48694,
+            3.228404,
+            1.544783,
+            2.84087,
+            1.343982,
+            2.655636,
+            2.039939,
+            5.267264,
+            1.449195,
+            3.557229
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39944,
+              "kernel_hwm": 41036,
+              "end": 41036,
+              "observed_peak": 41036
+            },
+            "resume_to_completion": {
+              "start": 41076,
+              "kernel_hwm": 41136,
+              "end": 41136,
+              "observed_peak": 41136
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33226,
+            "after_1": 33250,
+            "after_4": 33318,
+            "after_8": 33558,
+            "after_16": 33838,
+            "after_24": 34318,
+            "after_overflow": 34334,
+            "after_cancel": 34334,
+            "after_refill": 34358,
+            "after_completion": 34418
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            1.395918,
+            2.814837,
+            1.441908,
+            5.222583,
+            2.487827,
+            3.415387,
+            2.120834,
+            3.490685,
+            1.616031,
+            3.000318,
+            1.766622,
+            4.335253,
+            1.63855,
+            1.819067,
+            1.34936,
+            2.731592,
+            1.366292,
+            5.249679,
+            1.867699,
+            2.601577,
+            1.411779,
+            2.286088,
+            1.399928,
+            2.559558
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39904,
+              "kernel_hwm": 52724,
+              "end": 52724,
+              "observed_peak": 52724
+            },
+            "resume_to_completion": {
+              "start": 52752,
+              "kernel_hwm": 52692,
+              "end": 44592,
+              "observed_peak": 52752
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33212,
+            "after_1": 33236,
+            "after_4": 34784,
+            "after_8": 36744,
+            "after_16": 40496,
+            "after_24": 46032,
+            "after_overflow": 46472,
+            "after_cancel": 33540,
+            "after_refill": 46060,
+            "after_completion": 37900
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.025418,
+            3.089755,
+            0.986917,
+            3.538085,
+            0.918224,
+            3.120979,
+            0.936823,
+            4.918605,
+            1.255758,
+            2.117066,
+            0.802884,
+            3.055663,
+            1.890182,
+            1.728141,
+            1.074207,
+            3.803915,
+            1.379036,
+            4.523545,
+            1.543365,
+            7.972674,
+            2.8429,
+            9.751131,
+            1.100819,
+            2.42043
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39996,
+              "kernel_hwm": 52816,
+              "end": 52816,
+              "observed_peak": 52816
+            },
+            "resume_to_completion": {
+              "start": 52844,
+              "kernel_hwm": 52676,
+              "end": 44684,
+              "observed_peak": 52844
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33248,
+            "after_1": 33272,
+            "after_4": 34820,
+            "after_8": 36780,
+            "after_16": 40532,
+            "after_24": 46068,
+            "after_overflow": 46508,
+            "after_cancel": 33576,
+            "after_refill": 46096,
+            "after_completion": 37936
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.397898,
+            3.275654,
+            1.085147,
+            3.923176,
+            1.047531,
+            4.289003,
+            0.84339,
+            2.467675,
+            1.168714,
+            2.936253,
+            0.881615,
+            2.810497,
+            1.000353,
+            1.711451,
+            0.855018,
+            3.403234,
+            0.888575,
+            2.85486,
+            0.778585,
+            3.073602,
+            1.18536,
+            2.078916,
+            1.866023,
+            3.853599
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39932,
+              "kernel_hwm": 41024,
+              "end": 41024,
+              "observed_peak": 41024
+            },
+            "resume_to_completion": {
+              "start": 41064,
+              "kernel_hwm": 41124,
+              "end": 41124,
+              "observed_peak": 41124
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33219,
+            "after_1": 33243,
+            "after_4": 33311,
+            "after_8": 33551,
+            "after_16": 33831,
+            "after_24": 34311,
+            "after_overflow": 34327,
+            "after_cancel": 34327,
+            "after_refill": 34351,
+            "after_completion": 34411
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            1.455554,
+            2.896196,
+            1.351348,
+            4.666643,
+            1.608911,
+            3.966401,
+            1.975451,
+            2.873995,
+            1.434703,
+            3.283247,
+            1.824713,
+            4.677666,
+            1.532175,
+            2.032258,
+            1.330889,
+            2.81432,
+            1.581399,
+            8.663957,
+            1.965382,
+            4.693873,
+            2.880169,
+            3.590753,
+            2.300008,
+            9.769988
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39920,
+              "kernel_hwm": 41012,
+              "end": 41012,
+              "observed_peak": 41012
+            },
+            "resume_to_completion": {
+              "start": 41052,
+              "kernel_hwm": 41112,
+              "end": 41112,
+              "observed_peak": 41112
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33210,
+            "after_1": 33234,
+            "after_4": 33302,
+            "after_8": 33542,
+            "after_16": 33822,
+            "after_24": 34302,
+            "after_overflow": 34318,
+            "after_cancel": 34318,
+            "after_refill": 34342,
+            "after_completion": 34402
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.931871,
+            3.8844,
+            1.513929,
+            4.050806,
+            2.700324,
+            3.212595,
+            1.665077,
+            3.503874,
+            1.697965,
+            2.679439,
+            1.519827,
+            4.496268,
+            1.846298,
+            2.567463,
+            1.641458,
+            3.893969,
+            2.007995,
+            3.626623,
+            2.144348,
+            3.118372,
+            1.381768,
+            2.535839,
+            1.345341,
+            2.661787
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 39892,
+              "kernel_hwm": 52712,
+              "end": 52712,
+              "observed_peak": 52712
+            },
+            "resume_to_completion": {
+              "start": 52740,
+              "kernel_hwm": 52684,
+              "end": 44580,
+              "observed_peak": 52740
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33202,
+            "after_1": 33226,
+            "after_4": 34774,
+            "after_8": 36734,
+            "after_16": 40486,
+            "after_24": 46022,
+            "after_overflow": 46462,
+            "after_cancel": 33530,
+            "after_refill": 46050,
+            "after_completion": 37890
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.660996,
+            3.078437,
+            1.557641,
+            3.095506,
+            2.161552,
+            4.431083,
+            0.908008,
+            2.405128,
+            1.026317,
+            2.20344,
+            0.783892,
+            2.614218,
+            0.786842,
+            1.542068,
+            0.740982,
+            2.532835,
+            0.801278,
+            2.114596,
+            0.898631,
+            2.032429,
+            0.862343,
+            1.91095,
+            0.712509,
+            2.606157
+          ]
+        }
+      ]
+    ],
+    "dc_payer_bijection_table": [
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40444,
+              "kernel_hwm": 53584,
+              "end": 53584,
+              "observed_peak": 53584
+            },
+            "resume_to_completion": {
+              "start": 54264,
+              "kernel_hwm": 54068,
+              "end": 42516,
+              "observed_peak": 54264
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33715,
+            "after_1": 33731,
+            "after_4": 35243,
+            "after_8": 37159,
+            "after_16": 41507,
+            "after_24": 46855,
+            "after_overflow": 47291,
+            "after_cancel": 35119,
+            "after_refill": 47535,
+            "after_completion": 35787
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.048363,
+            2.843177,
+            1.028067,
+            1.681116,
+            1.755943,
+            4.357829,
+            0.857308,
+            1.015175,
+            1.018088,
+            2.527854,
+            0.868496,
+            1.082018,
+            0.958701,
+            4.89808,
+            1.212721,
+            2.143766,
+            1.438748,
+            3.350771,
+            1.742105,
+            2.578192,
+            1.336824,
+            3.435642,
+            0.807159,
+            1.160153
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40400,
+              "kernel_hwm": 41432,
+              "end": 41432,
+              "observed_peak": 41432
+            },
+            "resume_to_completion": {
+              "start": 41456,
+              "kernel_hwm": 41288,
+              "end": 40396,
+              "observed_peak": 41456
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33711,
+            "after_1": 33727,
+            "after_4": 33799,
+            "after_8": 33927,
+            "after_16": 34271,
+            "after_24": 34743,
+            "after_overflow": 34755,
+            "after_cancel": 32967,
+            "after_refill": 34767,
+            "after_completion": 33707
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.026515,
+            4.409281,
+            3.774978,
+            3.171789,
+            1.719755,
+            3.622045,
+            1.553323,
+            1.257063,
+            1.236063,
+            2.794143,
+            1.415895,
+            1.146519,
+            1.387268,
+            3.564656,
+            5.153003,
+            2.562776,
+            1.440249,
+            4.816793,
+            3.034681,
+            1.988347,
+            1.364825,
+            2.958102,
+            1.812157,
+            2.954087
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40456,
+              "kernel_hwm": 41488,
+              "end": 41488,
+              "observed_peak": 41488
+            },
+            "resume_to_completion": {
+              "start": 41512,
+              "kernel_hwm": 41344,
+              "end": 40452,
+              "observed_peak": 41512
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33740,
+            "after_1": 33756,
+            "after_4": 33828,
+            "after_8": 33956,
+            "after_16": 34300,
+            "after_24": 34772,
+            "after_overflow": 34784,
+            "after_cancel": 32996,
+            "after_refill": 34796,
+            "after_completion": 33736
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.742374,
+            5.965419,
+            3.360362,
+            1.832533,
+            1.265222,
+            4.673903,
+            1.815026,
+            1.657342,
+            1.291521,
+            3.778346,
+            1.612991,
+            1.172361,
+            1.176503,
+            2.495981,
+            2.332989,
+            2.545174,
+            2.943269,
+            3.543549,
+            1.528625,
+            2.084056,
+            1.601017,
+            4.02649,
+            3.722455,
+            4.360838
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40384,
+              "kernel_hwm": 53524,
+              "end": 53524,
+              "observed_peak": 53524
+            },
+            "resume_to_completion": {
+              "start": 54204,
+              "kernel_hwm": 54068,
+              "end": 42456,
+              "observed_peak": 54204
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33700,
+            "after_1": 33716,
+            "after_4": 35228,
+            "after_8": 37144,
+            "after_16": 41492,
+            "after_24": 46840,
+            "after_overflow": 47276,
+            "after_cancel": 35104,
+            "after_refill": 47520,
+            "after_completion": 35772
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.394403,
+            3.552671,
+            1.05538,
+            1.534508,
+            0.884006,
+            4.009451,
+            1.102442,
+            1.593649,
+            1.152673,
+            3.9238,
+            0.784982,
+            0.964012,
+            0.667579,
+            1.98285,
+            0.892727,
+            1.371712,
+            0.633939,
+            2.983269,
+            0.919406,
+            1.298335,
+            0.737324,
+            2.708575,
+            0.744574,
+            0.982983
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40492,
+              "kernel_hwm": 53632,
+              "end": 53632,
+              "observed_peak": 53632
+            },
+            "resume_to_completion": {
+              "start": 54312,
+              "kernel_hwm": 54220,
+              "end": 42564,
+              "observed_peak": 54312
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33732,
+            "after_1": 33748,
+            "after_4": 35263,
+            "after_8": 37179,
+            "after_16": 41527,
+            "after_24": 46875,
+            "after_overflow": 47311,
+            "after_cancel": 35139,
+            "after_refill": 47555,
+            "after_completion": 35807
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            0.867664,
+            2.706083,
+            1.047941,
+            1.473765,
+            2.078727,
+            5.483244,
+            0.908016,
+            0.920388,
+            0.865159,
+            2.447197,
+            0.808426,
+            1.185441,
+            0.76796,
+            3.251775,
+            1.119651,
+            1.92659,
+            0.807092,
+            3.483874,
+            1.023533,
+            1.7246,
+            1.212026,
+            2.588045,
+            0.851735,
+            0.992598
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40504,
+              "kernel_hwm": 41536,
+              "end": 41536,
+              "observed_peak": 41536
+            },
+            "resume_to_completion": {
+              "start": 41560,
+              "kernel_hwm": 41520,
+              "end": 40500,
+              "observed_peak": 41560
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33740,
+            "after_1": 33756,
+            "after_4": 33828,
+            "after_8": 33956,
+            "after_16": 34300,
+            "after_24": 34772,
+            "after_overflow": 34784,
+            "after_cancel": 32996,
+            "after_refill": 34796,
+            "after_completion": 33736
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            1.567326,
+            3.357907,
+            1.805415,
+            1.949561,
+            1.334386,
+            3.858148,
+            1.41136,
+            1.246686,
+            1.321667,
+            3.106148,
+            1.4025,
+            1.170099,
+            1.824053,
+            3.904753,
+            2.988964,
+            1.983355,
+            1.745231,
+            3.920901,
+            1.680664,
+            1.977666,
+            1.243139,
+            3.281343,
+            1.490476,
+            2.095304
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40424,
+              "kernel_hwm": 41456,
+              "end": 41456,
+              "observed_peak": 41456
+            },
+            "resume_to_completion": {
+              "start": 41480,
+              "kernel_hwm": 41452,
+              "end": 40420,
+              "observed_peak": 41480
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33726,
+            "after_1": 33742,
+            "after_4": 33814,
+            "after_8": 33942,
+            "after_16": 34286,
+            "after_24": 34758,
+            "after_overflow": 34770,
+            "after_cancel": 32982,
+            "after_refill": 34782,
+            "after_completion": 33722
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            1.784323,
+            3.671936,
+            1.495964,
+            1.874854,
+            1.227377,
+            4.290375,
+            2.000957,
+            1.866521,
+            1.568808,
+            4.863375,
+            1.682705,
+            1.155933,
+            1.532583,
+            2.854832,
+            1.651483,
+            2.105788,
+            1.972628,
+            3.612115,
+            1.695505,
+            1.906378,
+            1.497206,
+            5.386973,
+            3.505665,
+            4.025472
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40432,
+              "kernel_hwm": 53572,
+              "end": 53572,
+              "observed_peak": 53572
+            },
+            "resume_to_completion": {
+              "start": 54252,
+              "kernel_hwm": 54024,
+              "end": 42504,
+              "observed_peak": 54252
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33716,
+            "after_1": 33732,
+            "after_4": 35244,
+            "after_8": 37160,
+            "after_16": 41508,
+            "after_24": 46856,
+            "after_overflow": 47292,
+            "after_cancel": 35120,
+            "after_refill": 47536,
+            "after_completion": 35788
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            0.87649,
+            2.562379,
+            0.897782,
+            1.320996,
+            0.694165,
+            3.064095,
+            0.753723,
+            0.923517,
+            0.822884,
+            2.373088,
+            0.881475,
+            1.054153,
+            0.718807,
+            2.086726,
+            1.195442,
+            1.453614,
+            1.117051,
+            7.014766,
+            1.085764,
+            1.501845,
+            0.790067,
+            2.590587,
+            0.768668,
+            0.877813
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40408,
+              "kernel_hwm": 53548,
+              "end": 53548,
+              "observed_peak": 53548
+            },
+            "resume_to_completion": {
+              "start": 54228,
+              "kernel_hwm": 54136,
+              "end": 42480,
+              "observed_peak": 54228
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33714,
+            "after_1": 33730,
+            "after_4": 35242,
+            "after_8": 37158,
+            "after_16": 41506,
+            "after_24": 46854,
+            "after_overflow": 47290,
+            "after_cancel": 35118,
+            "after_refill": 47534,
+            "after_completion": 35786
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            1.673269,
+            2.874067,
+            1.004317,
+            1.404251,
+            0.773375,
+            4.217826,
+            2.12588,
+            2.125947,
+            2.061695,
+            5.571167,
+            2.373237,
+            1.717339,
+            1.587083,
+            3.253529,
+            1.162214,
+            2.501043,
+            1.052372,
+            5.011482,
+            1.287676,
+            1.959142,
+            1.804058,
+            4.717743,
+            2.329264,
+            2.85224
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40444,
+              "kernel_hwm": 41476,
+              "end": 41476,
+              "observed_peak": 41476
+            },
+            "resume_to_completion": {
+              "start": 41500,
+              "kernel_hwm": 41356,
+              "end": 40440,
+              "observed_peak": 41500
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33726,
+            "after_1": 33742,
+            "after_4": 33814,
+            "after_8": 33942,
+            "after_16": 34286,
+            "after_24": 34758,
+            "after_overflow": 34770,
+            "after_cancel": 32982,
+            "after_refill": 34782,
+            "after_completion": 33722
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            5.595634,
+            12.410664,
+            1.621332,
+            1.728239,
+            4.84794,
+            5.928207,
+            2.482189,
+            2.939424,
+            4.304704,
+            3.043243,
+            4.162335,
+            1.934995,
+            3.022393,
+            2.715712,
+            1.70388,
+            1.805907,
+            1.293199,
+            3.471025,
+            2.255678,
+            2.998254,
+            1.947386,
+            4.222092,
+            2.789561,
+            3.080404
+          ]
+        }
+      ],
+      [
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40524,
+              "kernel_hwm": 41556,
+              "end": 41556,
+              "observed_peak": 41556
+            },
+            "resume_to_completion": {
+              "start": 41580,
+              "kernel_hwm": 41520,
+              "end": 40520,
+              "observed_peak": 41580
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33753,
+            "after_1": 33769,
+            "after_4": 33841,
+            "after_8": 33969,
+            "after_16": 34313,
+            "after_24": 34785,
+            "after_overflow": 34797,
+            "after_cancel": 33009,
+            "after_refill": 34809,
+            "after_completion": 33749
+          },
+          "compact": true,
+          "resume_ms_reverse_order": [
+            2.862394,
+            3.949086,
+            1.970964,
+            2.228057,
+            1.389725,
+            4.712699,
+            2.516714,
+            1.378739,
+            3.334442,
+            3.911467,
+            1.746977,
+            5.494866,
+            1.886355,
+            4.264395,
+            1.620089,
+            1.91592,
+            1.29765,
+            4.699194,
+            1.487246,
+            1.710109,
+            1.296138,
+            3.963432,
+            1.99518,
+            1.893225
+          ]
+        },
+        {
+          "phase_rss_kib": {
+            "edit_and_suspend": {
+              "start": 40320,
+              "kernel_hwm": 53460,
+              "end": 53460,
+              "observed_peak": 53460
+            },
+            "resume_to_completion": {
+              "start": 54140,
+              "kernel_hwm": 54140,
+              "end": 42392,
+              "observed_peak": 54140
+            }
+          },
+          "capacity": 24,
+          "worker_pss_kib": {
+            "ready": 33691,
+            "after_1": 33707,
+            "after_4": 35219,
+            "after_8": 37135,
+            "after_16": 41483,
+            "after_24": 46831,
+            "after_overflow": 47267,
+            "after_cancel": 35095,
+            "after_refill": 47511,
+            "after_completion": 35763
+          },
+          "compact": false,
+          "resume_ms_reverse_order": [
+            0.868059,
+            2.616425,
+            0.954301,
+            1.403714,
+            0.690792,
+            3.058163,
+            0.764738,
+            0.995949,
+            0.838736,
+            2.388558,
+            0.675918,
+            0.894273,
+            0.644211,
+            2.114792,
+            0.851986,
+            1.418845,
+            0.787286,
+            4.879429,
+            2.982583,
+            3.857976,
+            1.310006,
+            3.52039,
+            0.927862,
+            1.068916
+          ]
+        }
+      ]
+    ]
+  }
+}
