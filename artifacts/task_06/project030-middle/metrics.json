@@ -1,0 +1,64 @@
+{
+  "dc_parity_table": {
+    "proof_steps": 54783,
+    "edit_offset": 27577,
+    "full_deletion_rejection_codes": {
+      "mmverify": 1,
+      "knife": 1
+    },
+    "first_diagnostic": {
+      "code": "floating_type",
+      "offset": 28652,
+      "rule": "pm3.2i",
+      "expected": [
+        "wff"
+      ],
+      "actual": [
+        "|-"
+      ]
+    },
+    "replayed_prefix_steps": 57,
+    "checked_from_edit_to_diagnostic": 1076,
+    "warm_rejected_median_ms": 5.716126,
+    "warm_accepted_median_ms": 102.807379,
+    "window_packet_bytes": 19126,
+    "full_packet_bytes": 329684,
+    "patch_response_bytes": 371,
+    "full_response_bytes": 310986,
+    "first_feedback_ms": 546.17932,
+    "warm_median_ms": 41.424262500000005,
+    "rejected_checked_steps": 1133,
+    "accepted_checked_steps": 27263
+  },
+  "dc_payer_bijection_table": {
+    "proof_steps": 53527,
+    "edit_offset": 26900,
+    "full_deletion_rejection_codes": {
+      "mmverify": 1,
+      "knife": 1
+    },
+    "first_diagnostic": {
+      "code": "floating_type",
+      "offset": 28429,
+      "rule": "pm3.2i",
+      "expected": [
+        "wff"
+      ],
+      "actual": [
+        "|-"
+      ]
+    },
+    "replayed_prefix_steps": 20,
+    "checked_from_edit_to_diagnostic": 1530,
+    "warm_rejected_median_ms": 3.866068,
+    "warm_accepted_median_ms": 52.396031,
+    "window_packet_bytes": 24824,
+    "full_packet_bytes": 327784,
+    "patch_response_bytes": 380,
+    "full_response_bytes": 303397,
+    "first_feedback_ms": 533.715647,
+    "warm_median_ms": 28.5418345,
+    "rejected_checked_steps": 1550,
+    "accepted_checked_steps": 26647
+  }
+}
