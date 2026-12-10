@@ -92,7 +92,15 @@ def trial(
     }
 
 
-def run(seed: Path, adapter: Path, extension: Path, knife: Path, root: Path) -> dict[str, object]:
+def run(
+    seed: Path, adapter: Path, extension: Path, knife: Path, root: Path, legacy: Path | None = None
+) -> dict[str, object]:
+    legacy_sha = digest(legacy.read_bytes()) if legacy is not None else None
+    if (
+        legacy is not None
+        and legacy_sha != "8193ab90b4e6651085a34dbd5195790088e5eafaf383be191880168ff1563009"
+    ):
+        raise ValueError("expected the shared_worker.py adapter from ProofScaffold 68e20d7")
     sys.path.insert(0, str(adapter.parent))
     prepare = importlib.import_module("shared_worker").checkpoint_image
     task = root / "task.json"
@@ -125,10 +133,26 @@ def run(seed: Path, adapter: Path, extension: Path, knife: Path, root: Path) -> 
                     *image_args,
                 ],
             }
+            if legacy is None:
+                orders = list(permutations(arms))
+            else:
+                flags = ["--extension", str(extension), *image_args]
+                arms = {
+                    "python": arms["python"],
+                    "v2": [sys.executable, str(legacy), *flags],
+                    "eager": [sys.executable, str(adapter), "--eager", *flags],
+                    "splice": arms["shared"],
+                }
+                # Four sequences balance position and each directed predecessor pair.
+                names = list(arms)
+                orders = [
+                    tuple(names[(index + shift) % 4] for index in (0, 1, 3, 2))
+                    for shift in range(4)
+                ]
             counts = {}
             for count in (1, 4):
                 rounds = []
-                for run_order in permutations(arms):
+                for run_order in orders:
                     row = {}
                     for mode in run_order:
                         cmd = arms[mode] + ["check-stream", str(task), target, "--reuse-suffix"]
@@ -183,6 +207,11 @@ def run(seed: Path, adapter: Path, extension: Path, knife: Path, root: Path) -> 
         } != {"knife": 0, "mmverify": 0}:
             raise ValueError("release evidence mismatch")
     return {
+        **(
+            {"legacy_adapter_sha256": legacy_sha, "adapter_sha256": digest(adapter.read_bytes())}
+            if legacy is not None
+            else {}
+        ),
         "seed_sha256": digest(seed.read_bytes()),
         "archive_sha256": digest((ARCHIVE / "distinct-stream.json").read_bytes()),
         "extension_sha256": digest(extension.read_bytes()),
@@ -198,10 +227,24 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--compare-splice",
+        type=Path,
+        metavar="V2_ADAPTER",
+        help="compare Python, the pinned v2 shared adapter, eager and splice-only replay",
+    )
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         print(
             json.dumps(
-                run(args.seed, args.adapter, args.extension, args.knife, Path(temp)), indent=2
+                run(
+                    args.seed,
+                    args.adapter,
+                    args.extension,
+                    args.knife,
+                    Path(temp),
+                    args.compare_splice,
+                ),
+                indent=2,
             )
         )

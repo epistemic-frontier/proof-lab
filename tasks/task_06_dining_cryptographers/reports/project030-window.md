@@ -1053,3 +1053,45 @@ PYTHONHASHSEED=7 python artifacts/task_06/project030-middle/shared_checkpoints.p
 ```
 
 [Per-worker memory, per-candidate times and release record](../../../artifacts/task_06/project030-middle/shared-checkpoints.json)
+
+### Checking edits directly against the shared seed
+
+Two changes can be measured independently on the same Linux checkpoint image. The new worker selects a context-local attempt implementation and keeps each candidate as an interval of the seed plus replacement labels. Rust consumes the same image format and replay code used in the previous experiment. Python checks graph policy before returning the verdict and materializes the accepted proof at commit. Enabling a complete-proof result cache can also request the tuple. [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/ca6129e103cf28c0e5561ea1a26278912a493097/benchmarks/project030/native)
+
+The four arms use the same current Python session and queue code. `python` runs the standard checker. `v2` loads the byte-pinned shared adapter from the previous experiment. `eager` uses the new adapter with ordinary Python edit preparation, including assembling the full proof. `splice` uses the same adapter and checks the edit directly. Each target and worker count ran four fresh-process rounds. The order balances position and preceding arm across rounds. The process affinity included two logical CPUs.
+
+| Target | Workers | Arm | Ready worker PSS (MiB) | Round-trip p50 (ms) | Round-trip p95 (ms) | Candidates/s |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| dc_parity_table | 1 | python | 32.55 | 2.54 | 4.30 | 363 |
+| dc_parity_table | 1 | v2 | 35.40 | 1.74 | 3.31 | 506 |
+| dc_parity_table | 1 | eager | 31.75 | 1.39 | 2.40 | 641 |
+| dc_parity_table | 1 | splice | 31.75 | 0.40 | 0.55 | 2298 |
+| dc_parity_table | 4 | python | 119.60 | 8.29 | 16.43 | 406 |
+| dc_parity_table | 4 | v2 | 126.28 | 4.22 | 8.06 | 751 |
+| dc_parity_table | 4 | eager | 111.94 | 4.52 | 10.27 | 693 |
+| dc_parity_table | 4 | splice | 111.97 | 1.48 | 3.16 | 2398 |
+| dc_payer_bijection_table | 1 | python | 33.03 | 2.55 | 5.69 | 325 |
+| dc_payer_bijection_table | 1 | v2 | 35.29 | 1.38 | 2.27 | 668 |
+| dc_payer_bijection_table | 1 | eager | 31.72 | 1.36 | 2.20 | 669 |
+| dc_payer_bijection_table | 1 | splice | 31.76 | 0.33 | 0.62 | 2369 |
+| dc_payer_bijection_table | 4 | python | 121.64 | 6.42 | 13.57 | 472 |
+| dc_payer_bijection_table | 4 | v2 | 126.14 | 3.64 | 7.71 | 793 |
+| dc_payer_bijection_table | 4 | eager | 111.84 | 4.33 | 8.80 | 676 |
+| dc_payer_bijection_table | 4 | splice | 111.85 | 0.77 | 2.23 | 2742 |
+
+Each round submits the same 24 distinct archived candidates per target. PSS sums the workers after warmup. Each latency column gives the median of the four within-round percentiles (nearest rank for p95). Throughput is the median batch rate. Startup, image construction, the coordinator and final verification fall outside these measurements. The raw record also contains after-batch PSS. Neither memory sample measures peak allocations during an edit.
+
+The change from `v2` to `eager` saved about 14.3 MiB of ready PSS at four workers for each target. Its speed varied by target and worker count. Moving from `eager` to `splice` made little difference to ready PSS and increased measured throughput by 3.46–4.06× across the four configurations. Single-worker splice p95 was 0.55 ms on parity and 0.62 ms on payer. The comparison measures the combined cost of full tuple assembly and ordinary Python edit/checkpoint preparation. It does not time tuple copying in isolation.
+
+All 1,536 replies matched the archive on target, verdict, diagnostic digest and checked/reused steps. Integrating the two archived repairs with the splice adapter reproduced the archived edit digest, the policy audit and the 993,150-byte artifact. Its SHA-256 and the cold-rebuild SHA-256 were both `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`. Both mmverify and knife returned zero. The trace covers two closed, unbudgeted, single-edit targets with DV-free imports.
+
+To reproduce, use the pinned Task 06 seed, its adjacent policies, the ProofScaffold checkout at the implementation revision above and the matching release-built extension. Run from the Proof Lab checkout.
+
+```sh
+git -C "$SCAFFOLD" show 68e20d70910d9680ef2bdc5adfefcab8e7d19e8a:benchmarks/project030/native/shared_worker.py > /tmp/shared-worker-v2.py
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/shared_checkpoints.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --compare-splice /tmp/shared-worker-v2.py
+```
+
+[Per-worker memory samples, per-candidate times, binary digests and release record](../../../artifacts/task_06/project030-middle/splice-feedback.json)
