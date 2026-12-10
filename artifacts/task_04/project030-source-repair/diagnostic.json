@@ -1,0 +1,35 @@
+{
+  "lab_revision": "403310810b1d5b65e830fc91b22d62920e04cdd2",
+  "scaffold_revision": "a74fd10f3da31999c83e21ed1c4aa88b8a72c14a",
+  "entry_points": [
+    "package",
+    "script"
+  ],
+  "diagnostic": {
+    "details": {
+      "inputs": [
+        "hats.1",
+        "s3"
+      ],
+      "proof": "five_hat_conclusion",
+      "rule": "mp",
+      "step": "s4"
+    },
+    "error_code": "E_PROOF_RULE_SHAPE",
+    "message": "mp: antecedent mismatch (token-level)",
+    "origin_chain": [
+      {
+        "file": "src/proof_lab/tasks/task_04_hats/proofs/five_hat_conclusion.py",
+        "line": 33
+      }
+    ],
+    "primary_origin_ref": -1,
+    "related_origin_refs": []
+  },
+  "repaired_artifact_bytes": 996874,
+  "repaired_artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "repaired_verifiers": {
+    "mmverify": 0,
+    "knife": 0
+  }
+}
