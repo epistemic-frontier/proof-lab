@@ -310,3 +310,36 @@ archived summary pins the relevant digests and classifications. These are
 controlled faults for testing the diagnostic driver.
 
 [Diagnostic controls and digest record](../../../artifacts/task_06/project030-cycle/projected/diagnostics.json)
+
+### Verifier resource budgets on the projected release
+
+Each verifier checked each of the four receipt-pinned files five times in a
+fresh process. The existing Project 030 per-invocation limits were 10 seconds,
+96 MiB peak RSS and 512 MiB virtual address space. All 40 positive runs passed.
+Both verifiers rejected the standard malformed proof control with exit code 1
+and the expected diagnostic. Adding a newline to a copy of the first input
+also exercised the receipt mismatch check before any verifier ran.
+
+| Artifact | mmverify median seconds | mmverify max RSS (KiB) | knife median seconds | knife max RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier calls later, normal | 0.61 | 26,404 | 0.06 | 20,376 |
+| Earlier calls later, compressed | 0.39 | 24,268 | 0.03 | 13,584 |
+| Later calls earlier, normal | 0.55 | 24,212 | 0.04 | 14,068 |
+| Later calls earlier, compressed | 0.34 | 20,944 | 0.02 | 9,008 |
+
+The timer includes process startup and verification. It records wall time
+to 0.01 seconds. Trials ran serially with alternating order on a Linux host
+with a populated filesystem cache. Package build time, proof encoding and
+model generation are outside this measurement.
+
+Reproduce the projected replay above with `--compressed --save-artifacts`.
+Use the retained output directory as `RUN` and the archived projected
+directory as `RECEIPTS`. Run the benchmark at the pinned revision:
+
+```sh
+"$SCAFFOLD/.venv/bin/python" "$SCAFFOLD/benchmarks/project030/task06_verifier_budget.py" \
+  "$RUN" "$RECEIPTS" "$KNIFE" > verifier-budget.json
+```
+
+[All trials, limits and tool hashes](../../../artifacts/task_06/project030-cycle/projected/verifier-budget.json) ·
+[Benchmark revision](https://github.com/epistemic-frontier/proof-scaffold/blob/1ddd554d8c14dd4a06b02f53cf1245c7fdfe1530/benchmarks/project030/task06_verifier_budget.py)
