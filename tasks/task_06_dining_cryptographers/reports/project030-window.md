@@ -957,3 +957,55 @@ Run `python artifacts/task_06/project030-middle/replay_share.py replay SEED`
 with the pinned seed and policies.
 [Per-candidate timings](../../../artifacts/task_06/project030-middle/replay-share.json) ·
 [Independent candidate receipts](../../../artifacts/task_06/project030-middle/distinct-stream.json)
+
+### Python and PyO3 checkpoint-block replay
+
+The first native prototype at ProofScaffold `6aa220e475a0a3ca4825cc105417fefb5a44d7e3`
+retains the 20 imported rule frames per target in Rust. Each application of
+the batch kernel takes labels and a string-valued formula stack through
+PyO3 and returns its stack to Python. The Python worker retains the regular
+and shifted checkpoints and tests suffix convergence. Both paths run the
+same JSON protocol and workspace graph checks.
+
+Each of six pairs used fresh processes, alternated arm order and ran the
+same 24 distinct candidates per theorem with suffix reuse and no step
+budget. Timing starts at request write and ends when the full reply is
+read. Startup, the seed check and final release verification are excluded.
+The table gives medians of per-round mean milliseconds, plus the median of
+the six paired native/Python time ratios.
+
+| Target | Candidate group | Python (ms) | PyO3 (ms) | Paired time ratio |
+| --- | --- | ---: | ---: | ---: |
+| dc_parity_table | mixed | 2.57 | 151.44 | 58.7× |
+| dc_parity_table | accepted_locally | 1.86 | 10.35 | 5.7× |
+| dc_parity_table | rejected | 3.31 | 292.47 | 88.2× |
+| dc_payer_bijection_table | mixed | 2.38 | 126.31 | 54.6× |
+| dc_payer_bijection_table | accepted_locally | 1.83 | 10.16 | 5.8× |
+| dc_payer_bijection_table | rejected | 2.92 | 242.49 | 85.0× |
+
+All 576 terminal results matched the independently verified candidate archive
+on verdict, diagnostic digest and checked/reused steps. A separate integration
+in each mode applied the two archived middle repairs under their original
+manifest. Both artifacts and cold rebuilds matched the archived SHA-256
+`25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+Both mmverify and knife passed on the two releases.
+
+The native arm took longer in every paired round on both the accepted and
+rejected groups. Keep the Python worker for this workload and stop migration
+at this prototype. The candidate boundary includes stack conversion, string
+allocation, native replay and checkpoint handling. These measurements cannot
+isolate their individual costs. The result applies to this checkpoint-block
+design on these two theorems. A future design keeping interned formulas,
+the proof stack and checkpoints together across the candidate would require
+its own end-to-end comparison.
+
+Build the locked release extension using the [prototype instructions](https://github.com/epistemic-frontier/proof-scaffold/blob/6aa220e475a0a3ca4825cc105417fefb5a44d7e3/benchmarks/project030/native/README.md).
+Use the same Python environment for both arms. The recorded run used
+PyO3 0.24.2, rustc 1.97.1 and `PYTHONHASHSEED=7`.
+
+```sh
+PYTHONHASHSEED=7 python artifacts/task_06/project030-middle/native_comparison.py \
+  SEED /path/to/benchmarks/project030/native/worker.py "$SKFD_RPN_EXPERIMENT" KNIFE
+```
+
+[Individual candidate timings and dual-verifier records](../../../artifacts/task_06/project030-middle/native-comparison.json)
