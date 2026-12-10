@@ -186,3 +186,35 @@ original six-export control directory, and a fresh output directory:
 ```
 
 [Replay and per-schedule verification receipts](../../../artifacts/task_06/project030-cycle)
+
+### Where the forward-reference artifact grows
+
+Replaying both recovered graphs reproduces the archived release digests. Each
+normal artifact contains 1,863 theorems and 180,601 RPN label occurrences.
+The earlier theorem calling the later helper adds 3,494,924 bytes in this
+workload. The replay accounts for every emitted byte after dual verification.
+
+| Component | Earlier calls later (bytes) | Later calls earlier (bytes) | Increase (bytes) |
+| --- | ---: | ---: | ---: |
+| Floating hypotheses (`$f`) | 2,356,297 | 1,588 | 2,354,709 |
+| Variable declarations (`$v`) | 634,781 | 371 | 634,410 |
+| RPN labels and their internal spaces | 1,198,129 | 769,582 | 428,547 |
+| Essential hypotheses (`$e`) | 155,680 | 88,688 | 66,992 |
+| Scope delimiters | 21,468 | 11,202 | 10,266 |
+| Remaining bytes (constants, axioms and theorem statements outside the RPN payload) | 121,767 | 121,767 | 0 |
+| **Total** | **4,488,122** | **993,198** | **3,494,924** |
+
+Restoring a frame for each of 1,710 delayed theorems emits 90,885 extra
+floating declarations. Floating and variable declarations together account for
+85.5% of the increase. Longer proof text accounts for 12.3% with the same
+number of steps. A frame-size optimization can be evaluated against this
+baseline while retaining the original mandatory frame, proof-only hypotheses
+and disjoint-variable checks.
+
+The replay command above also writes `emission-profile.json`. Its `rpn`
+bucket counts bytes between the space following `$=` and the space preceding
+`$.`; the remaining theorem bytes belong to `$p`. All other statement and
+scope counts include their complete lines and terminating newlines. These
+counts describe the pinned emitter's normal text layout.
+
+[Machine-readable byte counts and artifact hashes](../../../artifacts/task_06/project030-cycle/emission-profile.json)
