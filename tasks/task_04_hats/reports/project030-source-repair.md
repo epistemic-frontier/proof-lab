@@ -128,3 +128,39 @@ The epistemic bridge remains an essential premise, with its semantic evidence in
 Task 05.
 
 [Target policies, verification receipt and closure](../../../artifacts/task_04/project030-source-repair)
+
+## Upstream basis cross-check
+
+The C Metamath executable verified the repaired package in its original bytes
+and extracted the closure of `five_hat_conclusion`. A fresh C process read the
+slice without syntax errors and verified all 27 extracted proofs. The replay
+compared the complete reachable theorem graph, including direct assertion
+references at every node, against the package. It checked the target frame
+against the Task 04 claim-ledger policy.
+
+Separately, the C extractor read upstream `set.mm` and extracted the six
+named axioms. All six canonical frames matched the proposed Task 04 basis,
+including the order of the two essential hypotheses of `ax-mp`. The axiom
+frames in the extracted Task 04 slice also matched those upstream frames.
+This comparison covers the six assertions used by Task 04. The remaining
+52 package axioms have only the earlier regression-policy evidence in this
+experiment. Independent approval of the proposed policy remains open.
+
+Reproduce with the pinned ProofScaffold interpreter from the source repair
+experiment. Set `SET_MM` to the upstream file, `MM` to the C executable,
+and `RUN` to a fresh directory:
+
+```sh
+"$SCAFFOLD/.venv/bin/python" "$LAB/artifacts/task_04/project030-source-repair/upstream_basis.py" \
+  "$SET_MM" "$REPAIRED" "$MM" "$RUN"
+```
+
+The C extractor adds a dated header. For the extraction copy, the replay
+prepends one newline so the header and the first declaration have separate
+tokens. The original package undergoes a separate full verification. The
+archive fingerprints the slice's comment-free token sequence for replay
+across dates. The output directory retains the extracts and raw tool logs.
+
+[Upstream database revision](https://github.com/metamath/set.mm/blob/cf7f961faff0f17b72f05daf986daed963184da4/set.mm#L571) ·
+[C implementation revision](https://github.com/metamath/metamath-exe/tree/7e73c63c8827dc233e3e73148ff58a3fab864836) ·
+[Comparison record](../../../artifacts/task_04/project030-source-repair/upstream-basis.json)
