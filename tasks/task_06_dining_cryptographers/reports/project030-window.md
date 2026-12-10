@@ -922,3 +922,38 @@ python artifacts/task_06/project030-middle/suspended_memory.py SEED --compare-co
 ```
 
 [Raw paired phase measurements](../../../artifacts/task_06/project030-middle/phase-rss.json)
+
+### RPN replay share of candidate feedback
+
+At ProofScaffold `65050ee216d56a8f60a4820a6925cedfeb177f63`, six fresh-process
+pairs per theorem replayed the 24 distinct middle edits with suffix reuse
+enabled. Each pair alternated which arm started first. Both arms timed the
+parent's write/flush through reading the complete response line. The instrumented
+worker also timed one call to `Attempt._check_rpn` per candidate, including
+stack advancement, checkpoints and suffix convergence. The seed check was
+discarded. Receipt validation happened outside the timer. All 576 terminal
+replies matched the archived verdicts, diagnostic hashes and work counters.
+
+| Target | Candidate group | Control mean round trip (ms) | Instrumented mean round trip (ms) | RPN share of instrumented round trip |
+| --- | --- | ---: | ---: | ---: |
+| dc_parity_table | all | 2.970 | 3.100 | 44.9% |
+| dc_parity_table | accepted_locally | 2.272 | 2.227 | 16.4% |
+| dc_parity_table | rejected | 3.754 | 3.920 | 59.9% |
+| dc_payer_bijection_table | all | 2.581 | 2.866 | 38.1% |
+| dc_payer_bijection_table | accepted_locally | 1.976 | 2.129 | 14.9% |
+| dc_payer_bijection_table | rejected | 3.225 | 3.473 | 53.3% |
+
+Cells give medians across six rounds. Each round uses the mean latency and
+the ratio of summed inner time to summed round-trip time for the indicated
+group. The deletion/repair mix is fixed at 50/50. Longer replays on rejected
+candidates account for much of the opportunity. With zero boundary cost, a
+hypothetical 2× speedup of the entire RPN section would reduce mixed
+round-trip time by roughly 19–22% at these measured shares. A native
+prototype needs an uninstrumented Python/native comparison to establish any
+actual gain. The control and instrumented timings above are both Python.
+The timed path excludes model generation, process startup and full verification.
+
+Run `python artifacts/task_06/project030-middle/replay_share.py replay SEED`
+with the pinned seed and policies.
+[Per-candidate timings](../../../artifacts/task_06/project030-middle/replay-share.json) ·
+[Independent candidate receipts](../../../artifacts/task_06/project030-middle/distinct-stream.json)
