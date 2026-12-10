@@ -1,0 +1,14 @@
+$( Task 04 proposed propositional basis, including syntax constructors. $)
+$c wff |- ( ) -> -. $.
+$v a b c $.
+fa $f wff a $.
+fb $f wff b $.
+fc $f wff c $.
+wi $a wff ( a -> b ) $.
+wn $a wff -. a $.
+ax-1 $a |- ( a -> ( b -> a ) ) $.
+ax-2 $a |- ( ( a -> ( b -> c ) ) -> ( ( a -> b ) -> ( a -> c ) ) ) $.
+ax-3 $a |- ( ( -. a -> -. b ) -> ( b -> a ) ) $.
+${ premise $e |- a $.
+   implication $e |- ( a -> b ) $.
+   ax-mp $a |- b $. $}

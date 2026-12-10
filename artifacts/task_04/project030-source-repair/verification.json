@@ -1,0 +1,82 @@
+{
+  "artifact_bytes": 996874,
+  "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "audit": {
+    "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+    "axiom_frames": 58,
+    "expected_exports_sha256": "20f83adf68263fee69aa6015137386addb6666b9bf80df200e0bc25c6ed6b0ae",
+    "export_frames": 1,
+    "forbidden_dependencies": {
+      "five_hat_conclusion": [
+        "ax-10",
+        "ax-11",
+        "ax-12",
+        "ax-13",
+        "ax-4",
+        "ax-5",
+        "ax-6",
+        "ax-7",
+        "ax-8",
+        "ax-9",
+        "ax-gen",
+        "cv0",
+        "df-3an",
+        "df-3or",
+        "df-an",
+        "df-bi",
+        "df-cad",
+        "df-eu",
+        "df-ex",
+        "df-fal",
+        "df-had",
+        "df-ifp",
+        "df-mo",
+        "df-nan",
+        "df-nf",
+        "df-nor",
+        "df-or",
+        "df-sb",
+        "df-tru",
+        "df-xor",
+        "w3a",
+        "w3o",
+        "wa",
+        "wal",
+        "wb",
+        "wcad",
+        "wcel",
+        "wceq",
+        "weq",
+        "weu",
+        "wex",
+        "wfal",
+        "whad",
+        "wif",
+        "wmo",
+        "wnan",
+        "wnf",
+        "wnor",
+        "wo",
+        "wsb",
+        "wtru",
+        "wxo"
+      ]
+    }
+  },
+  "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "encoding": "normal",
+  "python_version": "3.12.13",
+  "schema": "proof-scaffold.workspace-verification.v1",
+  "verifiers": {
+    "knife": {
+      "returncode": 0,
+      "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+    },
+    "mmverify": {
+      "returncode": 0,
+      "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+    }
+  }
+}

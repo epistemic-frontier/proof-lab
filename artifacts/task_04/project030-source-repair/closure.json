@@ -1,0 +1,23 @@
+{
+  "target": "five_hat_conclusion",
+  "target_axioms_sha256": "db1ddfc9598a4208fae9b36c829e4b318305941f1180be467eb7552cd74fb5fb",
+  "direct_assertions": [
+    "ax-mp",
+    "con3",
+    "wi",
+    "wn"
+  ],
+  "reachable_axioms": [
+    "ax-1",
+    "ax-2",
+    "ax-3",
+    "ax-mp",
+    "wi",
+    "wn"
+  ],
+  "reachable_theorems_including_target": 27,
+  "negative_controls": {
+    "extra_premise": "changed theorem export frame: five_hat_conclusion",
+    "exclude_ax3": "forbidden dependency: five_hat_conclusion -> con3 -> con3d -> con1d -> con4d -> con4 -> ax-3"
+  }
+}
