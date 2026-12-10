@@ -388,3 +388,36 @@ the Task 06 control's `seed.mm`, and this Lab checkout:
 ```
 
 [Paired comparison script and raw results](../../../artifacts/task_06/project030-prefix)
+
+### Cost of collecting dependencies after a successful edit
+
+The workspace computes direct dependencies before testing for cycles. On 50
+accepted payer-table suffix edits, cProfile attributed 0.887 s cumulative to
+the baseline generator filtering repeated RPN labels, out of a 1.172 s profiled
+batch. Only 0.023 s cumulative was spent checking the 23-instruction suffixes.
+The candidate collects distinct proof labels before looking them up in the
+import table. It still reads the full proof and checks the current dependency
+graph on each acceptance.
+
+Rerunning the paired benchmark without profiling gave the following warm
+latencies. All eight edit cases matched the baseline's status, diagnostic
+digest and checked/reused step counts in both modes.
+
+| Successful suffix replacement | Previous p50 / p95 (ms) | Candidate p50 / p95 (ms) | Rechecked steps |
+| --- | ---: | ---: | ---: |
+| dc_parity_table | 5.72 / 14.35 | 2.07 / 3.13 | 63 |
+| dc_payer_bijection_table | 5.54 / 8.00 | 1.99 / 2.56 | 23 |
+
+These figures cover local edits on this warmed seed. Middle replacements
+still replay over 26,000 steps. In the payer-table middle replacement, p50
+improved but p95 was higher in this run. Deletion rejections skip dependency
+collection. Re-integrating the two accepted suffix edits reproduced the
+archived verifier receipt byte for byte, including the cold rebuild digest.
+
+Use the preceding paired benchmark command for raw timings. For the separate
+cProfile trace, run `profile_suffix.py` from the same directory with the same
+seed and interpreter. Compare the baseline at
+`949c05b75de8882f5107fe5b0a0cc64deec2e137` and the candidate at
+`d416ff76f5ea00d6b9ca3f3bce22b1f86267fa4d`.
+[Candidate samples](../../../artifacts/task_06/project030-prefix/distinct-labels.json) ·
+[Implementation](https://github.com/epistemic-frontier/proof-scaffold/pull/66)
