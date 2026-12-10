@@ -707,3 +707,29 @@ Run `python artifacts/task_06/project030-middle/stream_budget.py SEED`
 with ProofScaffold revision `2c4b6a120d60e830abe78fe2d4d6cbbf0f776d75`
 and the same pinned policies. [Counts and offsets](../../../artifacts/task_06/project030-middle/stream-budget.json) ·
 [Independent verifier results for the candidate corpus](../../../artifacts/task_06/project030-middle/distinct-stream.json)
+
+### Continuing checks across bounded requests
+
+A resident worker with one retention slot checked the same 48 candidates
+under each of the three budgets. The driver continued each incomplete
+candidate to completion before sending the next one. Each resume used a
+fresh token and the same step allowance. The driver checked every
+suspension offset, every slice's executed count and each terminal verdict
+and diagnostic against the audited candidate archive.
+
+| Steps per slice | Additional resume requests | Total executed RPN steps | Repeated steps avoided versus an uncapped retry |
+| ---: | ---: | ---: | ---: |
+| 63 | 369 | 24,107 | 3,024 |
+| 64 | 340 | 24,107 | 1,536 |
+| 1,024 | 12 | 24,107 | 12,288 |
+
+For each budget, the sum of executed steps matched one uninterrupted
+check per candidate. The final column is the first slice's executed work
+for each candidate that required resubmission in the preceding experiment.
+Small slices increased protocol round trips. This experiment measures work
+and protocol correctness; it does not measure elapsed-time savings.
+
+Run `python artifacts/task_06/project030-middle/stream_resume.py SEED`
+with ProofScaffold revision `688eb29e5d8089ce162ec25add6a67c458b12837`
+and the pinned policies. [Per-candidate slice counts](../../../artifacts/task_06/project030-middle/stream-resume.json) ·
+[Reference candidate verdicts](../../../artifacts/task_06/project030-middle/distinct-stream.json)
