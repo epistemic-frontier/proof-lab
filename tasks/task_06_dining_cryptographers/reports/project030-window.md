@@ -836,3 +836,39 @@ Run `python artifacts/task_06/project030-middle/suspended_memory.py SEED`
 on Linux with the same policies and ProofScaffold revision
 `792e5e00f2a95ec3bff47e789550627955203927`.
 [Per-process PSS samples and trial order](../../../artifacts/task_06/project030-middle/suspended-memory.json)
+
+### Allocation sites in the suspended worker
+
+After the stream initialized the Task 06 seed and response template, a
+tracemalloc replay compared live allocations with 0 and 24 retained
+candidates at the same 63-step boundary. The in-process harness drives the
+worker's normal JSON line handler. Snapshots follow a garbage collection
+and include blocks whose allocation site is under `src/skfd`. Net sizes
+are relative to each stream's ready snapshot. This attribution excludes
+the existing seed, Python standard-library allocation sites and allocator
+pages measured by the earlier process PSS experiment.
+
+| Target | Net live bytes at 24 (MiB) | Edited RPN tuples (MiB) | Tuple share | Net after cancel (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Parity | 11.32 | 10.03 | 88.6% | 2.57 |
+| Payer | 11.08 | 9.80 | 88.4% | 2.57 |
+
+For each target the tuple concatenation in `Attempt.replace_steps` accounts
+for 24 live allocations, one per suspended edit. Each copies the sequence
+of token references across the entire proof. The next three largest sites
+are the retained prefix checkpoint dictionary, the fork's checkpoint copy
+and the shifted suffix checkpoint index. Together they account for about
+1.2 MiB per target. The zero-slot stream retained 1,064 traced bytes after
+the same 24 submissions.
+
+After all candidates were cancelled, the tuple-splice site disappeared
+from the live allocation difference. Refilling the slots reproduced the
+dominant allocation. Completing the refilled candidates in reverse order
+returned all 48 verdicts, diagnostic digests and normalized work counters
+recorded in the audited corpus. The next storage experiment can compare a
+shared seed with a small patch against these full-tuple copies, measuring
+both the memory held during suspension and the cost to resume checking.
+
+Run `python artifacts/task_06/project030-middle/retained_allocations.py SEED`
+using ProofScaffold revision `792e5e00f2a95ec3bff47e789550627955203927`.
+[Allocation sites, source lines, block counts and phase snapshots](../../../artifacts/task_06/project030-middle/retained-allocations.json)

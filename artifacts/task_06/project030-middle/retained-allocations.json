@@ -1,0 +1,918 @@
+{
+  "seed_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "archive_sha256": "28d2a94add0087c69f21ad08207aeead7474a0f9968595ffbb584276837b3615",
+  "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+  "targets": {
+    "dc_parity_table": {
+      "0": {
+        "ready": {
+          "net_bytes": 0,
+          "sites": []
+        },
+        "after_24": {
+          "net_bytes": 1064,
+          "sites": [
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 32,
+              "net_blocks": 1
+            }
+          ]
+        }
+      },
+      "24": {
+        "ready": {
+          "net_bytes": 0,
+          "sites": []
+        },
+        "after_24": {
+          "net_bytes": 11872080,
+          "sites": [
+            {
+              "file": "proof/session.py",
+              "line": 350,
+              "source": "updated = self._proof[:start] + steps + self._proof[stop:]",
+              "net_bytes": 10519200,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 371,
+              "source": "self._points = {i: cp for i, cp in self._points.items() if i <= keep}",
+              "net_bytes": 444288,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 339,
+              "source": "child._points = self._points.copy()",
+              "net_bytes": 443424,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 369,
+              "source": "points = {j + delta: cp for j, cp in points.items() if j >= stop}",
+              "net_bytes": 358352,
+              "net_blocks": 4856
+            },
+            {
+              "file": "proof/session.py",
+              "line": 136,
+              "source": "return tuple(tokens)",
+              "net_bytes": 67864,
+              "net_blocks": 64
+            },
+            {
+              "file": "proof/session.py",
+              "line": 493,
+              "source": "self._points[stop] = (tuple(stack), opened)",
+              "net_bytes": 12680,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 377,
+              "source": "counts = self._dependency_counts.copy()",
+              "net_bytes": 11136,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 301,
+              "source": "self._dependencies: frozenset[str] = frozenset()",
+              "net_bytes": 5184,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 333,
+              "source": "child = Attempt(",
+              "net_bytes": 4224,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 370,
+              "source": "self._suffix = (stop + delta, points)",
+              "net_bytes": 2056,
+              "net_blocks": 47
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_cancel": {
+          "net_bytes": 2632,
+          "sites": [
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 344,
+              "source": "feedback = {\"target\": target, \"status\": \"cancelled\"}",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_refill": {
+          "net_bytes": 11871408,
+          "sites": [
+            {
+              "file": "proof/session.py",
+              "line": 350,
+              "source": "updated = self._proof[:start] + steps + self._proof[stop:]",
+              "net_bytes": 10519200,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 371,
+              "source": "self._points = {i: cp for i, cp in self._points.items() if i <= keep}",
+              "net_bytes": 444288,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 339,
+              "source": "child._points = self._points.copy()",
+              "net_bytes": 443424,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 369,
+              "source": "points = {j + delta: cp for j, cp in points.items() if j >= stop}",
+              "net_bytes": 358352,
+              "net_blocks": 4856
+            },
+            {
+              "file": "proof/session.py",
+              "line": 136,
+              "source": "return tuple(tokens)",
+              "net_bytes": 67864,
+              "net_blocks": 64
+            },
+            {
+              "file": "proof/session.py",
+              "line": 493,
+              "source": "self._points[stop] = (tuple(stack), opened)",
+              "net_bytes": 12288,
+              "net_blocks": 41
+            },
+            {
+              "file": "proof/session.py",
+              "line": 377,
+              "source": "counts = self._dependency_counts.copy()",
+              "net_bytes": 11136,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 301,
+              "source": "self._dependencies: frozenset[str] = frozenset()",
+              "net_bytes": 5184,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 333,
+              "source": "child = Attempt(",
+              "net_bytes": 4224,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 370,
+              "source": "self._suffix = (stop + delta, points)",
+              "net_bytes": 1776,
+              "net_blocks": 42
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_completion": {
+          "net_bytes": 2664,
+          "sites": [
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 32,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 431,
+              "source": "count += 1",
+              "net_bytes": 32,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 429,
+              "source": "for i in range(start, stop):",
+              "net_bytes": 32,
+              "net_blocks": 1
+            }
+          ]
+        }
+      }
+    },
+    "dc_payer_bijection_table": {
+      "0": {
+        "ready": {
+          "net_bytes": 0,
+          "sites": []
+        },
+        "after_24": {
+          "net_bytes": 1064,
+          "sites": [
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 32,
+              "net_blocks": 1
+            }
+          ]
+        }
+      },
+      "24": {
+        "ready": {
+          "net_bytes": 0,
+          "sites": []
+        },
+        "after_24": {
+          "net_bytes": 11622792,
+          "sites": [
+            {
+              "file": "proof/session.py",
+              "line": 350,
+              "source": "updated = self._proof[:start] + steps + self._proof[stop:]",
+              "net_bytes": 10278048,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 371,
+              "source": "self._points = {i: cp for i, cp in self._points.items() if i <= keep}",
+              "net_bytes": 444288,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 339,
+              "source": "child._points = self._points.copy()",
+              "net_bytes": 443424,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 369,
+              "source": "points = {j + delta: cp for j, cp in points.items() if j >= stop}",
+              "net_bytes": 362632,
+              "net_blocks": 4702
+            },
+            {
+              "file": "proof/session.py",
+              "line": 136,
+              "source": "return tuple(tokens)",
+              "net_bytes": 56312,
+              "net_blocks": 96
+            },
+            {
+              "file": "proof/session.py",
+              "line": 493,
+              "source": "self._points[stop] = (tuple(stack), opened)",
+              "net_bytes": 11816,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 377,
+              "source": "counts = self._dependency_counts.copy()",
+              "net_bytes": 11136,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 301,
+              "source": "self._dependencies: frozenset[str] = frozenset()",
+              "net_bytes": 5184,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 333,
+              "source": "child = Attempt(",
+              "net_bytes": 4224,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 370,
+              "source": "self._suffix = (stop + delta, points)",
+              "net_bytes": 2056,
+              "net_blocks": 47
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_cancel": {
+          "net_bytes": 2632,
+          "sites": [
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 344,
+              "source": "feedback = {\"target\": target, \"status\": \"cancelled\"}",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_refill": {
+          "net_bytes": 11622120,
+          "sites": [
+            {
+              "file": "proof/session.py",
+              "line": 350,
+              "source": "updated = self._proof[:start] + steps + self._proof[stop:]",
+              "net_bytes": 10278048,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 371,
+              "source": "self._points = {i: cp for i, cp in self._points.items() if i <= keep}",
+              "net_bytes": 444288,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 339,
+              "source": "child._points = self._points.copy()",
+              "net_bytes": 443424,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 369,
+              "source": "points = {j + delta: cp for j, cp in points.items() if j >= stop}",
+              "net_bytes": 362632,
+              "net_blocks": 4702
+            },
+            {
+              "file": "proof/session.py",
+              "line": 136,
+              "source": "return tuple(tokens)",
+              "net_bytes": 56312,
+              "net_blocks": 96
+            },
+            {
+              "file": "proof/session.py",
+              "line": 493,
+              "source": "self._points[stop] = (tuple(stack), opened)",
+              "net_bytes": 11424,
+              "net_blocks": 41
+            },
+            {
+              "file": "proof/session.py",
+              "line": 377,
+              "source": "counts = self._dependency_counts.copy()",
+              "net_bytes": 11136,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 301,
+              "source": "self._dependencies: frozenset[str] = frozenset()",
+              "net_bytes": 5184,
+              "net_blocks": 24
+            },
+            {
+              "file": "proof/session.py",
+              "line": 333,
+              "source": "child = Attempt(",
+              "net_bytes": 4224,
+              "net_blocks": 48
+            },
+            {
+              "file": "proof/session.py",
+              "line": 370,
+              "source": "self._suffix = (stop + delta, points)",
+              "net_bytes": 1776,
+              "net_blocks": 42
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/session.py",
+              "line": 427,
+              "source": "stop = min(stop, start + max_checked_steps)",
+              "net_bytes": 384,
+              "net_blocks": 12
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 336,
+              "net_blocks": 3
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 358,
+              "source": "feedback = {",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            }
+          ]
+        },
+        "after_completion": {
+          "net_bytes": 2632,
+          "sites": [
+            {
+              "file": "proof/scheduler.py",
+              "line": 224,
+              "source": "self._suspended[ticket] = child",
+              "net_bytes": 1104,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 366,
+              "source": "tickets[token] = limit.ticket",
+              "net_bytes": 768,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 354,
+              "source": "scheduled = queue.run_next()",
+              "net_bytes": 344,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/scheduler.py",
+              "line": 145,
+              "source": "self._pending[ticket] = _PendingCandidate(",
+              "net_bytes": 224,
+              "net_blocks": 2
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 291,
+              "source": "return start, stop, steps",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/agent_handoff.py",
+              "line": 31,
+              "source": "result = dict(pairs)",
+              "net_bytes": 64,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 455,
+              "source": "position = i + 1",
+              "net_bytes": 32,
+              "net_blocks": 1
+            },
+            {
+              "file": "proof/session.py",
+              "line": 429,
+              "source": "for i in range(start, stop):",
+              "net_bytes": 32,
+              "net_blocks": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}
