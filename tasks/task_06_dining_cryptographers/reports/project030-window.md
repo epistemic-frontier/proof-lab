@@ -733,3 +733,37 @@ Run `python artifacts/task_06/project030-middle/stream_resume.py SEED`
 with ProofScaffold revision `688eb29e5d8089ce162ec25add6a67c458b12837`
 and the pinned policies. [Per-candidate slice counts](../../../artifacts/task_06/project030-middle/stream-resume.json) ·
 [Reference candidate verdicts](../../../artifacts/task_06/project030-middle/distinct-stream.json)
+
+### Elapsed time for continuation and warm retry
+
+Each route checks all 48 archived candidates with the same first-slice
+budget and suffix reuse. Continuation uses one resident stream with a single
+retained slot. Retry submits each incomplete candidate to a second, already
+warm uncapped stream. The three processes are warmed before measurement.
+Six paired rounds alternate route order within each target and budget.
+The timer for a candidate starts just before sending its prepared response
+and stops after decoding its terminal verdict. It includes control-message
+construction, suspension checks and pipe round trips.
+
+| First-slice budget | Requests for 48 candidates, retry / resume | Sum of terminal latencies (ms), retry / resume | Candidate terminal p95 (ms), retry / resume | Rounds with lower summed time for resume |
+| ---: | ---: | ---: | ---: | ---: |
+| 63 | 96 / 417 | 200.48 / 169.80 | 6.38 / 7.51 | 6/6 |
+| 64 | 72 / 388 | 150.15 / 155.67 | 5.51 / 6.89 | 0/6 |
+| 1,024 | 60 / 60 | 150.00 / 109.07 | 7.55 / 4.23 | 6/6 |
+
+For each round the summed latency covers both separately timed theorem
+runs. The table reports the median of those six sums. The nearest-rank p95
+uses the 288 candidate latencies per route and budget. All 1,728 terminal
+verdicts, diagnostic digests and normalized counters matched the archive.
+
+At 63 steps every candidate needed a second request. Continuation reduced
+the summed time, while slower candidates had a higher p95. At 64 steps all
+24 repairs completed in one request on both routes. The remaining deletions
+required many short continuations and the summed time favored warm retry.
+At 1,024 steps the 12 incomplete candidates each needed one more request
+on either route, and continuation reduced both metrics. Startup cost,
+resident memory and model time are outside these measurements.
+
+Run `python artifacts/task_06/project030-middle/continuation_latency.py SEED`
+with the pinned ProofScaffold revision and policies from the continuation
+experiment above. [Per-candidate first and terminal timings, requests and executed steps](../../../artifacts/task_06/project030-middle/continuation-latency.json)
