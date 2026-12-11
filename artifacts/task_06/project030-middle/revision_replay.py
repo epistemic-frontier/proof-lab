@@ -74,6 +74,10 @@ def replay_options(mode: str) -> dict[str, object]:
 
 
 def worker(args: argparse.Namespace) -> None:
+    if args.scaffold_src:
+        loaded = Path(sys.modules[LocalResult.__module__].__file__ or "").resolve()
+        if loaded != args.scaffold_src / "skfd/proof/session.py":
+            raise ValueError(f"unexpected session implementation: {loaded}")
     adapter = importlib.import_module("shared_worker")
     options = replay_options(args.mode)
     timers = adapter.ReplayTimings() if args.worker_sample == "phases" else None
@@ -147,6 +151,8 @@ def trial(
     expected: list[dict[str, object]],
     final_hash: str,
     worker_sample: Literal["control", "phases"] | None = None,
+    *,
+    scaffold_src: Path | None = None,
 ) -> Trial:
     fd, sha = image
     cmd = [
@@ -169,11 +175,20 @@ def trial(
     ]
     if worker_sample:
         cmd.extend(("--worker-sample", worker_sample))
+    env = None
+    if scaffold_src is not None:
+        cmd.extend(("--scaffold-src", str(scaffold_src)))
+        paths = [
+            str(scaffold_src),
+            *filter(None, os.environ.get("PYTHONPATH", "").split(os.pathsep)),
+        ]
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join(paths)}
     memory: dict[str, dict[str, int]] = {}
     worker_rows = []
     rows = []
     with subprocess.Popen(
         cmd,
+        env=env,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         pass_fds=(fd,) if mode != "python" else (),
@@ -492,6 +507,7 @@ if __name__ == "__main__":
             "adaptive-8",
         ),
     )
+    parser.add_argument("--scaffold-src", type=Path)
     parser.add_argument("--worker-sample", choices=("control", "phases"))
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
