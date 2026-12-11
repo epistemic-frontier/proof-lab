@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 REPLAY = HERE.parents[1] / "task_06" / "project030-middle"
 sys.path.insert(0, str(REPLAY))
 from distinct_stream import digest, encode  # noqa: E402
-from revision_replay import Edit, replay_options, trial, verdict  # noqa: E402
+from revision_replay import EDITED_PREFIX_WORDS, Edit, replay_options, trial, verdict  # noqa: E402
 
 TARGETS = {"five_hat_conclusion": "con3", "mercolem6": "merco2", "minimp-syllsimp": "mp2"}
 ARMS = ("python", "mapped", "mapped_repeat")
@@ -152,6 +152,7 @@ def integrate(
     edits: list[Edit],
     expected: list[dict[str, object]],
     proof: tuple[str, ...],
+    prefix_trace: list[list[int | None]] | None = None,
 ) -> list[list[int]]:
     attempt = session.start_attempt(reuse_suffix=True)
     if attempt.check().status != "accepted_locally":
@@ -163,6 +164,13 @@ def integrate(
         if json.loads(encode(verdict(result))) != ref:
             raise ValueError(f"{session.environment.target} revision {rev + 1}: diagnostic differs")
         counts.append([result.checked_steps, result.reused_steps])
+        if prefix_trace is not None:
+            cache = attempt.edited_prefix
+            if cache is not None and cache.allocated_words > EDITED_PREFIX_WORDS:
+                raise ValueError("native checkpoint exceeded its buffer budget")
+            prefix_trace.append(
+                [cache.position, cache.allocated_words, cache.restores] if cache else [None, 0, 0]
+            )
     attempt.commit(revision=len(edits))
     if session.proof_tokens != proof:
         raise ValueError("committed proof differs from reference")
@@ -175,13 +183,21 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     if Path(adapter.__file__ or "").resolve() != args.adapter.resolve():
         raise ValueError("unexpected shared worker")
     task, callees = prepare(args, root)
-    workspaces = {arm: Handoff.load(task) for arm in ("python", "mapped")}
+    modes = (
+        {"mapped": "adaptive-8", "prefix": "edited-prefix"}
+        if args.edited_prefix
+        else {"python": "python", "mapped": "adaptive-8"}
+    )
+    arms = ("mapped", "prefix", "prefix_repeat") if args.edited_prefix else ARMS
+    archived = json.loads((HERE / "first.json").read_bytes()) if args.edited_prefix else None
+    workspaces = {arm: Handoff.load(task) for arm in modes}
+    base = next(iter(workspaces.values()))
     seed_record = root / "seed-verification.json"
-    if workspaces["python"].verify(args.knife, seed_record, final=True) != args.seed.read_bytes():
+    if base.verify(args.knife, seed_record, final=True) != args.seed.read_bytes():
         raise ValueError("base verification changed the seed")
     targets = {}
     for name, lemma in TARGETS.items():
-        session = workspaces["python"].workspace.session(name)
+        session = base.workspace.session(name)
         seed_length = len(session.proof_tokens)
         edits, actions, sites = trajectory(session, callees.session(lemma), lemma)
         expected, proof = reference(session, edits, actions)
@@ -189,6 +205,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
         with adapter.checkpoint_image(session) as image:
             prepare_ns = perf_counter_ns() - prepare_start
             image_bytes = os.fstat(image[0]).st_size
+            prefix_trace: list[list[int | None]] = []
             work = {}
             for arm, handoff in workspaces.items():
                 target = handoff.workspace.session(name)
@@ -196,20 +213,22 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
                     nullcontext()
                     if arm == "python"
                     else adapter.shared_replay(
-                        args.extension, {name: image}, **replay_options("adaptive-8")
+                        args.extension, {name: image}, **replay_options(modes[arm])
                     )
                 )
                 with context:
-                    work[arm] = integrate(target, edits, expected, proof)
+                    work[arm] = integrate(
+                        target, edits, expected, proof, prefix_trace if arm == "prefix" else None
+                    )
             rounds = []
-            orders = list(permutations(ARMS))
+            orders = list(permutations(arms))
             for order in orders + orders[::-1]:
                 samples = {}
                 for arm in order:
-                    route = "python" if arm == "python" else "mapped"
+                    route = arm.removesuffix("_repeat")
                     result = trial(
                         args,
-                        "python" if route == "python" else "adaptive-8",
+                        modes[route],
                         name,
                         edits,
                         image,
@@ -238,16 +257,46 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
             "image_bytes": image_bytes,
             "image_prepare_ns": prepare_ns,
         }
+        if archived is not None:
+            prior = archived["targets"][name]
+            for field in (
+                "anchors",
+                "edits_sha256",
+                "expected",
+                "image_sha256",
+                "final_proof_hash",
+            ):
+                if targets[name][field] != prior[field]:
+                    raise ValueError(f"{name}: archived {field} differs")
+            if work["mapped"] != prior["checked_reused"]["mapped"]:
+                raise ValueError(f"{name}: baseline replay work differs")
+            targets[name]["prefix_trace"] = prefix_trace
     receipts = {}
     artifacts = []
     for arm, handoff in workspaces.items():
         path = root / f"{arm}-verification.json"
         artifacts.append(handoff.verify(args.knife, path, final=True))
         receipts[arm] = json.loads(path.read_bytes())
-    if artifacts[0] != artifacts[1] or receipts["python"] != receipts["mapped"]:
+    left, right = receipts.values()
+    if artifacts[0] != artifacts[1] or left != right:
         raise ValueError("release bytes or receipts differ")
+    if archived is not None:
+        # Verifier binary digests and interpreter versions may differ across hosts.
+        for key in ("artifact_sha256", "cold_rebuild_sha256", "committed_edits_sha256", "audit"):
+            if left[key] != archived["verification"]["mapped"][key]:
+                raise ValueError(f"archived release differs on {key}")
     return {
-        "schema": "proof-lab.inline-replay.v1",
+        "schema": "proof-lab.edited-prefix.v1"
+        if args.edited_prefix
+        else "proof-lab.inline-replay.v1",
+        **(
+            {
+                "prefix_word_budget": EDITED_PREFIX_WORDS,
+                "prefix_trace_columns": ["position", "allocated_words", "restores"],
+            }
+            if args.edited_prefix
+            else {}
+        ),
         "targets": targets,
         "seed_verification": json.loads(seed_record.read_bytes()),
         "verification": receipts,
@@ -266,5 +315,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument(
+        "--edited-prefix",
+        action="store_true",
+        help="compare mapped replay with one private edited checkpoint",
+    )
     with TemporaryDirectory() as temp:
         print(json.dumps(run(parser.parse_args(), Path(temp)), indent=2))
