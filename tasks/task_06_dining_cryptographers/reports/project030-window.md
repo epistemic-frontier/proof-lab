@@ -1233,3 +1233,51 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Per-revision unchanged labels, segment bounds, timings, checked steps and verification record](../../../artifacts/task_06/project030-middle/segmented-payload.json)
+
+### Fixed edit budget across dense and sparse layouts
+
+The previous trajectory varied both the number and spacing of edits. This experiment inserts exactly 32 proof labels into each table proof. It varies the number of disjoint insertion sites (2, 4, 8, 16 or 32) independently of the total number of unchanged seed labels between the first and last sites (32, 128, 512, 2,048 or 8,192). A single site with zero gap provides a dense control. For a fixed gap, the first and last seed positions are identical across segment counts. The contiguous payload therefore always contains 32 plus the gap in label IDs, while the segmented payload contains 32 IDs and one descriptor per site.
+
+The repeatable edit is a call to a proved identity on well-formed formulas, `p030-wff-id $p wff ph $= wph $.`. The runner adds this helper to a temporary copy of the pinned seed, then inserts calls immediately after steps that produce a `wff`. Every call returns the formula already on top of the stack. Both theorems keep their original statements, and the same independently pinned policies cover the 58 axiom frames and six exports. These controlled edits make dense and sparse candidates possible on the same proofs. The previous section measures the archived repair trajectory.
+
+Each worker opens a fresh attempt for a sample, warms the seed, inserts 31 labels from left to right and checks each group. The coordinator times the final one-label insertion from sending the JSON patch through receipt of the verdict and work counts. This time includes Python splice maintenance, PyO3 conversions, Rust replay and the workspace graph check. Setup, subsequent inspection and full verification are outside the timer. Each target has 12 fresh process pairs with alternating arm order and a deterministically shuffled layout order. Each pair repeats each layout three times per arm. Both workers use the same mapped seed, native binary, trimming options and eight-range history. [Native implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/16dbc1890dc801ce0e68385f55992113847881e0/benchmarks/project030/native)
+
+The table gives median within-pair savings per final edit in microseconds, rounded to the nearest microsecond. Each cell lists parity / payer. A positive value favors segmented transport. Within a process pair each arm contributes the median of its three samples before subtraction.
+
+| Insertion sites | 32 gap labels | 128 gap labels | 512 gap labels | 2,048 gap labels | 8,192 gap labels |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | −2 / −5 | +5 / 0 | +49 / +10 | +214 / +227 | +897 / +893 |
+| 4 | +1 / −2 | −10 / −1 | +55 / +40 | +205 / +218 | +836 / +839 |
+| 8 | −1 / +9 | −11 / 0 | +54 / +58 | +207 / +220 | +823 / +905 |
+| 16 | −14 / −21 | +5 / −22 | +30 / +63 | +203 / +199 | +890 / +933 |
+| 32 | −35 / −46 | −16 / −17 | +44 / +35 | +180 / +200 | +802 / +870 |
+
+At a gap of 32 labels with 32 insertion sites, contiguous transport was faster in all 12 parity pairs and 11 of the 12 payer pairs. At 8,192 gap labels with the same 32 sites, median round trips fell from 1.213 to 0.370 ms on parity and from 1.263 to 0.393 ms on payer. Every combination at 2,048 or 8,192 gap labels favored segmented transport in at least 11 of 12 pairs. The single-site dense control had paired median savings of −7 µs on parity and −17 µs on payer.
+
+After the initial sweep, a second cohort tested 256 and 384 gap labels, repeated the five 512-gap layouts, and repeated the single-site control. The original anchors, placements and proof hashes matched on every repeated layout. Values below are the paired median savings in microseconds for parity / payer.
+
+| Insertion sites | 256 gap labels | 384 gap labels | 512 gap labels, repeat |
+| ---: | ---: | ---: | ---: |
+| 2 | +22 / +42 | +51 / +37 | +43 / +51 |
+| 4 | +22 / +26 | +39 / +29 | +60 / +52 |
+| 8 | +18 / +10 | +32 / +38 | +60 / +42 |
+| 16 | +1 / +16 | +24 / +32 | +30 / +32 |
+| 32 | +17 / −15 | +5 / −3 | +18 / +39 |
+
+At 256 and 384 gap labels the 32-site payer candidate still favored a contiguous payload. With 512 gap labels, segmented transport had positive paired median savings at all five segment counts on both theorems in both cohorts. Each of those cells favored segments in at least 8 of 12 pairs. On this host, 512 skipped seed labels is the first tested gap with that repeatable result across the whole grid. The threshold applies to 32 inserted labels, successful checks, a warm worker and this final one-label request. An adaptive worker could use 512 as its first experimental cutoff. Choosing a production default also requires timing the cost of maintaining both representations and switching between them over mixed edit sequences.
+
+Across the two sweeps, all 6,048 timed replies accepted the expected candidate. For every layout the arms replayed and reused identical step counts. Untimed inspection checked the actual segment descriptors, contiguous width and assembled proof hash. Cold Python replay independently checked both targets for each layout. The controlled seed and all 36 distinct edited monoliths passed the frame audit, deterministic cold rebuild, mmverify and metamath-knife. These receipts cover the experimental proofs. The admitted Task 06 package continues to use its pinned source.
+
+To reproduce on Linux, build the locked native extension in the linked ProofScaffold revision. Start with the pinned Task 06 seed and its adjacent policies. Run both commands under the same Python environment and native verifier build. The refinement binds its record to the bytes of the first sweep and checks its repeated layouts against the earlier proof hashes, work counts and release receipts.
+
+```sh
+RUNNER=artifacts/task_06/project030-middle/payload_crossover.py
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" "$RUNNER" \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  > initial.json
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" "$RUNNER" \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --refine initial.json > refinement.json
+```
+
+[Initial sweep and release receipts](../../../artifacts/task_06/project030-middle/payload-crossover.json) · [Intermediate gaps and independent repeat](../../../artifacts/task_06/project030-middle/payload-refinement.json) · [Benchmark runner](../../../artifacts/task_06/project030-middle/payload_crossover.py)

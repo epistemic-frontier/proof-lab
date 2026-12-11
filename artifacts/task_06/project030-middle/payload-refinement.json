@@ -1,0 +1,6014 @@
+{
+  "schema": "proof-lab.payload-crossover.v1",
+  "task_seed_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+  "adapter_sha256": "d12cc4dac70cdf5d94c857d5ff90530f07007e1030f64319a60e05aa2b2ed76d",
+  "extension_sha256": "ad3b84dc99632d2ba55b622274b96a18b5f9b41d379bf3e398b9a05460150c90",
+  "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "affinity": [
+    0,
+    1
+  ],
+  "added_labels": 32,
+  "rounds": 12,
+  "repeats": 3,
+  "arms": [
+    "trim-both-8",
+    "segments-8"
+  ],
+  "layout_key": "segment_count/total_seed_gap_labels",
+  "base_verification": {
+    "artifact_bytes": 996906,
+    "artifact_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+    "audit": {
+      "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+      "axiom_frames": 58,
+      "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+      "export_frames": 6,
+      "forbidden_dependencies": {}
+    },
+    "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+    "cold_rebuild_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+    "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "encoding": "normal",
+    "python_version": "3.12.13",
+    "schema": "proof-scaffold.workspace-verification.v1",
+    "verifiers": {
+      "knife": {
+        "returncode": 0,
+        "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+      },
+      "mmverify": {
+        "returncode": 0,
+        "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+      }
+    }
+  },
+  "layout_verification": {
+    "1/0": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "a66a11e66e8040747ce82e3c309b1aaf68981228bf7795c04b9561dc5751c793",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "a66a11e66e8040747ce82e3c309b1aaf68981228bf7795c04b9561dc5751c793",
+      "committed_edits_sha256": "9bd340ad1800afb3f8ceede0034190a792c255358837fc45a123f94de3a89cc3",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "2/256": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "d25be9ac6cc87089f0bd6d2d745ac2cafe8bfa5ec156c08284d3a1d07b91d2ec",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "d25be9ac6cc87089f0bd6d2d745ac2cafe8bfa5ec156c08284d3a1d07b91d2ec",
+      "committed_edits_sha256": "0fa02bf8362cbafba2de306147b2831077bad5281bc0ff58c0f7c58bd4c60ace",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "4/256": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "fc034797f2d10b649e06f5744506e992feaba4bee7d5b1830efd077cc28d4e40",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "fc034797f2d10b649e06f5744506e992feaba4bee7d5b1830efd077cc28d4e40",
+      "committed_edits_sha256": "de31b031495fe39322936134ac6eded622f633a8f9e72feaf02d4f1f3fa60c7e",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "8/256": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "ad08465978fd684af90d79b52a07f2d7cf3407ca377af5389173f9c195a7ca02",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "ad08465978fd684af90d79b52a07f2d7cf3407ca377af5389173f9c195a7ca02",
+      "committed_edits_sha256": "de6e7ebeb25e2f9005756444ea1ff06064cd49ef1376ed2cb4e3a97d27555452",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "16/256": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "5e0850099298fc0a75af0ae30abd3735e6098dad19a272dd2f604dfda296f635",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "5e0850099298fc0a75af0ae30abd3735e6098dad19a272dd2f604dfda296f635",
+      "committed_edits_sha256": "431b1138140aec11870ace5fa50850a82fdf4d890df3229b6ca11afe38346d90",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "32/256": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "2674fd0daa641c229eb53ace8b6408b819fa00da7cdf0a2a54b22ce6786a0143",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "2674fd0daa641c229eb53ace8b6408b819fa00da7cdf0a2a54b22ce6786a0143",
+      "committed_edits_sha256": "545d0c9105729db41f09c896985c8ced65b595bb1f2d09e54ed99753d95dba86",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "2/384": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "2fc3a9e8c384287501e619d09818c5fc3bf608e2dc1279af0e59af613d40b622",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "2fc3a9e8c384287501e619d09818c5fc3bf608e2dc1279af0e59af613d40b622",
+      "committed_edits_sha256": "6585d68bcebf3a01f4ea4f4c96624afa92b2d0a075047500fb53ebcc49c627c1",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "4/384": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "de29f1b64d4529d9f323f1b689a7bdf74ba930843b24321d86879a4d0a9e744e",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "de29f1b64d4529d9f323f1b689a7bdf74ba930843b24321d86879a4d0a9e744e",
+      "committed_edits_sha256": "9fbe8d3f9e4ee248212dda601d5528fb8a2e5d7052c3792078f99a6235ab3c53",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "8/384": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "2d622b3519ada33fde44411d2dacc38abc6ec31cfc32a4029dad5e642eb688da",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "2d622b3519ada33fde44411d2dacc38abc6ec31cfc32a4029dad5e642eb688da",
+      "committed_edits_sha256": "0da9a6baabae04ade950866aa8c9016f09a147cfb1b16a8cccf8f899fbc3ebc9",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "16/384": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "c58d007ed04ba1ff5c95c492181c595e1c198ca3699ee5fa8674e1feeb077252",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "c58d007ed04ba1ff5c95c492181c595e1c198ca3699ee5fa8674e1feeb077252",
+      "committed_edits_sha256": "18390847a574cd02ac5f30b89670ff59d4ffbfc5fdb87e14c8f814fd4acddb52",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "32/384": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "dd7ebedfbf60be4420cc85da4ad7707f85431e36c2f3881b92058a0470a0a5a9",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "dd7ebedfbf60be4420cc85da4ad7707f85431e36c2f3881b92058a0470a0a5a9",
+      "committed_edits_sha256": "b2907ffeba3b8a17419c3cf445d4da9985e9b6637d80e1889e08c37eae9bf85b",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "2/512": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "2c2e54218060e6f3456111f6a31108fc30f3d97217d323e1adc130dce0c68690",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "2c2e54218060e6f3456111f6a31108fc30f3d97217d323e1adc130dce0c68690",
+      "committed_edits_sha256": "c09a23d3f7b6cb16d16af27344161ea4d89e5d63e00cf035482b8fabb6c7db64",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "4/512": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "9f6f93f9c5c30745d903c71e8964937b6b555f09ec0ff3d1f54db6f76cb0eed5",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "9f6f93f9c5c30745d903c71e8964937b6b555f09ec0ff3d1f54db6f76cb0eed5",
+      "committed_edits_sha256": "00c19e053f036b2f987d02dc9612dc173e4a51f9d967a489b9a9817ceb194b83",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "8/512": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "ba6d6caebefbc7be41d6a2964a307ba6fa53584d93c9358202d9854e00792d55",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "ba6d6caebefbc7be41d6a2964a307ba6fa53584d93c9358202d9854e00792d55",
+      "committed_edits_sha256": "479f5d007cc5d4d10c4bf2ff06bc17371084ec819e6702abace86cd40b26d6d3",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "16/512": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "53c8a382c2b02cf1a89c9bcf561bdf1212eaf1f7a241c9c6fe06697ef5f5f05c",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "53c8a382c2b02cf1a89c9bcf561bdf1212eaf1f7a241c9c6fe06697ef5f5f05c",
+      "committed_edits_sha256": "ddc342bea7f27d390559b2fd439636686f0ba310bb78520d600c34695072ef8b",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "32/512": {
+      "artifact_bytes": 993948,
+      "artifact_sha256": "1920f7db2cb60c4736ecd8849c645cc6587a20ebba8691ec06a990d285da9434",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "fb4b5978dfd2d4d79b92fb3fb09c2e72b63316754c577b3df3a515b83b1bb6f3",
+        "export_frames": 6,
+        "forbidden_dependencies": {}
+      },
+      "base_sha256": "722d533edcd88ba13ffde7cf44c4fd97dcc2bd178997cc689ce9739a7076e554",
+      "cold_rebuild_sha256": "1920f7db2cb60c4736ecd8849c645cc6587a20ebba8691ec06a990d285da9434",
+      "committed_edits_sha256": "dd93c1819cfb20d7603828d1274de357e7ca21f3589b14e9cacaf85807460840",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    }
+  },
+  "targets": {
+    "dc_parity_table": {
+      "1/0": {
+        "seed_sites": [
+          27380
+        ],
+        "proof_sha256": "f25844993e45e7a26c0d497b2f1bce76d4eb0654514f18fd5f9156f3f70f1cb6",
+        "checked_reused": [
+          96,
+          54719
+        ],
+        "median_ns": {
+          "trim-both-8": 255860.5,
+          "segments-8": 271248.5
+        },
+        "paired_saving_ns": -23991.5,
+        "segmented_pair_wins": 4,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              390988,
+              222695,
+              227945
+            ],
+            "segments-8": [
+              294043,
+              215907,
+              343525
+            ]
+          },
+          {
+            "trim-both-8": [
+              329811,
+              228925,
+              274464
+            ],
+            "segments-8": [
+              247446,
+              235836,
+              300020
+            ]
+          },
+          {
+            "trim-both-8": [
+              2339209,
+              228347,
+              266392
+            ],
+            "segments-8": [
+              265840,
+              262056,
+              302993
+            ]
+          },
+          {
+            "trim-both-8": [
+              308510,
+              249996,
+              263294
+            ],
+            "segments-8": [
+              568225,
+              322318,
+              254019
+            ]
+          },
+          {
+            "trim-both-8": [
+              265985,
+              254444,
+              321171
+            ],
+            "segments-8": [
+              263180,
+              255458,
+              263968
+            ]
+          },
+          {
+            "trim-both-8": [
+              588523,
+              824662,
+              271473
+            ],
+            "segments-8": [
+              277481,
+              232538,
+              265154
+            ]
+          },
+          {
+            "trim-both-8": [
+              214925,
+              260613,
+              225773
+            ],
+            "segments-8": [
+              218583,
+              280804,
+              276657
+            ]
+          },
+          {
+            "trim-both-8": [
+              224629,
+              254840,
+              225585
+            ],
+            "segments-8": [
+              235871,
+              244167,
+              293479
+            ]
+          },
+          {
+            "trim-both-8": [
+              246678,
+              292124,
+              229279
+            ],
+            "segments-8": [
+              498206,
+              325821,
+              236601
+            ]
+          },
+          {
+            "trim-both-8": [
+              265956,
+              236618,
+              223705
+            ],
+            "segments-8": [
+              223882,
+              237780,
+              338276
+            ]
+          },
+          {
+            "trim-both-8": [
+              223299,
+              248427,
+              306379
+            ],
+            "segments-8": [
+              248760,
+              482877,
+              335794
+            ]
+          },
+          {
+            "trim-both-8": [
+              255029,
+              856707,
+              263979
+            ],
+            "segments-8": [
+              268718,
+              329730,
+              293380
+            ]
+          }
+        ]
+      },
+      "2/256": {
+        "seed_sites": [
+          27380,
+          27636
+        ],
+        "proof_sha256": "fe65dcc8a2c71ed739196fc97a1e5a6b7c14a6527d577839f433d13491c886af",
+        "checked_reused": [
+          80,
+          54735
+        ],
+        "median_ns": {
+          "trim-both-8": 272259.5,
+          "segments-8": 248300.5
+        },
+        "paired_saving_ns": 21954.0,
+        "segmented_pair_wins": 9,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              251057,
+              321474,
+              301068
+            ],
+            "segments-8": [
+              269306,
+              244248,
+              232116
+            ]
+          },
+          {
+            "trim-both-8": [
+              309603,
+              259577,
+              272549
+            ],
+            "segments-8": [
+              247055,
+              237413,
+              318936
+            ]
+          },
+          {
+            "trim-both-8": [
+              266991,
+              274775,
+              310102
+            ],
+            "segments-8": [
+              241634,
+              249716,
+              234976
+            ]
+          },
+          {
+            "trim-both-8": [
+              371082,
+              269845,
+              276914
+            ],
+            "segments-8": [
+              292623,
+              254756,
+              407059
+            ]
+          },
+          {
+            "trim-both-8": [
+              285519,
+              295576,
+              254081
+            ],
+            "segments-8": [
+              851231,
+              275737,
+              271669
+            ]
+          },
+          {
+            "trim-both-8": [
+              232672,
+              272377,
+              257663
+            ],
+            "segments-8": [
+              228790,
+              246247,
+              321835
+            ]
+          },
+          {
+            "trim-both-8": [
+              323910,
+              292864,
+              287496
+            ],
+            "segments-8": [
+              267897,
+              267656,
+              241565
+            ]
+          },
+          {
+            "trim-both-8": [
+              293737,
+              250799,
+              268221
+            ],
+            "segments-8": [
+              253496,
+              221921,
+              225740
+            ]
+          },
+          {
+            "trim-both-8": [
+              254455,
+              451238,
+              257338
+            ],
+            "segments-8": [
+              272053,
+              236300,
+              261625
+            ]
+          },
+          {
+            "trim-both-8": [
+              263765,
+              253881,
+              248402
+            ],
+            "segments-8": [
+              284825,
+              314703,
+              260996
+            ]
+          },
+          {
+            "trim-both-8": [
+              271970,
+              270106,
+              315661
+            ],
+            "segments-8": [
+              247841,
+              243252,
+              288391
+            ]
+          },
+          {
+            "trim-both-8": [
+              227216,
+              268539,
+              274243
+            ],
+            "segments-8": [
+              263435,
+              238299,
+              248760
+            ]
+          }
+        ]
+      },
+      "4/256": {
+        "seed_sites": [
+          27380,
+          27465,
+          27551,
+          27636
+        ],
+        "proof_sha256": "33bc3e43beea2f1895512d336a4d6bdee79f9af7ddc7fc5a2fc69aa00d9184a9",
+        "checked_reused": [
+          72,
+          54743
+        ],
+        "median_ns": {
+          "trim-both-8": 300561.0,
+          "segments-8": 260895.5
+        },
+        "paired_saving_ns": 21893.0,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              265343,
+              300271,
+              313082
+            ],
+            "segments-8": [
+              232328,
+              226000,
+              237455
+            ]
+          },
+          {
+            "trim-both-8": [
+              357450,
+              275701,
+              410156
+            ],
+            "segments-8": [
+              440230,
+              355944,
+              287599
+            ]
+          },
+          {
+            "trim-both-8": [
+              344061,
+              273700,
+              324089
+            ],
+            "segments-8": [
+              263927,
+              287007,
+              242964
+            ]
+          },
+          {
+            "trim-both-8": [
+              265248,
+              275665,
+              325924
+            ],
+            "segments-8": [
+              220047,
+              257864,
+              283092
+            ]
+          },
+          {
+            "trim-both-8": [
+              270263,
+              316517,
+              314091
+            ],
+            "segments-8": [
+              380653,
+              299481,
+              252370
+            ]
+          },
+          {
+            "trim-both-8": [
+              407934,
+              288018,
+              292592
+            ],
+            "segments-8": [
+              255684,
+              218446,
+              286532
+            ]
+          },
+          {
+            "trim-both-8": [
+              330304,
+              324176,
+              269269
+            ],
+            "segments-8": [
+              252783,
+              259786,
+              237387
+            ]
+          },
+          {
+            "trim-both-8": [
+              296731,
+              285595,
+              236093
+            ],
+            "segments-8": [
+              232434,
+              272207,
+              2044836
+            ]
+          },
+          {
+            "trim-both-8": [
+              264376,
+              266311,
+              273350
+            ],
+            "segments-8": [
+              238485,
+              252705,
+              524231
+            ]
+          },
+          {
+            "trim-both-8": [
+              242668,
+              319638,
+              268607
+            ],
+            "segments-8": [
+              287644,
+              327624,
+              314098
+            ]
+          },
+          {
+            "trim-both-8": [
+              324996,
+              274778,
+              304157
+            ],
+            "segments-8": [
+              278172,
+              315861,
+              274372
+            ]
+          },
+          {
+            "trim-both-8": [
+              300851,
+              252445,
+              306640
+            ],
+            "segments-8": [
+              258841,
+              235358,
+              240740
+            ]
+          }
+        ]
+      },
+      "8/256": {
+        "seed_sites": [
+          27380,
+          27417,
+          27453,
+          27490,
+          27526,
+          27563,
+          27599,
+          27636
+        ],
+        "proof_sha256": "d0d28dc345091d56655dddee6f0ed4b17f2547363fb3b35321f895aa808cfe53",
+        "checked_reused": [
+          72,
+          54743
+        ],
+        "median_ns": {
+          "trim-both-8": 291622.0,
+          "segments-8": 266580.0
+        },
+        "paired_saving_ns": 18284.5,
+        "segmented_pair_wins": 9,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              260122,
+              287252,
+              507631
+            ],
+            "segments-8": [
+              254794,
+              549406,
+              264606
+            ]
+          },
+          {
+            "trim-both-8": [
+              310731,
+              904931,
+              259031
+            ],
+            "segments-8": [
+              290721,
+              368429,
+              322904
+            ]
+          },
+          {
+            "trim-both-8": [
+              345947,
+              329909,
+              310905
+            ],
+            "segments-8": [
+              283366,
+              290787,
+              220048
+            ]
+          },
+          {
+            "trim-both-8": [
+              279431,
+              294957,
+              258697
+            ],
+            "segments-8": [
+              320810,
+              266178,
+              307954
+            ]
+          },
+          {
+            "trim-both-8": [
+              557833,
+              290486,
+              336659
+            ],
+            "segments-8": [
+              270571,
+              417999,
+              225288
+            ]
+          },
+          {
+            "trim-both-8": [
+              240751,
+              263255,
+              245370
+            ],
+            "segments-8": [
+              270688,
+              206160,
+              268554
+            ]
+          },
+          {
+            "trim-both-8": [
+              329778,
+              277125,
+              256685
+            ],
+            "segments-8": [
+              238417,
+              326837,
+              263202
+            ]
+          },
+          {
+            "trim-both-8": [
+              314388,
+              261957,
+              247439
+            ],
+            "segments-8": [
+              274711,
+              254870,
+              246323
+            ]
+          },
+          {
+            "trim-both-8": [
+              295992,
+              1360854,
+              291499
+            ],
+            "segments-8": [
+              239194,
+              238540,
+              238279
+            ]
+          },
+          {
+            "trim-both-8": [
+              296543,
+              233341,
+              259453
+            ],
+            "segments-8": [
+              269502,
+              243089,
+              252820
+            ]
+          },
+          {
+            "trim-both-8": [
+              282191,
+              342151,
+              450408
+            ],
+            "segments-8": [
+              342041,
+              257332,
+              242386
+            ]
+          },
+          {
+            "trim-both-8": [
+              305741,
+              271832,
+              299130
+            ],
+            "segments-8": [
+              265781,
+              1514607,
+              274406
+            ]
+          }
+        ]
+      },
+      "16/256": {
+        "seed_sites": [
+          27380,
+          27397,
+          27415,
+          27431,
+          27449,
+          27465,
+          27482,
+          27499,
+          27517,
+          27533,
+          27551,
+          27568,
+          27585,
+          27602,
+          27619,
+          27636
+        ],
+        "proof_sha256": "cd7ab675b35a88b7123fe9a51622041c64710d45dc79da6b336efe1a38758222",
+        "checked_reused": [
+          72,
+          54743
+        ],
+        "median_ns": {
+          "trim-both-8": 278390.5,
+          "segments-8": 266397.0
+        },
+        "paired_saving_ns": 601.0,
+        "segmented_pair_wins": 6,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              251196,
+              325801,
+              289932
+            ],
+            "segments-8": [
+              423317,
+              298405,
+              255810
+            ]
+          },
+          {
+            "trim-both-8": [
+              269964,
+              1414952,
+              364568
+            ],
+            "segments-8": [
+              299349,
+              244716,
+              258847
+            ]
+          },
+          {
+            "trim-both-8": [
+              262129,
+              297310,
+              244849
+            ],
+            "segments-8": [
+              438780,
+              192206,
+              255561
+            ]
+          },
+          {
+            "trim-both-8": [
+              363894,
+              282942,
+              279311
+            ],
+            "segments-8": [
+              328640,
+              295165,
+              264201
+            ]
+          },
+          {
+            "trim-both-8": [
+              269838,
+              300474,
+              290725
+            ],
+            "segments-8": [
+              352916,
+              239254,
+              240236
+            ]
+          },
+          {
+            "trim-both-8": [
+              250460,
+              268671,
+              272817
+            ],
+            "segments-8": [
+              240383,
+              189066,
+              259567
+            ]
+          },
+          {
+            "trim-both-8": [
+              276346,
+              246132,
+              254204
+            ],
+            "segments-8": [
+              1287560,
+              263708,
+              256957
+            ]
+          },
+          {
+            "trim-both-8": [
+              260808,
+              257804,
+              277665
+            ],
+            "segments-8": [
+              271793,
+              1393774,
+              294076
+            ]
+          },
+          {
+            "trim-both-8": [
+              287710,
+              276316,
+              338234
+            ],
+            "segments-8": [
+              269086,
+              342356,
+              261894
+            ]
+          },
+          {
+            "trim-both-8": [
+              277561,
+              280326,
+              263189
+            ],
+            "segments-8": [
+              264943,
+              286928,
+              279350
+            ]
+          },
+          {
+            "trim-both-8": [
+              279220,
+              253884,
+              280994
+            ],
+            "segments-8": [
+              267069,
+              300523,
+              276229
+            ]
+          },
+          {
+            "trim-both-8": [
+              243429,
+              239127,
+              274496
+            ],
+            "segments-8": [
+              247703,
+              247717,
+              254205
+            ]
+          }
+        ]
+      },
+      "32/256": {
+        "seed_sites": [
+          27380,
+          27388,
+          27397,
+          27405,
+          27412,
+          27421,
+          27430,
+          27439,
+          27445,
+          27454,
+          27463,
+          27471,
+          27479,
+          27487,
+          27496,
+          27504,
+          27512,
+          27519,
+          27529,
+          27537,
+          27545,
+          27553,
+          27562,
+          27570,
+          27579,
+          27586,
+          27595,
+          27603,
+          27611,
+          27619,
+          27628,
+          27636
+        ],
+        "proof_sha256": "8334cff5278cf5e9566b3259e0200ff9a1bc8db25977a05f9fcc847800b2d634",
+        "checked_reused": [
+          71,
+          54744
+        ],
+        "median_ns": {
+          "trim-both-8": 289000.0,
+          "segments-8": 275535.5
+        },
+        "paired_saving_ns": 17396.5,
+        "segmented_pair_wins": 7,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              301559,
+              318279,
+              302393
+            ],
+            "segments-8": [
+              328802,
+              279287,
+              251259
+            ]
+          },
+          {
+            "trim-both-8": [
+              392437,
+              252913,
+              476049
+            ],
+            "segments-8": [
+              268488,
+              907810,
+              219778
+            ]
+          },
+          {
+            "trim-both-8": [
+              324220,
+              292585,
+              246474
+            ],
+            "segments-8": [
+              251892,
+              264753,
+              228645
+            ]
+          },
+          {
+            "trim-both-8": [
+              1502354,
+              261228,
+              288138
+            ],
+            "segments-8": [
+              284323,
+              252396,
+              274519
+            ]
+          },
+          {
+            "trim-both-8": [
+              260492,
+              337765,
+              265994
+            ],
+            "segments-8": [
+              379359,
+              290743,
+              241108
+            ]
+          },
+          {
+            "trim-both-8": [
+              248407,
+              248897,
+              457759
+            ],
+            "segments-8": [
+              269972,
+              275669,
+              403682
+            ]
+          },
+          {
+            "trim-both-8": [
+              293413,
+              270161,
+              278847
+            ],
+            "segments-8": [
+              261397,
+              257343,
+              238751
+            ]
+          },
+          {
+            "trim-both-8": [
+              268322,
+              285197,
+              262402
+            ],
+            "segments-8": [
+              248069,
+              404048,
+              473340
+            ]
+          },
+          {
+            "trim-both-8": [
+              259525,
+              469750,
+              296576
+            ],
+            "segments-8": [
+              276512,
+              221747,
+              275402
+            ]
+          },
+          {
+            "trim-both-8": [
+              290656,
+              289862,
+              282778
+            ],
+            "segments-8": [
+              278478,
+              306236,
+              839220
+            ]
+          },
+          {
+            "trim-both-8": [
+              245106,
+              316133,
+              281070
+            ],
+            "segments-8": [
+              404052,
+              321060,
+              290321
+            ]
+          },
+          {
+            "trim-both-8": [
+              319794,
+              335539,
+              300962
+            ],
+            "segments-8": [
+              271398,
+              237529,
+              404283
+            ]
+          }
+        ]
+      },
+      "2/384": {
+        "seed_sites": [
+          27380,
+          27764
+        ],
+        "proof_sha256": "ec8ef6feedf9d1e731efebcd39d03af2d54ad53975c5d4e3d12d5f333689479b",
+        "checked_reused": [
+          80,
+          54735
+        ],
+        "median_ns": {
+          "trim-both-8": 310671.0,
+          "segments-8": 257281.5
+        },
+        "paired_saving_ns": 51241.5,
+        "segmented_pair_wins": 12,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              286428,
+              290573,
+              324279
+            ],
+            "segments-8": [
+              303766,
+              285144,
+              251300
+            ]
+          },
+          {
+            "trim-both-8": [
+              312507,
+              287561,
+              1233488
+            ],
+            "segments-8": [
+              401039,
+              243853,
+              246802
+            ]
+          },
+          {
+            "trim-both-8": [
+              337264,
+              412826,
+              368354
+            ],
+            "segments-8": [
+              261292,
+              267335,
+              289129
+            ]
+          },
+          {
+            "trim-both-8": [
+              287837,
+              379384,
+              285036
+            ],
+            "segments-8": [
+              253051,
+              272620,
+              360759
+            ]
+          },
+          {
+            "trim-both-8": [
+              424681,
+              292041,
+              308835
+            ],
+            "segments-8": [
+              241045,
+              391737,
+              259320
+            ]
+          },
+          {
+            "trim-both-8": [
+              266535,
+              420979,
+              408211
+            ],
+            "segments-8": [
+              225352,
+              226542,
+              241064
+            ]
+          },
+          {
+            "trim-both-8": [
+              344605,
+              333172,
+              2629897
+            ],
+            "segments-8": [
+              255243,
+              322756,
+              253266
+            ]
+          },
+          {
+            "trim-both-8": [
+              299435,
+              267210,
+              264731
+            ],
+            "segments-8": [
+              239350,
+              241553,
+              248075
+            ]
+          },
+          {
+            "trim-both-8": [
+              590474,
+              313297,
+              287037
+            ],
+            "segments-8": [
+              303788,
+              548614,
+              241133
+            ]
+          },
+          {
+            "trim-both-8": [
+              323629,
+              263869,
+              258519
+            ],
+            "segments-8": [
+              257037,
+              251804,
+              216257
+            ]
+          },
+          {
+            "trim-both-8": [
+              395709,
+              289185,
+              322465
+            ],
+            "segments-8": [
+              259376,
+              311216,
+              269497
+            ]
+          },
+          {
+            "trim-both-8": [
+              279413,
+              296928,
+              328843
+            ],
+            "segments-8": [
+              239447,
+              239459,
+              257810
+            ]
+          }
+        ]
+      },
+      "4/384": {
+        "seed_sites": [
+          27380,
+          27508,
+          27636,
+          27764
+        ],
+        "proof_sha256": "654a3dcb591d718f93a59a5fc5f9b628ac5a513788b0a9cb3df81ef02c6d199f",
+        "checked_reused": [
+          72,
+          54743
+        ],
+        "median_ns": {
+          "trim-both-8": 294237.0,
+          "segments-8": 261129.5
+        },
+        "paired_saving_ns": 39332.5,
+        "segmented_pair_wins": 10,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              268432,
+              248486,
+              679060
+            ],
+            "segments-8": [
+              209746,
+              311052,
+              233653
+            ]
+          },
+          {
+            "trim-both-8": [
+              394638,
+              392030,
+              275790
+            ],
+            "segments-8": [
+              541016,
+              268337,
+              260122
+            ]
+          },
+          {
+            "trim-both-8": [
+              320969,
+              370860,
+              250697
+            ],
+            "segments-8": [
+              619388,
+              460956,
+              240180
+            ]
+          },
+          {
+            "trim-both-8": [
+              269404,
+              269337,
+              314779
+            ],
+            "segments-8": [
+              299729,
+              322661,
+              248933
+            ]
+          },
+          {
+            "trim-both-8": [
+              471163,
+              271977,
+              287552
+            ],
+            "segments-8": [
+              254022,
+              457697,
+              244378
+            ]
+          },
+          {
+            "trim-both-8": [
+              310596,
+              448677,
+              519570
+            ],
+            "segments-8": [
+              288858,
+              255062,
+              266527
+            ]
+          },
+          {
+            "trim-both-8": [
+              300922,
+              277430,
+              310873
+            ],
+            "segments-8": [
+              259085,
+              422105,
+              243327
+            ]
+          },
+          {
+            "trim-both-8": [
+              266717,
+              370515,
+              279631
+            ],
+            "segments-8": [
+              241576,
+              234615,
+              305712
+            ]
+          },
+          {
+            "trim-both-8": [
+              398426,
+              282000,
+              276860
+            ],
+            "segments-8": [
+              254395,
+              253921,
+              294775
+            ]
+          },
+          {
+            "trim-both-8": [
+              265278,
+              372783,
+              306862
+            ],
+            "segments-8": [
+              257717,
+              263174,
+              299833
+            ]
+          },
+          {
+            "trim-both-8": [
+              1021649,
+              281558,
+              327832
+            ],
+            "segments-8": [
+              269574,
+              251087,
+              264851
+            ]
+          },
+          {
+            "trim-both-8": [
+              273006,
+              256960,
+              265957
+            ],
+            "segments-8": [
+              261283,
+              219607,
+              225347
+            ]
+          }
+        ]
+      },
+      "8/384": {
+        "seed_sites": [
+          27380,
+          27435,
+          27490,
+          27545,
+          27599,
+          27654,
+          27709,
+          27764
+        ],
+        "proof_sha256": "cd98cde3a82e06b7c2fa072c1c822f5a09e3054a4fb0b6abe3f7a344fd3aa0d5",
+        "checked_reused": [
+          68,
+          54747
+        ],
+        "median_ns": {
+          "trim-both-8": 289736.5,
+          "segments-8": 264159.0
+        },
+        "paired_saving_ns": 32005.0,
+        "segmented_pair_wins": 7,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              277586,
+              322241,
+              303723
+            ],
+            "segments-8": [
+              235024,
+              223242,
+              253638
+            ]
+          },
+          {
+            "trim-both-8": [
+              283474,
+              319478,
+              286306
+            ],
+            "segments-8": [
+              263753,
+              294486,
+              289282
+            ]
+          },
+          {
+            "trim-both-8": [
+              326928,
+              296141,
+              312115
+            ],
+            "segments-8": [
+              261365,
+              273467,
+              266402
+            ]
+          },
+          {
+            "trim-both-8": [
+              472544,
+              354966,
+              893023
+            ],
+            "segments-8": [
+              258741,
+              289059,
+              261916
+            ]
+          },
+          {
+            "trim-both-8": [
+              293968,
+              284261,
+              268993
+            ],
+            "segments-8": [
+              362649,
+              310571,
+              426762
+            ]
+          },
+          {
+            "trim-both-8": [
+              287476,
+              305237,
+              345667
+            ],
+            "segments-8": [
+              291913,
+              308619,
+              308034
+            ]
+          },
+          {
+            "trim-both-8": [
+              268627,
+              334377,
+              250764
+            ],
+            "segments-8": [
+              488617,
+              369417,
+              302445
+            ]
+          },
+          {
+            "trim-both-8": [
+              249597,
+              272093,
+              265595
+            ],
+            "segments-8": [
+              235045,
+              225045,
+              233472
+            ]
+          },
+          {
+            "trim-both-8": [
+              293167,
+              411168,
+              292031
+            ],
+            "segments-8": [
+              299691,
+              245397,
+              244698
+            ]
+          },
+          {
+            "trim-both-8": [
+              260358,
+              253340,
+              244695
+            ],
+            "segments-8": [
+              217313,
+              230781,
+              221453
+            ]
+          },
+          {
+            "trim-both-8": [
+              311972,
+              269175,
+              305380
+            ],
+            "segments-8": [
+              258008,
+              230432,
+              246235
+            ]
+          },
+          {
+            "trim-both-8": [
+              308698,
+              256855,
+              273437
+            ],
+            "segments-8": [
+              285800,
+              240097,
+              279183
+            ]
+          }
+        ]
+      },
+      "16/384": {
+        "seed_sites": [
+          27380,
+          27406,
+          27431,
+          27455,
+          27482,
+          27508,
+          27533,
+          27559,
+          27585,
+          27610,
+          27636,
+          27662,
+          27687,
+          27713,
+          27738,
+          27764
+        ],
+        "proof_sha256": "91ff8f5b2ed4c2f99427768e93c212aa5afa6cc8e0bd515f0e817e118b1539da",
+        "checked_reused": [
+          70,
+          54745
+        ],
+        "median_ns": {
+          "trim-both-8": 294976.5,
+          "segments-8": 269058.5
+        },
+        "paired_saving_ns": 24285.5,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              263267,
+              276266,
+              302291
+            ],
+            "segments-8": [
+              225647,
+              263048,
+              364944
+            ]
+          },
+          {
+            "trim-both-8": [
+              305028,
+              321075,
+              329960
+            ],
+            "segments-8": [
+              262062,
+              338405,
+              265555
+            ]
+          },
+          {
+            "trim-both-8": [
+              296345,
+              258664,
+              281547
+            ],
+            "segments-8": [
+              268331,
+              230978,
+              235967
+            ]
+          },
+          {
+            "trim-both-8": [
+              280392,
+              298824,
+              370903
+            ],
+            "segments-8": [
+              289641,
+              254974,
+              283079
+            ]
+          },
+          {
+            "trim-both-8": [
+              257046,
+              391698,
+              315145
+            ],
+            "segments-8": [
+              268212,
+              246296,
+              266604
+            ]
+          },
+          {
+            "trim-both-8": [
+              258134,
+              529828,
+              285180
+            ],
+            "segments-8": [
+              272103,
+              227354,
+              252354
+            ]
+          },
+          {
+            "trim-both-8": [
+              296504,
+              299317,
+              263400
+            ],
+            "segments-8": [
+              291880,
+              345605,
+              287651
+            ]
+          },
+          {
+            "trim-both-8": [
+              293449,
+              312029,
+              274640
+            ],
+            "segments-8": [
+              297990,
+              232359,
+              293291
+            ]
+          },
+          {
+            "trim-both-8": [
+              277723,
+              271998,
+              301276
+            ],
+            "segments-8": [
+              231288,
+              547791,
+              231826
+            ]
+          },
+          {
+            "trim-both-8": [
+              263348,
+              245447,
+              292722
+            ],
+            "segments-8": [
+              257647,
+              584101,
+              282024
+            ]
+          },
+          {
+            "trim-both-8": [
+              286599,
+              305881,
+              307795
+            ],
+            "segments-8": [
+              263222,
+              272752,
+              271513
+            ]
+          },
+          {
+            "trim-both-8": [
+              319656,
+              306362,
+              275484
+            ],
+            "segments-8": [
+              246825,
+              296387,
+              302398
+            ]
+          }
+        ]
+      },
+      "32/384": {
+        "seed_sites": [
+          27380,
+          27392,
+          27405,
+          27417,
+          27430,
+          27442,
+          27454,
+          27467,
+          27479,
+          27490,
+          27504,
+          27516,
+          27529,
+          27541,
+          27553,
+          27566,
+          27579,
+          27591,
+          27603,
+          27615,
+          27628,
+          27640,
+          27653,
+          27665,
+          27677,
+          27690,
+          27702,
+          27714,
+          27727,
+          27739,
+          27752,
+          27764
+        ],
+        "proof_sha256": "ab8a7e396c85fd435bd14c1e32e0471e9152c469bda43e82100bbb10f8378986",
+        "checked_reused": [
+          69,
+          54746
+        ],
+        "median_ns": {
+          "trim-both-8": 301452.0,
+          "segments-8": 302257.5
+        },
+        "paired_saving_ns": 5402.0,
+        "segmented_pair_wins": 8,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              348935,
+              317741,
+              287889
+            ],
+            "segments-8": [
+              297311,
+              334069,
+              348974
+            ]
+          },
+          {
+            "trim-both-8": [
+              287239,
+              315580,
+              287102
+            ],
+            "segments-8": [
+              269867,
+              286696,
+              299420
+            ]
+          },
+          {
+            "trim-both-8": [
+              263748,
+              289807,
+              569767
+            ],
+            "segments-8": [
+              286955,
+              264965,
+              466994
+            ]
+          },
+          {
+            "trim-both-8": [
+              1372519,
+              324422,
+              317619
+            ],
+            "segments-8": [
+              796355,
+              314315,
+              281037
+            ]
+          },
+          {
+            "trim-both-8": [
+              335753,
+              284001,
+              347115
+            ],
+            "segments-8": [
+              288164,
+              305213,
+              324367
+            ]
+          },
+          {
+            "trim-both-8": [
+              323067,
+              346628,
+              289825
+            ],
+            "segments-8": [
+              269419,
+              269165,
+              292531
+            ]
+          },
+          {
+            "trim-both-8": [
+              302021,
+              378060,
+              295783
+            ],
+            "segments-8": [
+              294069,
+              345922,
+              275019
+            ]
+          },
+          {
+            "trim-both-8": [
+              458573,
+              343944,
+              283004
+            ],
+            "segments-8": [
+              278447,
+              311076,
+              315256
+            ]
+          },
+          {
+            "trim-both-8": [
+              330104,
+              291724,
+              247601
+            ],
+            "segments-8": [
+              252845,
+              299302,
+              317663
+            ]
+          },
+          {
+            "trim-both-8": [
+              245864,
+              275485,
+              257947
+            ],
+            "segments-8": [
+              244163,
+              283568,
+              234996
+            ]
+          },
+          {
+            "trim-both-8": [
+              296315,
+              416100,
+              300883
+            ],
+            "segments-8": [
+              253835,
+              307206,
+              320991
+            ]
+          },
+          {
+            "trim-both-8": [
+              293860,
+              298064,
+              283539
+            ],
+            "segments-8": [
+              364306,
+              295018,
+              319248
+            ]
+          }
+        ]
+      },
+      "2/512": {
+        "seed_sites": [
+          27380,
+          27892
+        ],
+        "proof_sha256": "a6b41c68935ceab719f37dd402adc49e0f9662984866c74432d4e5cc109feac1",
+        "checked_reused": [
+          80,
+          54735
+        ],
+        "median_ns": {
+          "trim-both-8": 303014.0,
+          "segments-8": 258432.5
+        },
+        "paired_saving_ns": 43224.5,
+        "segmented_pair_wins": 10,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              296906,
+              304568,
+              304442
+            ],
+            "segments-8": [
+              233215,
+              325868,
+              224502
+            ]
+          },
+          {
+            "trim-both-8": [
+              310146,
+              296635,
+              291420
+            ],
+            "segments-8": [
+              437122,
+              250377,
+              258224
+            ]
+          },
+          {
+            "trim-both-8": [
+              277750,
+              315749,
+              392780
+            ],
+            "segments-8": [
+              444551,
+              272531,
+              320877
+            ]
+          },
+          {
+            "trim-both-8": [
+              418717,
+              311556,
+              288144
+            ],
+            "segments-8": [
+              250176,
+              250471,
+              336538
+            ]
+          },
+          {
+            "trim-both-8": [
+              395590,
+              278349,
+              277056
+            ],
+            "segments-8": [
+              245862,
+              226905,
+              234108
+            ]
+          },
+          {
+            "trim-both-8": [
+              301586,
+              285942,
+              1149495
+            ],
+            "segments-8": [
+              272111,
+              253757,
+              259378
+            ]
+          },
+          {
+            "trim-both-8": [
+              332544,
+              316463,
+              290462
+            ],
+            "segments-8": [
+              288438,
+              307728,
+              271510
+            ]
+          },
+          {
+            "trim-both-8": [
+              297698,
+              291595,
+              323132
+            ],
+            "segments-8": [
+              240528,
+              605262,
+              250240
+            ]
+          },
+          {
+            "trim-both-8": [
+              320441,
+              329112,
+              298051
+            ],
+            "segments-8": [
+              299102,
+              237413,
+              251977
+            ]
+          },
+          {
+            "trim-both-8": [
+              294010,
+              661750,
+              368443
+            ],
+            "segments-8": [
+              322331,
+              268280,
+              242025
+            ]
+          },
+          {
+            "trim-both-8": [
+              834936,
+              296820,
+              292818
+            ],
+            "segments-8": [
+              336663,
+              258625,
+              258641
+            ]
+          },
+          {
+            "trim-both-8": [
+              399501,
+              278591,
+              260498
+            ],
+            "segments-8": [
+              224759,
+              1849077,
+              282177
+            ]
+          }
+        ]
+      },
+      "4/512": {
+        "seed_sites": [
+          27380,
+          27551,
+          27721,
+          27892
+        ],
+        "proof_sha256": "d8fe48210036a449a099587489bbb7e774e108ac1c2ccdd7a2d955a0eb2a54cc",
+        "checked_reused": [
+          72,
+          54743
+        ],
+        "median_ns": {
+          "trim-both-8": 322251.0,
+          "segments-8": 259593.0
+        },
+        "paired_saving_ns": 60436.0,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              324284,
+              383048,
+              459426
+            ],
+            "segments-8": [
+              274535,
+              231581,
+              418206
+            ]
+          },
+          {
+            "trim-both-8": [
+              288274,
+              1514573,
+              323075
+            ],
+            "segments-8": [
+              288322,
+              240180,
+              290871
+            ]
+          },
+          {
+            "trim-both-8": [
+              373363,
+              948069,
+              292522
+            ],
+            "segments-8": [
+              282980,
+              255391,
+              244480
+            ]
+          },
+          {
+            "trim-both-8": [
+              286832,
+              310097,
+              369065
+            ],
+            "segments-8": [
+              335096,
+              574689,
+              432586
+            ]
+          },
+          {
+            "trim-both-8": [
+              287487,
+              262258,
+              681595
+            ],
+            "segments-8": [
+              249877,
+              248989,
+              287076
+            ]
+          },
+          {
+            "trim-both-8": [
+              334158,
+              285371,
+              321427
+            ],
+            "segments-8": [
+              368693,
+              228687,
+              242084
+            ]
+          },
+          {
+            "trim-both-8": [
+              294130,
+              309631,
+              979753
+            ],
+            "segments-8": [
+              268102,
+              255509,
+              273276
+            ]
+          },
+          {
+            "trim-both-8": [
+              283833,
+              260504,
+              252690
+            ],
+            "segments-8": [
+              263498,
+              242179,
+              245987
+            ]
+          },
+          {
+            "trim-both-8": [
+              959480,
+              343777,
+              290576
+            ],
+            "segments-8": [
+              255510,
+              250756,
+              237671
+            ]
+          },
+          {
+            "trim-both-8": [
+              281587,
+              263112,
+              336166
+            ],
+            "segments-8": [
+              263795,
+              225737,
+              686755
+            ]
+          },
+          {
+            "trim-both-8": [
+              332715,
+              349584,
+              386328
+            ],
+            "segments-8": [
+              267913,
+              233543,
+              254691
+            ]
+          },
+          {
+            "trim-both-8": [
+              575133,
+              310576,
+              554829
+            ],
+            "segments-8": [
+              277236,
+              286665,
+              221290
+            ]
+          }
+        ]
+      },
+      "8/512": {
+        "seed_sites": [
+          27380,
+          27453,
+          27526,
+          27599,
+          27673,
+          27746,
+          27819,
+          27892
+        ],
+        "proof_sha256": "9d628163afce70d435e326b8226f8609213ea0f9f9eb359cfb0c61c2c125ff4a",
+        "checked_reused": [
+          68,
+          54747
+        ],
+        "median_ns": {
+          "trim-both-8": 318594.0,
+          "segments-8": 268219.5
+        },
+        "paired_saving_ns": 60191.0,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              298288,
+              364780,
+              273986
+            ],
+            "segments-8": [
+              226722,
+              250163,
+              1190771
+            ]
+          },
+          {
+            "trim-both-8": [
+              296982,
+              342803,
+              297163
+            ],
+            "segments-8": [
+              307184,
+              292689,
+              354815
+            ]
+          },
+          {
+            "trim-both-8": [
+              631317,
+              301080,
+              461032
+            ],
+            "segments-8": [
+              278786,
+              723443,
+              286250
+            ]
+          },
+          {
+            "trim-both-8": [
+              324634,
+              408126,
+              343218
+            ],
+            "segments-8": [
+              287793,
+              281548,
+              263302
+            ]
+          },
+          {
+            "trim-both-8": [
+              318119,
+              484254,
+              310218
+            ],
+            "segments-8": [
+              303520,
+              514337,
+              298703
+            ]
+          },
+          {
+            "trim-both-8": [
+              274087,
+              289623,
+              315226
+            ],
+            "segments-8": [
+              284620,
+              252348,
+              253366
+            ]
+          },
+          {
+            "trim-both-8": [
+              314804,
+              380629,
+              324447
+            ],
+            "segments-8": [
+              286931,
+              246374,
+              297870
+            ]
+          },
+          {
+            "trim-both-8": [
+              299606,
+              289448,
+              382476
+            ],
+            "segments-8": [
+              232772,
+              267775,
+              240894
+            ]
+          },
+          {
+            "trim-both-8": [
+              326003,
+              317935,
+              261571
+            ],
+            "segments-8": [
+              244404,
+              256540,
+              254891
+            ]
+          },
+          {
+            "trim-both-8": [
+              364075,
+              329063,
+              313701
+            ],
+            "segments-8": [
+              244652,
+              280785,
+              243038
+            ]
+          },
+          {
+            "trim-both-8": [
+              369690,
+              359047,
+              379900
+            ],
+            "segments-8": [
+              349319,
+              305491,
+              273703
+            ]
+          },
+          {
+            "trim-both-8": [
+              269206,
+              319069,
+              326875
+            ],
+            "segments-8": [
+              242553,
+              237867,
+              263537
+            ]
+          }
+        ]
+      },
+      "16/512": {
+        "seed_sites": [
+          27380,
+          27415,
+          27449,
+          27482,
+          27517,
+          27551,
+          27585,
+          27619,
+          27653,
+          27687,
+          27721,
+          27755,
+          27790,
+          27824,
+          27858,
+          27892
+        ],
+        "proof_sha256": "a54d43866ea7c0993f384e6ab9321c8e62cf894650915c435b2c7a399ce87dfb",
+        "checked_reused": [
+          68,
+          54747
+        ],
+        "median_ns": {
+          "trim-both-8": 309150.5,
+          "segments-8": 278156.5
+        },
+        "paired_saving_ns": 30115.0,
+        "segmented_pair_wins": 10,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              341225,
+              399902,
+              315747
+            ],
+            "segments-8": [
+              551675,
+              288542,
+              261134
+            ]
+          },
+          {
+            "trim-both-8": [
+              278377,
+              330122,
+              304758
+            ],
+            "segments-8": [
+              257655,
+              293391,
+              276159
+            ]
+          },
+          {
+            "trim-both-8": [
+              303086,
+              1465115,
+              438885
+            ],
+            "segments-8": [
+              275530,
+              243723,
+              268091
+            ]
+          },
+          {
+            "trim-both-8": [
+              327482,
+              425654,
+              269965
+            ],
+            "segments-8": [
+              286456,
+              249816,
+              261136
+            ]
+          },
+          {
+            "trim-both-8": [
+              864879,
+              293342,
+              291497
+            ],
+            "segments-8": [
+              343159,
+              262141,
+              977239
+            ]
+          },
+          {
+            "trim-both-8": [
+              1166725,
+              293660,
+              309451
+            ],
+            "segments-8": [
+              262024,
+              284949,
+              280154
+            ]
+          },
+          {
+            "trim-both-8": [
+              534239,
+              289662,
+              278870
+            ],
+            "segments-8": [
+              265017,
+              318055,
+              300080
+            ]
+          },
+          {
+            "trim-both-8": [
+              271225,
+              287040,
+              334362
+            ],
+            "segments-8": [
+              255578,
+              256107,
+              259966
+            ]
+          },
+          {
+            "trim-both-8": [
+              322330,
+              314929,
+              302027
+            ],
+            "segments-8": [
+              307235,
+              257142,
+              335421
+            ]
+          },
+          {
+            "trim-both-8": [
+              252673,
+              308850,
+              1314254
+            ],
+            "segments-8": [
+              326202,
+              239756,
+              238672
+            ]
+          },
+          {
+            "trim-both-8": [
+              285357,
+              334257,
+              317849
+            ],
+            "segments-8": [
+              373699,
+              266199,
+              238955
+            ]
+          },
+          {
+            "trim-both-8": [
+              337599,
+              295280,
+              307713
+            ],
+            "segments-8": [
+              295735,
+              301703,
+              282384
+            ]
+          }
+        ]
+      },
+      "32/512": {
+        "seed_sites": [
+          27380,
+          27397,
+          27412,
+          27430,
+          27445,
+          27463,
+          27479,
+          27496,
+          27512,
+          27529,
+          27545,
+          27562,
+          27579,
+          27595,
+          27611,
+          27628,
+          27644,
+          27661,
+          27677,
+          27694,
+          27710,
+          27727,
+          27743,
+          27760,
+          27776,
+          27793,
+          27809,
+          27826,
+          27842,
+          27859,
+          27875,
+          27892
+        ],
+        "proof_sha256": "98a0a4766d4432a8e3ee58bf2a52bd58cb496985295f4197e78821becf6b8b60",
+        "checked_reused": [
+          68,
+          54747
+        ],
+        "median_ns": {
+          "trim-both-8": 312102.0,
+          "segments-8": 296551.5
+        },
+        "paired_saving_ns": 18384.0,
+        "segmented_pair_wins": 8,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              291511,
+              315252,
+              328130
+            ],
+            "segments-8": [
+              292458,
+              264954,
+              329477
+            ]
+          },
+          {
+            "trim-both-8": [
+              404212,
+              336748,
+              583550
+            ],
+            "segments-8": [
+              411926,
+              357213,
+              345856
+            ]
+          },
+          {
+            "trim-both-8": [
+              332407,
+              443570,
+              283225
+            ],
+            "segments-8": [
+              304354,
+              320369,
+              318433
+            ]
+          },
+          {
+            "trim-both-8": [
+              287362,
+              338429,
+              341967
+            ],
+            "segments-8": [
+              542720,
+              358054,
+              298495
+            ]
+          },
+          {
+            "trim-both-8": [
+              325711,
+              329785,
+              274182
+            ],
+            "segments-8": [
+              279125,
+              278449,
+              282398
+            ]
+          },
+          {
+            "trim-both-8": [
+              308952,
+              290010,
+              372222
+            ],
+            "segments-8": [
+              269761,
+              331256,
+              419554
+            ]
+          },
+          {
+            "trim-both-8": [
+              297905,
+              276714,
+              274587
+            ],
+            "segments-8": [
+              324558,
+              271561,
+              308392
+            ]
+          },
+          {
+            "trim-both-8": [
+              287202,
+              275011,
+              320136
+            ],
+            "segments-8": [
+              300645,
+              302589,
+              249096
+            ]
+          },
+          {
+            "trim-both-8": [
+              346170,
+              327269,
+              294085
+            ],
+            "segments-8": [
+              297135,
+              238948,
+              257077
+            ]
+          },
+          {
+            "trim-both-8": [
+              374320,
+              283071,
+              268465
+            ],
+            "segments-8": [
+              289336,
+              280390,
+              252047
+            ]
+          },
+          {
+            "trim-both-8": [
+              305749,
+              301621,
+              471102
+            ],
+            "segments-8": [
+              280167,
+              274278,
+              375197
+            ]
+          },
+          {
+            "trim-both-8": [
+              305952,
+              327575,
+              282246
+            ],
+            "segments-8": [
+              271661,
+              322022,
+              272075
+            ]
+          }
+        ]
+      }
+    },
+    "dc_payer_bijection_table": {
+      "1/0": {
+        "seed_sites": [
+          26744
+        ],
+        "proof_sha256": "3169712307af5eeaf8d1a1b0f7908ef78ac84b05ddbcb96f153598ff446b466f",
+        "checked_reused": [
+          96,
+          53463
+        ],
+        "median_ns": {
+          "trim-both-8": 251594.5,
+          "segments-8": 260111.0
+        },
+        "paired_saving_ns": -15889.0,
+        "segmented_pair_wins": 5,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              301571,
+              273181,
+              274881
+            ],
+            "segments-8": [
+              227739,
+              244741,
+              254817
+            ]
+          },
+          {
+            "trim-both-8": [
+              228980,
+              249994,
+              239743
+            ],
+            "segments-8": [
+              245780,
+              257966,
+              255064
+            ]
+          },
+          {
+            "trim-both-8": [
+              244401,
+              267752,
+              297440
+            ],
+            "segments-8": [
+              292899,
+              300879,
+              334071
+            ]
+          },
+          {
+            "trim-both-8": [
+              238987,
+              240745,
+              271588
+            ],
+            "segments-8": [
+              321039,
+              295576,
+              275325
+            ]
+          },
+          {
+            "trim-both-8": [
+              233018,
+              301158,
+              251648
+            ],
+            "segments-8": [
+              252490,
+              319190,
+              268105
+            ]
+          },
+          {
+            "trim-both-8": [
+              233818,
+              211756,
+              241495
+            ],
+            "segments-8": [
+              233171,
+              220905,
+              222145
+            ]
+          },
+          {
+            "trim-both-8": [
+              230751,
+              256182,
+              252449
+            ],
+            "segments-8": [
+              307325,
+              305088,
+              252361
+            ]
+          },
+          {
+            "trim-both-8": [
+              271154,
+              231804,
+              235948
+            ],
+            "segments-8": [
+              251791,
+              332161,
+              257755
+            ]
+          },
+          {
+            "trim-both-8": [
+              245603,
+              282387,
+              242414
+            ],
+            "segments-8": [
+              232401,
+              265964,
+              243610
+            ]
+          },
+          {
+            "trim-both-8": [
+              304271,
+              287278,
+              296996
+            ],
+            "segments-8": [
+              262467,
+              304787,
+              252744
+            ]
+          },
+          {
+            "trim-both-8": [
+              251541,
+              284977,
+              249978
+            ],
+            "segments-8": [
+              262003,
+              325531,
+              290739
+            ]
+          },
+          {
+            "trim-both-8": [
+              375876,
+              288256,
+              222507
+            ],
+            "segments-8": [
+              225844,
+              234266,
+              266895
+            ]
+          }
+        ]
+      },
+      "2/256": {
+        "seed_sites": [
+          26744,
+          27000
+        ],
+        "proof_sha256": "16cebae028910af5213ffab14908eca455434c3ec9bc2792ba4b25ccc2415aef",
+        "checked_reused": [
+          80,
+          53479
+        ],
+        "median_ns": {
+          "trim-both-8": 282922.0,
+          "segments-8": 256268.0
+        },
+        "paired_saving_ns": 42322.5,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              315005,
+              302952,
+              328870
+            ],
+            "segments-8": [
+              247451,
+              250292,
+              263116
+            ]
+          },
+          {
+            "trim-both-8": [
+              313138,
+              256274,
+              281192
+            ],
+            "segments-8": [
+              239913,
+              237923,
+              234147
+            ]
+          },
+          {
+            "trim-both-8": [
+              362940,
+              282932,
+              265694
+            ],
+            "segments-8": [
+              260534,
+              244796,
+              294568
+            ]
+          },
+          {
+            "trim-both-8": [
+              268325,
+              255213,
+              248361
+            ],
+            "segments-8": [
+              331049,
+              252201,
+              291123
+            ]
+          },
+          {
+            "trim-both-8": [
+              432479,
+              334923,
+              325647
+            ],
+            "segments-8": [
+              554364,
+              291612,
+              265344
+            ]
+          },
+          {
+            "trim-both-8": [
+              282912,
+              297895,
+              260730
+            ],
+            "segments-8": [
+              226526,
+              366877,
+              232644
+            ]
+          },
+          {
+            "trim-both-8": [
+              265694,
+              260117,
+              303190
+            ],
+            "segments-8": [
+              224318,
+              282672,
+              221856
+            ]
+          },
+          {
+            "trim-both-8": [
+              336799,
+              338546,
+              244678
+            ],
+            "segments-8": [
+              300019,
+              2251274,
+              239674
+            ]
+          },
+          {
+            "trim-both-8": [
+              271065,
+              278716,
+              257112
+            ],
+            "segments-8": [
+              346116,
+              243783,
+              254437
+            ]
+          },
+          {
+            "trim-both-8": [
+              350215,
+              253333,
+              315618
+            ],
+            "segments-8": [
+              272491,
+              268308,
+              267615
+            ]
+          },
+          {
+            "trim-both-8": [
+              259399,
+              288253,
+              261525
+            ],
+            "segments-8": [
+              349900,
+              247614,
+              258099
+            ]
+          },
+          {
+            "trim-both-8": [
+              289129,
+              294847,
+              299488
+            ],
+            "segments-8": [
+              222159,
+              225930,
+              375970
+            ]
+          }
+        ]
+      },
+      "4/256": {
+        "seed_sites": [
+          26744,
+          26829,
+          26915,
+          27000
+        ],
+        "proof_sha256": "3517ad5cc1ae6578b102d507b0dca8e02780b963d55209e06be6b839a32b5f08",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 283639.0,
+          "segments-8": 251752.0
+        },
+        "paired_saving_ns": 25886.0,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              279112,
+              515793,
+              254095
+            ],
+            "segments-8": [
+              246586,
+              261864,
+              252515
+            ]
+          },
+          {
+            "trim-both-8": [
+              307160,
+              272885,
+              264855
+            ],
+            "segments-8": [
+              265588,
+              240540,
+              235664
+            ]
+          },
+          {
+            "trim-both-8": [
+              249468,
+              293757,
+              267808
+            ],
+            "segments-8": [
+              253338,
+              334130,
+              249172
+            ]
+          },
+          {
+            "trim-both-8": [
+              281851,
+              279443,
+              245198
+            ],
+            "segments-8": [
+              241114,
+              232890,
+              254878
+            ]
+          },
+          {
+            "trim-both-8": [
+              360323,
+              294719,
+              269762
+            ],
+            "segments-8": [
+              248961,
+              254880,
+              230831
+            ]
+          },
+          {
+            "trim-both-8": [
+              310626,
+              335220,
+              316970
+            ],
+            "segments-8": [
+              256911,
+              387477,
+              233304
+            ]
+          },
+          {
+            "trim-both-8": [
+              286838,
+              316276,
+              287835
+            ],
+            "segments-8": [
+              242848,
+              1285417,
+              217634
+            ]
+          },
+          {
+            "trim-both-8": [
+              268064,
+              256410,
+              265279
+            ],
+            "segments-8": [
+              250225,
+              245670,
+              273723
+            ]
+          },
+          {
+            "trim-both-8": [
+              238812,
+              288972,
+              312582
+            ],
+            "segments-8": [
+              766541,
+              263797,
+              248406
+            ]
+          },
+          {
+            "trim-both-8": [
+              281916,
+              290020,
+              361034
+            ],
+            "segments-8": [
+              292071,
+              287392,
+              284502
+            ]
+          },
+          {
+            "trim-both-8": [
+              322811,
+              304070,
+              257759
+            ],
+            "segments-8": [
+              316369,
+              257671,
+              305377
+            ]
+          },
+          {
+            "trim-both-8": [
+              271264,
+              265883,
+              369250
+            ],
+            "segments-8": [
+              296600,
+              240638,
+              250989
+            ]
+          }
+        ]
+      },
+      "8/256": {
+        "seed_sites": [
+          26744,
+          26781,
+          26817,
+          26854,
+          26890,
+          26927,
+          26963,
+          27000
+        ],
+        "proof_sha256": "b37f63ac6cccd37a48707c4fcfc465509b799b094dab5cf02ee793e9db81a2fd",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 266065.0,
+          "segments-8": 261359.0
+        },
+        "paired_saving_ns": 9671.0,
+        "segmented_pair_wins": 8,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              252062,
+              268712,
+              279617
+            ],
+            "segments-8": [
+              245834,
+              285024,
+              274331
+            ]
+          },
+          {
+            "trim-both-8": [
+              348236,
+              210406,
+              275801
+            ],
+            "segments-8": [
+              259483,
+              271651,
+              282487
+            ]
+          },
+          {
+            "trim-both-8": [
+              281228,
+              278901,
+              282097
+            ],
+            "segments-8": [
+              266036,
+              270087,
+              252043
+            ]
+          },
+          {
+            "trim-both-8": [
+              259878,
+              281343,
+              260397
+            ],
+            "segments-8": [
+              257453,
+              265375,
+              386637
+            ]
+          },
+          {
+            "trim-both-8": [
+              252724,
+              245935,
+              280034
+            ],
+            "segments-8": [
+              229363,
+              232430,
+              285125
+            ]
+          },
+          {
+            "trim-both-8": [
+              238304,
+              239693,
+              235675
+            ],
+            "segments-8": [
+              242489,
+              294461,
+              245507
+            ]
+          },
+          {
+            "trim-both-8": [
+              244189,
+              246612,
+              243248
+            ],
+            "segments-8": [
+              215352,
+              242588,
+              241308
+            ]
+          },
+          {
+            "trim-both-8": [
+              266578,
+              251307,
+              263418
+            ],
+            "segments-8": [
+              240138,
+              285904,
+              240463
+            ]
+          },
+          {
+            "trim-both-8": [
+              266117,
+              373200,
+              403040
+            ],
+            "segments-8": [
+              263384,
+              249674,
+              310694
+            ]
+          },
+          {
+            "trim-both-8": [
+              424301,
+              426265,
+              294073
+            ],
+            "segments-8": [
+              290619,
+              275027,
+              250061
+            ]
+          },
+          {
+            "trim-both-8": [
+              235129,
+              251484,
+              256668
+            ],
+            "segments-8": [
+              235842,
+              284480,
+              252078
+            ]
+          },
+          {
+            "trim-both-8": [
+              298261,
+              303029,
+              284831
+            ],
+            "segments-8": [
+              259334,
+              247352,
+              280632
+            ]
+          }
+        ]
+      },
+      "16/256": {
+        "seed_sites": [
+          26744,
+          26761,
+          26779,
+          26795,
+          26813,
+          26829,
+          26846,
+          26863,
+          26881,
+          26897,
+          26915,
+          26932,
+          26949,
+          26966,
+          26983,
+          27000
+        ],
+        "proof_sha256": "b18a82a3cf728ef27ab33c49efbec7aa771d2809762cff6d03256947dd6adf81",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 277826.5,
+          "segments-8": 266376.5
+        },
+        "paired_saving_ns": 15897.5,
+        "segmented_pair_wins": 10,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              306718,
+              281010,
+              248507
+            ],
+            "segments-8": [
+              267982,
+              270736,
+              257518
+            ]
+          },
+          {
+            "trim-both-8": [
+              260385,
+              274506,
+              251978
+            ],
+            "segments-8": [
+              226552,
+              239578,
+              247401
+            ]
+          },
+          {
+            "trim-both-8": [
+              244872,
+              272737,
+              271973
+            ],
+            "segments-8": [
+              306546,
+              263832,
+              243935
+            ]
+          },
+          {
+            "trim-both-8": [
+              286714,
+              260925,
+              245854
+            ],
+            "segments-8": [
+              315795,
+              264771,
+              254301
+            ]
+          },
+          {
+            "trim-both-8": [
+              282345,
+              261628,
+              281332
+            ],
+            "segments-8": [
+              273319,
+              1764451,
+              235525
+            ]
+          },
+          {
+            "trim-both-8": [
+              231166,
+              269704,
+              322028
+            ],
+            "segments-8": [
+              244960,
+              267540,
+              241005
+            ]
+          },
+          {
+            "trim-both-8": [
+              308204,
+              317928,
+              311233
+            ],
+            "segments-8": [
+              266864,
+              288296,
+              268017
+            ]
+          },
+          {
+            "trim-both-8": [
+              287875,
+              274643,
+              256344
+            ],
+            "segments-8": [
+              267919,
+              249280,
+              210132
+            ]
+          },
+          {
+            "trim-both-8": [
+              305785,
+              309723,
+              288619
+            ],
+            "segments-8": [
+              296424,
+              442226,
+              260950
+            ]
+          },
+          {
+            "trim-both-8": [
+              271123,
+              230671,
+              352081
+            ],
+            "segments-8": [
+              327167,
+              618662,
+              240316
+            ]
+          },
+          {
+            "trim-both-8": [
+              292848,
+              274832,
+              287964
+            ],
+            "segments-8": [
+              262455,
+              269197,
+              292248
+            ]
+          },
+          {
+            "trim-both-8": [
+              282119,
+              280427,
+              301986
+            ],
+            "segments-8": [
+              215760,
+              256176,
+              235853
+            ]
+          }
+        ]
+      },
+      "32/256": {
+        "seed_sites": [
+          26744,
+          26752,
+          26761,
+          26769,
+          26776,
+          26785,
+          26794,
+          26803,
+          26809,
+          26818,
+          26827,
+          26835,
+          26843,
+          26851,
+          26860,
+          26868,
+          26876,
+          26883,
+          26893,
+          26903,
+          26909,
+          26917,
+          26926,
+          26934,
+          26942,
+          26950,
+          26959,
+          26967,
+          26975,
+          26983,
+          26992,
+          27000
+        ],
+        "proof_sha256": "fa9a5a4432f7ed8254a89a620763b1e92f8bc43f706bfce655cd68fc6dd7daa6",
+        "checked_reused": [
+          71,
+          53488
+        ],
+        "median_ns": {
+          "trim-both-8": 274558.5,
+          "segments-8": 289101.5
+        },
+        "paired_saving_ns": -15055.0,
+        "segmented_pair_wins": 5,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              311546,
+              241830,
+              270016
+            ],
+            "segments-8": [
+              292663,
+              292248,
+              285993
+            ]
+          },
+          {
+            "trim-both-8": [
+              284842,
+              277943,
+              282505
+            ],
+            "segments-8": [
+              311250,
+              275380,
+              272446
+            ]
+          },
+          {
+            "trim-both-8": [
+              263377,
+              272133,
+              310564
+            ],
+            "segments-8": [
+              280074,
+              291360,
+              372290
+            ]
+          },
+          {
+            "trim-both-8": [
+              259587,
+              241239,
+              288750
+            ],
+            "segments-8": [
+              237193,
+              260952,
+              239255
+            ]
+          },
+          {
+            "trim-both-8": [
+              297178,
+              251315,
+              263673
+            ],
+            "segments-8": [
+              258317,
+              254904,
+              260149
+            ]
+          },
+          {
+            "trim-both-8": [
+              280442,
+              270975,
+              431973
+            ],
+            "segments-8": [
+              1142933,
+              305780,
+              239349
+            ]
+          },
+          {
+            "trim-both-8": [
+              355986,
+              245228,
+              310490
+            ],
+            "segments-8": [
+              270986,
+              252731,
+              260419
+            ]
+          },
+          {
+            "trim-both-8": [
+              251432,
+              273157,
+              344749
+            ],
+            "segments-8": [
+              267327,
+              216272,
+              234614
+            ]
+          },
+          {
+            "trim-both-8": [
+              301140,
+              241694,
+              257832
+            ],
+            "segments-8": [
+              301609,
+              238654,
+              310275
+            ]
+          },
+          {
+            "trim-both-8": [
+              303993,
+              248560,
+              276240
+            ],
+            "segments-8": [
+              303751,
+              254865,
+              607871
+            ]
+          },
+          {
+            "trim-both-8": [
+              273593,
+              275960,
+              322713
+            ],
+            "segments-8": [
+              299182,
+              286843,
+              239441
+            ]
+          },
+          {
+            "trim-both-8": [
+              311849,
+              293809,
+              239859
+            ],
+            "segments-8": [
+              333198,
+              336513,
+              279667
+            ]
+          }
+        ]
+      },
+      "2/384": {
+        "seed_sites": [
+          26744,
+          27128
+        ],
+        "proof_sha256": "18943b6f739ee4fd5597580761248200ff76524e7d0748bb0132320001c26ae4",
+        "checked_reused": [
+          80,
+          53479
+        ],
+        "median_ns": {
+          "trim-both-8": 288914.5,
+          "segments-8": 251462.5
+        },
+        "paired_saving_ns": 37422.0,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              299342,
+              277756,
+              341456
+            ],
+            "segments-8": [
+              258070,
+              261038,
+              242614
+            ]
+          },
+          {
+            "trim-both-8": [
+              280203,
+              280265,
+              288210
+            ],
+            "segments-8": [
+              244504,
+              248737,
+              256545
+            ]
+          },
+          {
+            "trim-both-8": [
+              278328,
+              285474,
+              282463
+            ],
+            "segments-8": [
+              301796,
+              291319,
+              274835
+            ]
+          },
+          {
+            "trim-both-8": [
+              279011,
+              285855,
+              254321
+            ],
+            "segments-8": [
+              279906,
+              236874,
+              241064
+            ]
+          },
+          {
+            "trim-both-8": [
+              278297,
+              290695,
+              366422
+            ],
+            "segments-8": [
+              736899,
+              264814,
+              255473
+            ]
+          },
+          {
+            "trim-both-8": [
+              372785,
+              257036,
+              275747
+            ],
+            "segments-8": [
+              253967,
+              238850,
+              236639
+            ]
+          },
+          {
+            "trim-both-8": [
+              328683,
+              266033,
+              249975
+            ],
+            "segments-8": [
+              226371,
+              237019,
+              220571
+            ]
+          },
+          {
+            "trim-both-8": [
+              281067,
+              328993,
+              305222
+            ],
+            "segments-8": [
+              254168,
+              250413,
+              241558
+            ]
+          },
+          {
+            "trim-both-8": [
+              457966,
+              321443,
+              288520
+            ],
+            "segments-8": [
+              228175,
+              252637,
+              393951
+            ]
+          },
+          {
+            "trim-both-8": [
+              284837,
+              316426,
+              335418
+            ],
+            "segments-8": [
+              241938,
+              254572,
+              245453
+            ]
+          },
+          {
+            "trim-both-8": [
+              287134,
+              345046,
+              261438
+            ],
+            "segments-8": [
+              255144,
+              252512,
+              243841
+            ]
+          },
+          {
+            "trim-both-8": [
+              305991,
+              374378,
+              289734
+            ],
+            "segments-8": [
+              288138,
+              273264,
+              364950
+            ]
+          }
+        ]
+      },
+      "4/384": {
+        "seed_sites": [
+          26744,
+          26872,
+          27000,
+          27128
+        ],
+        "proof_sha256": "ec14e1b1d176097fdbfd678874af24243e04d78c5e25515b67cd8077606431bc",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 284335.0,
+          "segments-8": 260624.5
+        },
+        "paired_saving_ns": 28831.0,
+        "segmented_pair_wins": 10,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              323990,
+              287001,
+              316270
+            ],
+            "segments-8": [
+              271360,
+              272287,
+              263899
+            ]
+          },
+          {
+            "trim-both-8": [
+              313814,
+              284839,
+              287214
+            ],
+            "segments-8": [
+              256157,
+              255671,
+              253495
+            ]
+          },
+          {
+            "trim-both-8": [
+              261311,
+              277549,
+              329080
+            ],
+            "segments-8": [
+              263659,
+              280286,
+              265578
+            ]
+          },
+          {
+            "trim-both-8": [
+              270185,
+              238924,
+              276099
+            ],
+            "segments-8": [
+              228422,
+              254784,
+              235231
+            ]
+          },
+          {
+            "trim-both-8": [
+              317781,
+              269348,
+              348334
+            ],
+            "segments-8": [
+              291662,
+              248758,
+              310126
+            ]
+          },
+          {
+            "trim-both-8": [
+              281689,
+              275013,
+              254484
+            ],
+            "segments-8": [
+              1202455,
+              228238,
+              269336
+            ]
+          },
+          {
+            "trim-both-8": [
+              365982,
+              310953,
+              890560
+            ],
+            "segments-8": [
+              323046,
+              253181,
+              226062
+            ]
+          },
+          {
+            "trim-both-8": [
+              263352,
+              250501,
+              310894
+            ],
+            "segments-8": [
+              235260,
+              228039,
+              224999
+            ]
+          },
+          {
+            "trim-both-8": [
+              302133,
+              317308,
+              316175
+            ],
+            "segments-8": [
+              1261658,
+              237073,
+              237034
+            ]
+          },
+          {
+            "trim-both-8": [
+              281456,
+              377761,
+              280931
+            ],
+            "segments-8": [
+              252876,
+              326931,
+              563421
+            ]
+          },
+          {
+            "trim-both-8": [
+              308275,
+              300337,
+              322516
+            ],
+            "segments-8": [
+              481759,
+              396770,
+              317231
+            ]
+          },
+          {
+            "trim-both-8": [
+              261981,
+              258854,
+              254359
+            ],
+            "segments-8": [
+              233384,
+              263000,
+              236260
+            ]
+          }
+        ]
+      },
+      "8/384": {
+        "seed_sites": [
+          26744,
+          26799,
+          26854,
+          26909,
+          26963,
+          27018,
+          27073,
+          27128
+        ],
+        "proof_sha256": "de805e42c3358e0d21fea6aeb3a190bdbca0b10f53f2b53206c15e9355a72ffe",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 297385.0,
+          "segments-8": 267282.0
+        },
+        "paired_saving_ns": 37626.0,
+        "segmented_pair_wins": 12,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              291393,
+              309777,
+              295994
+            ],
+            "segments-8": [
+              266048,
+              306643,
+              259602
+            ]
+          },
+          {
+            "trim-both-8": [
+              585096,
+              279574,
+              322880
+            ],
+            "segments-8": [
+              268516,
+              242094,
+              298077
+            ]
+          },
+          {
+            "trim-both-8": [
+              338148,
+              260872,
+              286497
+            ],
+            "segments-8": [
+              234279,
+              272784,
+              301730
+            ]
+          },
+          {
+            "trim-both-8": [
+              269472,
+              311650,
+              265491
+            ],
+            "segments-8": [
+              256417,
+              242568,
+              240679
+            ]
+          },
+          {
+            "trim-both-8": [
+              707816,
+              289832,
+              335650
+            ],
+            "segments-8": [
+              272135,
+              254849,
+              322974
+            ]
+          },
+          {
+            "trim-both-8": [
+              451216,
+              277488,
+              1436244
+            ],
+            "segments-8": [
+              349661,
+              252626,
+              312591
+            ]
+          },
+          {
+            "trim-both-8": [
+              274702,
+              247861,
+              256666
+            ],
+            "segments-8": [
+              253716,
+              256430,
+              250240
+            ]
+          },
+          {
+            "trim-both-8": [
+              295970,
+              322735,
+              322510
+            ],
+            "segments-8": [
+              237103,
+              304741,
+              247293
+            ]
+          },
+          {
+            "trim-both-8": [
+              276797,
+              321220,
+              297664
+            ],
+            "segments-8": [
+              252358,
+              274950,
+              240140
+            ]
+          },
+          {
+            "trim-both-8": [
+              325420,
+              292056,
+              282346
+            ],
+            "segments-8": [
+              299625,
+              282848,
+              237737
+            ]
+          },
+          {
+            "trim-both-8": [
+              318769,
+              297485,
+              361455
+            ],
+            "segments-8": [
+              279279,
+              228482,
+              244610
+            ]
+          },
+          {
+            "trim-both-8": [
+              264044,
+              297106,
+              324490
+            ],
+            "segments-8": [
+              274290,
+              232414,
+              276330
+            ]
+          }
+        ]
+      },
+      "16/384": {
+        "seed_sites": [
+          26744,
+          26770,
+          26795,
+          26819,
+          26846,
+          26872,
+          26897,
+          26923,
+          26949,
+          26974,
+          27000,
+          27026,
+          27051,
+          27077,
+          27102,
+          27128
+        ],
+        "proof_sha256": "181b8757ad245bcf7ab3e0378519429c3c8db03603076ed8cdcb1283216366f5",
+        "checked_reused": [
+          70,
+          53489
+        ],
+        "median_ns": {
+          "trim-both-8": 291952.5,
+          "segments-8": 263592.5
+        },
+        "paired_saving_ns": 31510.0,
+        "segmented_pair_wins": 9,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              298645,
+              287502,
+              314596
+            ],
+            "segments-8": [
+              268255,
+              238103,
+              256933
+            ]
+          },
+          {
+            "trim-both-8": [
+              257390,
+              324467,
+              258197
+            ],
+            "segments-8": [
+              253581,
+              279244,
+              288040
+            ]
+          },
+          {
+            "trim-both-8": [
+              295183,
+              316799,
+              287476
+            ],
+            "segments-8": [
+              305812,
+              266830,
+              257451
+            ]
+          },
+          {
+            "trim-both-8": [
+              290375,
+              275920,
+              308477
+            ],
+            "segments-8": [
+              247422,
+              284536,
+              206951
+            ]
+          },
+          {
+            "trim-both-8": [
+              302298,
+              340916,
+              311142
+            ],
+            "segments-8": [
+              273788,
+              261237,
+              280277
+            ]
+          },
+          {
+            "trim-both-8": [
+              245128,
+              267426,
+              264958
+            ],
+            "segments-8": [
+              258207,
+              267921,
+              245907
+            ]
+          },
+          {
+            "trim-both-8": [
+              288307,
+              254257,
+              259615
+            ],
+            "segments-8": [
+              263110,
+              260355,
+              224463
+            ]
+          },
+          {
+            "trim-both-8": [
+              261949,
+              402725,
+              254782
+            ],
+            "segments-8": [
+              251626,
+              233962,
+              219369
+            ]
+          },
+          {
+            "trim-both-8": [
+              265248,
+              452539,
+              290365
+            ],
+            "segments-8": [
+              314153,
+              263306,
+              302990
+            ]
+          },
+          {
+            "trim-both-8": [
+              408267,
+              326838,
+              306728
+            ],
+            "segments-8": [
+              287677,
+              292171,
+              292269
+            ]
+          },
+          {
+            "trim-both-8": [
+              1190177,
+              367546,
+              2387389
+            ],
+            "segments-8": [
+              271957,
+              323048,
+              306243
+            ]
+          },
+          {
+            "trim-both-8": [
+              363220,
+              293530,
+              260900
+            ],
+            "segments-8": [
+              234060,
+              246419,
+              247274
+            ]
+          }
+        ]
+      },
+      "32/384": {
+        "seed_sites": [
+          26744,
+          26756,
+          26769,
+          26781,
+          26794,
+          26806,
+          26818,
+          26831,
+          26843,
+          26854,
+          26868,
+          26880,
+          26893,
+          26905,
+          26917,
+          26930,
+          26942,
+          26955,
+          26967,
+          26979,
+          26992,
+          27004,
+          27017,
+          27029,
+          27041,
+          27054,
+          27066,
+          27078,
+          27091,
+          27103,
+          27116,
+          27128
+        ],
+        "proof_sha256": "2cc351af0d2ae000cad10437af6d03f11e49c4d1403a78045ad8cf3b47a8101b",
+        "checked_reused": [
+          69,
+          53490
+        ],
+        "median_ns": {
+          "trim-both-8": 309433.0,
+          "segments-8": 292925.0
+        },
+        "paired_saving_ns": -2515.5,
+        "segmented_pair_wins": 5,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              356147,
+              315074,
+              309938
+            ],
+            "segments-8": [
+              335787,
+              377432,
+              335448
+            ]
+          },
+          {
+            "trim-both-8": [
+              316560,
+              265794,
+              326416
+            ],
+            "segments-8": [
+              322780,
+              367071,
+              260234
+            ]
+          },
+          {
+            "trim-both-8": [
+              320645,
+              287738,
+              2259360
+            ],
+            "segments-8": [
+              260624,
+              301112,
+              318028
+            ]
+          },
+          {
+            "trim-both-8": [
+              327304,
+              267758,
+              234865
+            ],
+            "segments-8": [
+              279775,
+              269117,
+              256471
+            ]
+          },
+          {
+            "trim-both-8": [
+              402589,
+              282520,
+              304017
+            ],
+            "segments-8": [
+              289115,
+              275570,
+              272231
+            ]
+          },
+          {
+            "trim-both-8": [
+              239516,
+              268279,
+              259744
+            ],
+            "segments-8": [
+              284738,
+              299473,
+              268849
+            ]
+          },
+          {
+            "trim-both-8": [
+              259536,
+              268139,
+              267378
+            ],
+            "segments-8": [
+              272527,
+              283350,
+              246245
+            ]
+          },
+          {
+            "trim-both-8": [
+              297091,
+              289499,
+              294434
+            ],
+            "segments-8": [
+              374727,
+              279715,
+              2794597
+            ]
+          },
+          {
+            "trim-both-8": [
+              345529,
+              282268,
+              314849
+            ],
+            "segments-8": [
+              401406,
+              318521,
+              279194
+            ]
+          },
+          {
+            "trim-both-8": [
+              327604,
+              406997,
+              1476143
+            ],
+            "segments-8": [
+              240023,
+              317544,
+              270053
+            ]
+          },
+          {
+            "trim-both-8": [
+              276240,
+              278141,
+              284703
+            ],
+            "segments-8": [
+              222620,
+              273226,
+              230488
+            ]
+          },
+          {
+            "trim-both-8": [
+              337831,
+              334754,
+              329359
+            ],
+            "segments-8": [
+              379455,
+              314543,
+              283008
+            ]
+          }
+        ]
+      },
+      "2/512": {
+        "seed_sites": [
+          26744,
+          27256
+        ],
+        "proof_sha256": "409525a096f6eafad01f09cabb307c77d01dad121370d3f6d5f82d8396fc17d5",
+        "checked_reused": [
+          80,
+          53479
+        ],
+        "median_ns": {
+          "trim-both-8": 328510.0,
+          "segments-8": 264035.0
+        },
+        "paired_saving_ns": 51394.0,
+        "segmented_pair_wins": 12,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              290246,
+              301405,
+              344875
+            ],
+            "segments-8": [
+              239068,
+              239088,
+              283896
+            ]
+          },
+          {
+            "trim-both-8": [
+              303493,
+              294645,
+              299121
+            ],
+            "segments-8": [
+              292372,
+              253947,
+              278175
+            ]
+          },
+          {
+            "trim-both-8": [
+              363543,
+              315008,
+              333596
+            ],
+            "segments-8": [
+              277289,
+              327300,
+              330219
+            ]
+          },
+          {
+            "trim-both-8": [
+              308557,
+              284977,
+              328314
+            ],
+            "segments-8": [
+              257995,
+              249428,
+              266473
+            ]
+          },
+          {
+            "trim-both-8": [
+              371850,
+              349664,
+              328065
+            ],
+            "segments-8": [
+              325652,
+              349391,
+              260915
+            ]
+          },
+          {
+            "trim-both-8": [
+              296445,
+              331446,
+              399868
+            ],
+            "segments-8": [
+              439275,
+              291329,
+              312379
+            ]
+          },
+          {
+            "trim-both-8": [
+              282536,
+              288924,
+              285961
+            ],
+            "segments-8": [
+              233735,
+              248418,
+              223497
+            ]
+          },
+          {
+            "trim-both-8": [
+              268531,
+              284055,
+              301117
+            ],
+            "segments-8": [
+              266210,
+              236530,
+              262526
+            ]
+          },
+          {
+            "trim-both-8": [
+              354223,
+              348052,
+              351361
+            ],
+            "segments-8": [
+              267335,
+              255080,
+              265544
+            ]
+          },
+          {
+            "trim-both-8": [
+              304117,
+              371446,
+              394921
+            ],
+            "segments-8": [
+              303245,
+              296578,
+              295476
+            ]
+          },
+          {
+            "trim-both-8": [
+              292632,
+              325574,
+              677702
+            ],
+            "segments-8": [
+              279720,
+              239456,
+              236697
+            ]
+          },
+          {
+            "trim-both-8": [
+              340973,
+              336468,
+              291069
+            ],
+            "segments-8": [
+              248257,
+              258126,
+              248865
+            ]
+          }
+        ]
+      },
+      "4/512": {
+        "seed_sites": [
+          26744,
+          26915,
+          27085,
+          27256
+        ],
+        "proof_sha256": "ffec942dd52aa7e40d0a48902950201ad24f806eea3c6281d86099d782c86792",
+        "checked_reused": [
+          72,
+          53487
+        ],
+        "median_ns": {
+          "trim-both-8": 333295.0,
+          "segments-8": 274348.0
+        },
+        "paired_saving_ns": 51820.5,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              327821,
+              298962,
+              334002
+            ],
+            "segments-8": [
+              288379,
+              305404,
+              249347
+            ]
+          },
+          {
+            "trim-both-8": [
+              301021,
+              281857,
+              283819
+            ],
+            "segments-8": [
+              242656,
+              285364,
+              267135
+            ]
+          },
+          {
+            "trim-both-8": [
+              369179,
+              393943,
+              400043
+            ],
+            "segments-8": [
+              311264,
+              655054,
+              307174
+            ]
+          },
+          {
+            "trim-both-8": [
+              288836,
+              342227,
+              312415
+            ],
+            "segments-8": [
+              234556,
+              238822,
+              275160
+            ]
+          },
+          {
+            "trim-both-8": [
+              303813,
+              290387,
+              354373
+            ],
+            "segments-8": [
+              261193,
+              254449,
+              297890
+            ]
+          },
+          {
+            "trim-both-8": [
+              356246,
+              375545,
+              305464
+            ],
+            "segments-8": [
+              277872,
+              333218,
+              268397
+            ]
+          },
+          {
+            "trim-both-8": [
+              1504749,
+              341770,
+              334499
+            ],
+            "segments-8": [
+              280749,
+              260716,
+              1339132
+            ]
+          },
+          {
+            "trim-both-8": [
+              414753,
+              338769,
+              289263
+            ],
+            "segments-8": [
+              250321,
+              260632,
+              259915
+            ]
+          },
+          {
+            "trim-both-8": [
+              308101,
+              316272,
+              529399
+            ],
+            "segments-8": [
+              309918,
+              915564,
+              282140
+            ]
+          },
+          {
+            "trim-both-8": [
+              436572,
+              398547,
+              379853
+            ],
+            "segments-8": [
+              533757,
+              653904,
+              264026
+            ]
+          },
+          {
+            "trim-both-8": [
+              291555,
+              296189,
+              279220
+            ],
+            "segments-8": [
+              270824,
+              285852,
+              239825
+            ]
+          },
+          {
+            "trim-both-8": [
+              362457,
+              275928,
+              374745
+            ],
+            "segments-8": [
+              260690,
+              239437,
+              238608
+            ]
+          }
+        ]
+      },
+      "8/512": {
+        "seed_sites": [
+          26744,
+          26817,
+          26890,
+          26963,
+          27037,
+          27111,
+          27183,
+          27256
+        ],
+        "proof_sha256": "41344d26d3f60fd0cb2910866e0e45e51829fc03d5a7454e77a21b671fecf9eb",
+        "checked_reused": [
+          68,
+          53491
+        ],
+        "median_ns": {
+          "trim-both-8": 317704.5,
+          "segments-8": 274704.0
+        },
+        "paired_saving_ns": 42390.5,
+        "segmented_pair_wins": 11,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              325586,
+              314889,
+              361329
+            ],
+            "segments-8": [
+              282670,
+              306121,
+              252659
+            ]
+          },
+          {
+            "trim-both-8": [
+              314451,
+              310643,
+              335324
+            ],
+            "segments-8": [
+              277929,
+              238849,
+              334791
+            ]
+          },
+          {
+            "trim-both-8": [
+              307576,
+              390571,
+              293218
+            ],
+            "segments-8": [
+              265711,
+              260841,
+              361953
+            ]
+          },
+          {
+            "trim-both-8": [
+              327553,
+              304119,
+              333040
+            ],
+            "segments-8": [
+              276358,
+              282178,
+              232713
+            ]
+          },
+          {
+            "trim-both-8": [
+              354692,
+              319276,
+              285986
+            ],
+            "segments-8": [
+              309085,
+              253916,
+              270656
+            ]
+          },
+          {
+            "trim-both-8": [
+              277172,
+              304599,
+              275692
+            ],
+            "segments-8": [
+              235400,
+              284138,
+              285135
+            ]
+          },
+          {
+            "trim-both-8": [
+              395883,
+              316133,
+              298203
+            ],
+            "segments-8": [
+              269173,
+              304631,
+              286318
+            ]
+          },
+          {
+            "trim-both-8": [
+              336245,
+              283292,
+              281452
+            ],
+            "segments-8": [
+              247539,
+              226115,
+              228330
+            ]
+          },
+          {
+            "trim-both-8": [
+              365185,
+              315006,
+              374356
+            ],
+            "segments-8": [
+              271567,
+              296828,
+              273050
+            ]
+          },
+          {
+            "trim-both-8": [
+              335866,
+              327922,
+              312758
+            ],
+            "segments-8": [
+              277008,
+              842379,
+              319099
+            ]
+          },
+          {
+            "trim-both-8": [
+              332720,
+              303237,
+              297616
+            ],
+            "segments-8": [
+              272001,
+              227866,
+              262951
+            ]
+          },
+          {
+            "trim-both-8": [
+              334380,
+              357540,
+              349047
+            ],
+            "segments-8": [
+              279919,
+              238770,
+              235948
+            ]
+          }
+        ]
+      },
+      "16/512": {
+        "seed_sites": [
+          26744,
+          26779,
+          26813,
+          26846,
+          26881,
+          26915,
+          26949,
+          26983,
+          27017,
+          27051,
+          27085,
+          27119,
+          27154,
+          27189,
+          27222,
+          27256
+        ],
+        "proof_sha256": "fe89d08211d5a66b04442db26b1dbd3d9efc02c882ad5d259cea2e97ed621610",
+        "checked_reused": [
+          68,
+          53491
+        ],
+        "median_ns": {
+          "trim-both-8": 309920.0,
+          "segments-8": 274109.5
+        },
+        "paired_saving_ns": 32248.0,
+        "segmented_pair_wins": 12,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              391711,
+              326608,
+              312082
+            ],
+            "segments-8": [
+              277254,
+              324532,
+              284927
+            ]
+          },
+          {
+            "trim-both-8": [
+              302563,
+              313484,
+              303409
+            ],
+            "segments-8": [
+              297856,
+              258527,
+              271306
+            ]
+          },
+          {
+            "trim-both-8": [
+              279817,
+              320823,
+              342048
+            ],
+            "segments-8": [
+              299421,
+              242024,
+              303773
+            ]
+          },
+          {
+            "trim-both-8": [
+              306751,
+              307814,
+              313035
+            ],
+            "segments-8": [
+              291227,
+              283853,
+              261544
+            ]
+          },
+          {
+            "trim-both-8": [
+              302194,
+              306180,
+              360727
+            ],
+            "segments-8": [
+              276364,
+              261690,
+              223890
+            ]
+          },
+          {
+            "trim-both-8": [
+              317914,
+              271884,
+              345047
+            ],
+            "segments-8": [
+              285445,
+              252193,
+              268869
+            ]
+          },
+          {
+            "trim-both-8": [
+              287345,
+              269543,
+              283893
+            ],
+            "segments-8": [
+              256465,
+              246273,
+              251500
+            ]
+          },
+          {
+            "trim-both-8": [
+              318381,
+              279560,
+              356061
+            ],
+            "segments-8": [
+              287330,
+              252789,
+              274610
+            ]
+          },
+          {
+            "trim-both-8": [
+              322144,
+              311157,
+              383393
+            ],
+            "segments-8": [
+              295006,
+              322461,
+              287157
+            ]
+          },
+          {
+            "trim-both-8": [
+              312026,
+              311100,
+              336937
+            ],
+            "segments-8": [
+              270617,
+              284390,
+              1324756
+            ]
+          },
+          {
+            "trim-both-8": [
+              298554,
+              288043,
+              326653
+            ],
+            "segments-8": [
+              287661,
+              228099,
+              258983
+            ]
+          },
+          {
+            "trim-both-8": [
+              370857,
+              300667,
+              297592
+            ],
+            "segments-8": [
+              332510,
+              273609,
+              270361
+            ]
+          }
+        ]
+      },
+      "32/512": {
+        "seed_sites": [
+          26744,
+          26761,
+          26776,
+          26794,
+          26809,
+          26827,
+          26843,
+          26860,
+          26876,
+          26893,
+          26909,
+          26926,
+          26942,
+          26959,
+          26975,
+          26992,
+          27008,
+          27025,
+          27041,
+          27058,
+          27074,
+          27091,
+          27107,
+          27124,
+          27140,
+          27157,
+          27173,
+          27190,
+          27206,
+          27223,
+          27239,
+          27256
+        ],
+        "proof_sha256": "46821254a1f43aff8aab2d9e8ce3817efbac25e8f48acd025d459964d44b522b",
+        "checked_reused": [
+          68,
+          53491
+        ],
+        "median_ns": {
+          "trim-both-8": 329574.0,
+          "segments-8": 290949.5
+        },
+        "paired_saving_ns": 39181.0,
+        "segmented_pair_wins": 12,
+        "pairs_ns": [
+          {
+            "trim-both-8": [
+              389377,
+              331719,
+              282868
+            ],
+            "segments-8": [
+              286955,
+              292007,
+              291632
+            ]
+          },
+          {
+            "trim-both-8": [
+              342721,
+              274068,
+              331972
+            ],
+            "segments-8": [
+              268033,
+              278956,
+              262867
+            ]
+          },
+          {
+            "trim-both-8": [
+              294656,
+              374509,
+              327429
+            ],
+            "segments-8": [
+              287220,
+              303953,
+              296672
+            ]
+          },
+          {
+            "trim-both-8": [
+              287706,
+              285540,
+              335848
+            ],
+            "segments-8": [
+              267580,
+              284667,
+              251171
+            ]
+          },
+          {
+            "trim-both-8": [
+              287915,
+              295466,
+              316846
+            ],
+            "segments-8": [
+              290267,
+              299132,
+              227722
+            ]
+          },
+          {
+            "trim-both-8": [
+              278768,
+              362885,
+              276777
+            ],
+            "segments-8": [
+              246019,
+              268541,
+              269140
+            ]
+          },
+          {
+            "trim-both-8": [
+              319339,
+              288649,
+              279244
+            ],
+            "segments-8": [
+              243929,
+              250374,
+              261737
+            ]
+          },
+          {
+            "trim-both-8": [
+              308965,
+              355428,
+              354210
+            ],
+            "segments-8": [
+              323136,
+              340789,
+              1413023
+            ]
+          },
+          {
+            "trim-both-8": [
+              454997,
+              342900,
+              290085
+            ],
+            "segments-8": [
+              300867,
+              320079,
+              250117
+            ]
+          },
+          {
+            "trim-both-8": [
+              406580,
+              346197,
+              511647
+            ],
+            "segments-8": [
+              430576,
+              331461,
+              328355
+            ]
+          },
+          {
+            "trim-both-8": [
+              306106,
+              262305,
+              297010
+            ],
+            "segments-8": [
+              244571,
+              246512,
+              295853
+            ]
+          },
+          {
+            "trim-both-8": [
+              805993,
+              368926,
+              347061
+            ],
+            "segments-8": [
+              322216,
+              448251,
+              288112
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "initial_sweep_sha256": "b6f4b6095cd2cb544d9b4bf24873c5a4e836213ab2a52464d58e5609e0155853"
+}
