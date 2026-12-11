@@ -1311,3 +1311,51 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [First cohort and release records](../../../artifacts/task_06/project030-middle/adaptive-payload.json) · [Independent repeat](../../../artifacts/task_06/project030-middle/adaptive-repeat.json) · [Benchmark runner](../../../artifacts/task_06/project030-middle/adaptive_payload.py)
+
+### Cost of maintaining segments during adaptive replay
+
+The mixed-stream comparison left open how much time the worker could recover by delaying construction of its segment index. This profile measures the same 58-revision controlled stream and 35-revision archived stream on each Task 06 theorem. Every worker uses the 512-label adaptive cutoff and eight checkpoint ranges. The control times the whole edit and check. The instrumented worker also measures five disjoint intervals inside that operation. [Instrumented adapter](https://github.com/epistemic-frontier/proof-scaffold/tree/05c487f6eb255c40c4ff545fa35a9ddfc64a6044/benchmarks/project030/native)
+
+| Interval | Work inside the clock |
+| --- | --- |
+| Splice | Compose the contiguous replacement and trim its restored seed edges |
+| Index | Update the ordered seed-coordinate segments, including their local trimming |
+| Selection | Decide which payload to send using the current widths |
+| Encoding | Build the Python list of label IDs and any segment descriptors |
+| Native call | Pass the payload through PyO3, execute the Rust checker and convert its return value |
+
+Each round pairs fresh control and instrumented workers. Their order alternates over twelve rounds. Both measure wall time for the whole worker operation and the parent measures the request round trip. During replay the two arms return the same logical reply. Each worker sends its buffered timing series after commit. The worker clock excludes reply construction and IPC. Its residual after the five intervals includes checkpoint bookkeeping, dependency and graph checks, and error handling. The native-call interval includes marshalling in both directions. Subtracting phase durations from the worker total and then comparing with round-trip time keeps these boundaries explicit.
+
+An independent second cohort repeated the same command with fresh workers. The following phase totals are medians across the twelve instrumented rounds of the first cohort, in milliseconds per complete stream. Columns are rounded independently. The raw samples include all five intervals and the enclosing worker and round-trip times for both cohorts.
+
+| Stream | Target | Round trip | Worker | Splice | Index | Selection | Encoding | Native call |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Controlled mixed | parity | 14.30 | 9.60 | 2.53 | 0.57 | 0.10 | 0.63 | 3.44 |
+| Controlled mixed | payer | 14.18 | 9.77 | 2.50 | 0.58 | 0.10 | 0.62 | 3.59 |
+| Archived repairs | parity | 15.76 | 12.09 | 2.57 | 0.30 | 0.09 | 0.10 | 5.36 |
+| Archived repairs | payer | 13.18 | 9.79 | 1.74 | 0.27 | 0.08 | 0.15 | 4.17 |
+
+Two sums answer different implementation questions. A worker that waits until it first needs a segmented payload can potentially avoid the index updates in the initial contiguous prefix. A worker that can also discard the index later could potentially avoid index updates on all contiguous revisions. Summing the index interval on the corresponding revisions gives a ceiling on direct index work that could be saved in this implementation, assuming free reconstruction. The share uses the sum of all round trips in the same round as its denominator, then takes the median of the twelve ratios.
+
+| Stream | Target | Initial / all contiguous revisions | Initial index work (ms), first / repeat | Initial share of stream RTT | All contiguous index work (ms), first / repeat | All contiguous share of stream RTT |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Controlled mixed | parity | 35 / 48 | 0.275 / 0.269 | 1.97% / 1.89% | 0.443 / 0.456 | 3.12% / 3.12% |
+| Controlled mixed | payer | 35 / 48 | 0.274 / 0.269 | 1.89% / 1.94% | 0.442 / 0.437 | 3.06% / 3.08% |
+| Archived repairs | parity | 2 / 3 | 0.018 / 0.017 | 0.12% / 0.12% | 0.025 / 0.025 | 0.17% / 0.17% |
+| Archived repairs | payer | 4 / 5 | 0.031 / 0.031 | 0.25% / 0.25% | 0.040 / 0.038 | 0.31% / 0.31% |
+
+Keep eager segment maintenance for this experimental worker. On these proofs the initial prefix accounts for at most 2.0% of stream round-trip time before paying to construct the index on first use. Even counting every contiguous revision puts the measured index share below 3.2%. The measurements include timer overhead. Across the eight target/stream/cohort combinations, median paired differences between instrumented and control round trips ranged from −1.1% to +7.4%. The table quantifies work in the instrumented path. A realized speedup requires a direct comparison of implementations.
+
+The larger, reproducible splice cost occurs at controlled revision 39. Deleting the identity inserted 8,192 unchanged labels away shrinks the contiguous replacement from 8,224 literal IDs to 62. Composition and edge trimming for that single deletion took 1.224 / 1.223 ms on parity and 1.231 / 1.210 ms on payer (first / repeat). This makes the deletion a specific test case for separating the cost of copying the interval from scanning its restored tail. The five current intervals measure those two operations together.
+
+Across both cohorts, all 8,928 replies matched cold Python and the independently archived revision, verdict, diagnostic and work counts. All workers committed the expected proof hashes. Each cohort reproduced the audited and cold-rebuilt controlled and archived artifacts (993,948 and 993,150 bytes). Both passed mmverify and metamath-knife with 58 approved axiom frames and six expected exports. The benchmark seed was rebuilt from the pinned Proof Lab source and checked against its recorded digest.
+
+Run with the locked native extension and pinned Task 06 seed and policies. In each raw record, `profile_rounds` contains the paired samples in revision order. A control row contains round-trip and worker nanoseconds. An instrumented row appends the five phases in the order shown in the table. Running the command again starts fresh workers.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/adaptive_payload.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --profile-transport
+```
+
+[First cohort and release receipts](../../../artifacts/task_06/project030-middle/transport-profile.json) · [Repeat and release receipts](../../../artifacts/task_06/project030-middle/transport-profile-repeat.json)
