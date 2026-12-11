@@ -1359,3 +1359,46 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [First cohort and release receipts](../../../artifacts/task_06/project030-middle/transport-profile.json) · [Repeat and release receipts](../../../artifacts/task_06/project030-middle/transport-profile-repeat.json)
+
+### Restoring a long seed suffix
+
+Controlled revision 39 removes the distant identity while retaining 31 nearby insertions. The contiguous window holds 8,224 labels before deletion. Composing the deletion leaves 8,223 labels, of which 8,161 match the seed suffix. Keeping the remaining 62 restores the original dense cluster.
+
+The phase measurement selects the first revision with the longest restored tail in each stream. It replays the original scalar loop on the resulting splice, timing composition, the backwards scan, slicing and constructing the retained replacement, and trimming the prefix. Both scanners found the same boundary on every revision. The following medians use 24 warm samples after one discarded warmup. Temporary tuple disposal occurs outside these phase clocks. Absolute times describe this in-process probe.
+
+All phase times are microseconds. Each pair gives the first cohort and its repeat.
+
+| Stream | Target | Revision | Restored / retained labels | Compose | Scalar scan | Retained tuple | Prefix trim |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Controlled | parity | 39 | 8,161 / 62 | 17.4 / 16.5 | 1168.8 / 1148.0 | 2.2 / 2.1 | 0.9 / 0.8 |
+| Controlled | payer | 39 | 8,161 / 62 | 16.0 / 15.8 | 1156.0 / 1151.4 | 1.9 / 1.6 | 0.7 / 0.6 |
+| Archived | parity | 25 | 1,221 / 9,688 | 48.1 / 48.0 | 170.6 / 167.3 | 15.2 / 15.7 | 0.6 / 0.7 |
+| Archived | payer | 26 | 973 / 5,080 | 47.6 / 27.5 | 197.5 / 133.7 | 12.1 / 8.1 | 1.0 / 0.5 |
+
+The worker comparison measures the change from patch submission to receipt of the verdict. Each arm runs in a fresh process with the same adaptive adapter, native extension, mapped checkpoint image and eight-range history. Workers check the loaded session module path. Twelve pairs per target alternate execution order; the repeat starts another twelve pairs. There are no phase clocks inside either worker. Whole-stream time sums the request round trips and excludes worker setup, commit and L4. [Scalar implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/451a353f818e6fbb2a56503eab13ba9c6dbd7cfa/src/skfd/proof/session.py) · [Block implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/92dbf0e911d50dbd68ccca43400057bcb92a0029/src/skfd/proof/session.py)
+
+Times below are median milliseconds. Saving is the median of the twelve paired whole-stream reductions relative to scalar time in that pair. Wins count pairs where the block worker completed the stream faster.
+
+| Stream | Target | Selected edit, scalar | Selected edit, block | Whole stream, scalar | Whole stream, block | Paired saving | Wins / 12 in each cohort |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Controlled | parity | 1.519 / 1.411 | 0.352 / 0.338 | 14.10 / 12.54 | 12.41 / 13.42 | 9.9 / -7.6% | 9 / 4 |
+| Controlled | payer | 1.436 / 1.430 | 0.354 / 0.350 | 14.43 / 13.14 | 12.20 / 11.80 | 15.4 / 10.8% | 10 / 11 |
+| Archived | parity | 0.547 / 0.560 | 0.396 / 0.407 | 15.12 / 14.92 | 14.53 / 13.17 | 6.7 / 9.1% | 10 / 11 |
+| Archived | payer | 0.544 / 0.476 | 0.351 / 0.349 | 13.90 / 12.11 | 13.48 / 11.56 | 2.8 / 5.1% | 9 / 9 |
+
+Retain the block scan for restored tails. The controlled deletion spent about 1.15–1.17 ms scanning with the scalar loop, and at most 0.018 ms composing the window. The block implementation compares 128 labels at a time and uses scalar equality at the mismatching boundary. On this deletion its median round trip was 0.338–0.354 ms, down from 1.411–1.519 ms. It won all 48 paired measurements of revision 39. Both archived repair streams also saw lower whole-stream times in both cohorts.
+
+The effect on a full controlled stream varied. For parity the paired median saving was 9.9% in the first cohort; the repeat was 7.6% slower despite improving revision 39 in every pair. This limits the speedup claim to the measured operation and workloads. Worker RTT also includes transport and proof checking. The read-only shared checkpoint image, eager segment index and payload cutoff were identical in both arms.
+
+Each cohort checked 4,464 worker replies against cold Python and archived diagnostics, compared the checked and reused step counts at every revision, and checked each worker's committed proof hash. Both cohorts reproduced the recorded payload widths, routes and final artifact digests for the controlled and archived streams. The cold rebuild matched each artifact and both mmverify and metamath-knife accepted it.
+
+Reproduce with the pinned Task 06 seed, its adjacent policies, the block implementation's Python environment and the same native extension. The baseline argument points to the scalar checkout's `src` directory. Run twice to obtain independent cohorts.
+
+```sh
+git -C "$SCAFFOLD" worktree add --detach "$SCALAR_CHECKOUT" 451a353f818e6fbb2a56503eab13ba9c6dbd7cfa
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/adaptive_payload.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --splice-baseline "$SCALAR_CHECKOUT/src"
+```
+
+[First cohort and release receipts](../../../artifacts/task_06/project030-middle/splice-cost.json) · [Repeat and release receipts](../../../artifacts/task_06/project030-middle/splice-cost-repeat.json)

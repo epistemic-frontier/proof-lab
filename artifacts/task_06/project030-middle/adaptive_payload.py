@@ -16,7 +16,9 @@ from distinct_stream import ARCHIVE, digest, encode
 from parallel_stream import archived_requests
 from payload_crossover import HELPER, controlled_seed
 from revision_replay import Edit, replay_options, trajectory, trial, verdict
+from skfd.proof import session as session_module
 from skfd.proof.agent_handoff import Handoff
+from splice_cost import compare_workers
 
 ARMS = ("trim-both-8", "segments-8", "adaptive-8")
 THRESHOLD = 512
@@ -149,7 +151,17 @@ def compare(
             if final.proof_tokens != proof:
                 raise ValueError("committed proof mismatch")
 
-        if args.profile_transport:
+        if args.profile_transport or args.splice_baseline:
+            if args.splice_baseline:
+                samples = compare_workers(
+                    args, seed, name, edits, image, task, expected, final.proof_hash, counts
+                )
+            else:
+                samples = {
+                    "profile_rounds": profile_trials(
+                        args, name, edits, image, task, expected, final.proof_hash, counts
+                    )
+                }
             return {
                 "edits": edits,
                 "expected": expected,
@@ -157,9 +169,7 @@ def compare(
                 "payload_widths": widths,
                 "adaptive_routes": routes,
                 "final_proof_hash": final.proof_hash,
-                "profile_rounds": profile_trials(
-                    args, name, edits, image, task, expected, final.proof_hash, counts
-                ),
+                **samples,
             }
 
         rounds = []
@@ -197,13 +207,26 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     adapter = importlib.import_module("shared_worker")
     if not adapter.__file__ or Path(adapter.__file__).resolve() != args.adapter.resolve():
         raise ValueError("unexpected adapter")
+    session_hashes = {}
+    if args.splice_baseline:
+        session_hashes = {
+            "scalar": digest((args.splice_baseline / "skfd/proof/session.py").read_bytes()),
+            "block": digest(Path(session_module.__file__).read_bytes()),
+        }
+        if (
+            session_hashes["scalar"]
+            != "ba28bc0995355d448c002424d650746ffe7e66bdc65705443a9778f91f50ae1f"
+        ):
+            raise ValueError("expected the scalar source from ProofScaffold 451a353")
+        if session_hashes["block"] == session_hashes["scalar"]:
+            raise ValueError("candidate still uses the baseline session module")
     original_task = root / "original.json"
     cases = {n: c for n, c, _ in archived_requests(args.seed, original_task)}
     old = json.loads((ARCHIVE / "segmented-payload.json").read_bytes())
     grid = json.loads((ARCHIVE / "payload-crossover.json").read_bytes())
     prior_adaptive = (
         json.loads((ARCHIVE / "adaptive-payload.json").read_bytes())
-        if args.profile_transport
+        if args.profile_transport or args.splice_baseline
         else None
     )
     manifest = json.loads(original_task.read_bytes())
@@ -271,30 +294,38 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
         } != {"mmverify": 0, "knife": 0}:
             raise ValueError("release gate failed")
         streams[kind] = {"targets": targets, "verification": receipt}
+    metadata: dict[str, Any]
+    if args.splice_baseline:
+        metadata = {
+            "schema": "proof-lab.splice-cost.v1",
+            "first_arm_by_round": ["scalar", "block"] * 6,
+            "session_sha256": session_hashes,
+        }
+    elif args.profile_transport:
+        metadata = {
+            "schema": "proof-lab.adaptive-transport-profile.v1",
+            "arms": ["adaptive-8"],
+            "first_arm_by_round": ["control", "phases"] * 6,
+            "sample_columns": [
+                "round_trip_ns",
+                "worker_ns",
+                "splice_ns",
+                "index_ns",
+                "select_ns",
+                "encode_ns",
+                "kernel_ns",
+            ],
+        }
+    else:
+        metadata = {
+            "schema": "proof-lab.adaptive-payload.v1",
+            "arms": ARMS,
+            "round_orders": list(permutations(ARMS)) * 2,
+        }
+    if prior_adaptive is not None:
+        metadata["reference_sha256"] = digest((ARCHIVE / "adaptive-payload.json").read_bytes())
     return {
-        **(
-            {
-                "schema": "proof-lab.adaptive-transport-profile.v1",
-                "arms": ["adaptive-8"],
-                "first_arm_by_round": ["control", "phases"] * 6,
-                "sample_columns": [
-                    "round_trip_ns",
-                    "worker_ns",
-                    "splice_ns",
-                    "index_ns",
-                    "select_ns",
-                    "encode_ns",
-                    "kernel_ns",
-                ],
-                "reference_sha256": digest((ARCHIVE / "adaptive-payload.json").read_bytes()),
-            }
-            if args.profile_transport
-            else {
-                "schema": "proof-lab.adaptive-payload.v1",
-                "arms": ARMS,
-                "round_orders": list(permutations(ARMS)) * 2,
-            }
-        ),
+        **metadata,
         "threshold": THRESHOLD,
         "width_columns": ["contiguous_labels", "segment_literals", "segments"],
         "streams": streams,
@@ -314,7 +345,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--splice-baseline", type=Path, help="compare against the 451a353 src directory"
+    )
+    group.add_argument(
         "--profile-transport",
         action="store_true",
         help="pair the adaptive worker with and without internal phase clocks",
