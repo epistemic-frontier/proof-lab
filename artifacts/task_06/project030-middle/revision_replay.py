@@ -53,14 +53,16 @@ def verdict(result: LocalResult) -> dict[str, object]:
 
 
 def replay_options(mode: str) -> dict[str, object]:
-    if mode in ("trim-8", "trim-both-8"):
+    if mode in ("trim-8", "trim-both-8", "segments-8"):
         trim_options: dict[str, object] = {
             "revisions": "resume",
             "history_size": 8,
             "trim_restored_tail": True,
         }
-        if mode == "trim-both-8":
+        if mode != "trim-8":
             trim_options["trim_restored_prefix"] = True
+        if mode == "segments-8":
+            trim_options["segmented_payload"] = True
         return trim_options
     options: dict[str, object] = {"revisions": "seed" if mode == "seed" else "resume"}
     limit = HISTORY_LIMITS.get(mode, 1)
@@ -185,8 +187,11 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     integrated = Handoff.load(task)
     records = {}
     modes: tuple[str, ...]
-    compare_trimming = args.compare_tail or args.compare_prefix
-    if args.compare_prefix:
+    compare_trimming = args.compare_tail or args.compare_prefix or args.compare_segments
+    if args.compare_segments:
+        modes = ("trim-both-8", "segments-8")
+        previous = json.loads((ARCHIVE / "restored-prefix.json").read_bytes())
+    elif args.compare_prefix:
         modes = ("trim-8", "trim-both-8")
         previous = json.loads((ARCHIVE / "restored-tail.json").read_bytes())
     elif args.compare_tail:
@@ -201,9 +206,9 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
     profile_modes = modes if previous is not None else ("resume",)
     orders = list(permutations(modes))
     if compare_trimming:
-        # Alternate arm order. Take twelve samples of the final edit per arm
-        # for the prefix comparison, where only one request may change width.
-        orders *= 6 if args.compare_prefix else 3
+        # Alternate arm order and retain twelve pairs for the prefix and
+        # segmented comparisons so their per-revision samples are comparable.
+        orders *= 6 if args.compare_prefix or args.compare_segments else 3
     with ExitStack() as stack:
         images = {
             name: stack.enter_context(adapter.checkpoint_image(oracle.workspace.session(name)))
@@ -228,6 +233,8 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
             profiles = {}
             final_session = integrated.workspace.session(name)
             encoded_labels = {}
+            unchanged_in_window = []
+            segment_ranges = []
             for mode in profile_modes:
                 with adapter.shared_replay(args.extension, images, **replay_options(mode)):
                     attempt = final_session.start_attempt(reuse_suffix=True)
@@ -243,7 +250,38 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
                             current_proof = current_proof[:start] + labels + current_proof[stop:]
                             if attempt.edit.materialize() != current_proof:
                                 raise ValueError("encoded splice differs from cumulative proof")
-                            widths.append(len(attempt.edit.steps))
+                            if mode == "segments-8":
+                                parts = attempt.segments
+                                restored = session.proof_tokens
+                                for part in reversed(parts):
+                                    restored = (
+                                        restored[: part.start] + part.steps + restored[part.stop :]
+                                    )
+                                if restored != current_proof:
+                                    raise ValueError("segmented payload differs from cold proof")
+                                widths.append(sum(len(part.steps) for part in parts))
+                                segment_ranges.append(
+                                    [(p.start, p.stop, len(p.steps)) for p in parts]
+                                )
+                            else:
+                                widths.append(len(attempt.edit.steps))
+                            if args.compare_segments and mode == modes[0]:
+                                # Each deletion in this trace is repaired by insertion at
+                                # the same site on the next revision. Align the original
+                                # seed by dropping the pending deletion, if any.
+                                seed = session.proof_tokens
+                                aligned = seed if labels else seed[:start] + seed[stop:]
+                                if len(aligned) != len(current_proof):
+                                    raise ValueError("unexpected edit trace length")
+                                begin = attempt.edit.start
+                                window = aligned[begin : begin + len(attempt.edit.steps)]
+                                unchanged_in_window.append(
+                                    sum(
+                                        a == b
+                                        for a, b in zip(window, attempt.edit.steps, strict=True)
+                                    )
+                                )
+
                         if args.compare_history:
                             samples.append(history_sample(attempt.verified_tails))
                         if json.loads(encode(verdict(attempt.check()))) != ref:
@@ -283,16 +321,40 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, object]:
             if previous is not None:
                 control = modes[0]
                 prior = previous["targets"][name]
-                if (
-                    args.compare_prefix
-                    and encoded_labels[control] != prior["encoded_labels"][control]
-                ):
-                    raise ValueError("tail-only payload widths differ from the archive")
+                if (args.compare_prefix or args.compare_segments) and encoded_labels[
+                    control
+                ] != prior["encoded_labels"][control]:
+                    raise ValueError(f"{control} payload widths differ from the archive")
                 reference = prior["rounds"][0][control]["edits"]
                 counts = [entry[1:] for entry in reference]
                 if any([entry[1:] for entry in r[control]["edits"]] != counts for r in rounds):
                     raise ValueError(f"{control} control disagrees with archived step counts")
+            if args.compare_segments:
+                dense, segmented = modes
+                for full, compact, unchanged in zip(
+                    encoded_labels[dense],
+                    encoded_labels[segmented],
+                    unchanged_in_window,
+                    strict=True,
+                ):
+                    if full - compact != unchanged:
+                        raise ValueError(
+                            "payload saving differs from independently counted seed labels"
+                        )
+                for pair in rounds:
+                    if [row[1:] for row in pair[dense]["edits"]] != [
+                        row[1:] for row in pair[segmented]["edits"]
+                    ]:
+                        raise ValueError("segmented replay changed work on the pinned trajectory")
             records[name] = {
+                **(
+                    {
+                        "unchanged_labels_in_window": unchanged_in_window,
+                        "segment_ranges": segment_ranges,
+                    }
+                    if args.compare_segments
+                    else {}
+                ),
                 **({"history_samples": profiles} if args.compare_history else {}),
                 **({"encoded_labels": encoded_labels} if compare_trimming else {}),
                 "seed_steps": len(session.proof_tokens),
@@ -363,8 +425,13 @@ if __name__ == "__main__":
         action="store_true",
         help="compare tail-only and tail-plus-prefix trimming with eight checkpoint ranges",
     )
+    comparisons.add_argument(
+        "--compare-segments",
+        action="store_true",
+        help="compare a trimmed interval with seed-coordinate segments at eight ranges",
+    )
     parser.add_argument(
-        "--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8", "trim-both-8")
+        "--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8", "trim-both-8", "segments-8")
     )
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")

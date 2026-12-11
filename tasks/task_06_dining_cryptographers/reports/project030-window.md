@@ -1208,3 +1208,28 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [Per-revision widths, counters, timings, RSS samples and release receipt](../../../artifacts/task_06/project030-middle/restored-prefix.json)
+
+### Sending disjoint edits to the shared seed
+
+The preceding experiment left a question about revisions 1–34. When several edits are far apart, trimming both ends still sends every label between the first and last change. On these two trajectories, over 99.8% of the labels in those intervals matched the seed. A worker that sent disjoint edits reduced the median total round-trip time for those 34 requests by 58.1% on parity and 49.2% on payer. [ProofScaffold implementation](https://github.com/epistemic-frontier/proof-scaffold/tree/16dbc1890dc801ce0e68385f55992113847881e0/benchmarks/project030/native)
+
+| Target, revisions 1–34 | Contiguous labels | Of which unchanged | Segmented labels | Segment descriptors | Contiguous time (ms) | Segmented time (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dc_parity_table | 183,045 | 182,836 | 209 | 221 | 38.95 | 16.31 |
+| dc_payer_bijection_table | 109,702 | 109,493 | 209 | 221 | 25.63 | 13.03 |
+
+Each segment carries two seed coordinates and a list of replacement labels. A deletion has an empty list and still incurs the coordinate cost. Each trajectory reached at most 12 segments per request. The table counts labels and descriptors separately. The Rust checker reads the intervening labels directly from the read-only checkpoint image. The Python worker still maintains the contiguous edit for other attempt operations, including diagnostics and commit. An untimed replay aligned the seed with each cumulative candidate, counted matching labels in the control interval, and reconstructed every segmented proof for comparison with the independently assembled candidate.
+
+Each target had 12 fresh-worker pairs, alternating arm order. Both arms used the same binary, image, prefix and tail trimming, and eight-range checkpoint history. Times are medians of the summed worker round trips and include maintaining the edits, marshalling segments through PyO3, reading seed gaps and checking the proof. Worker startup and final verification are outside the timer. The segmented arm was faster on revisions 1–34 in all 12 pairs for each target. Per-request p95 on those revisions fell from 2.361 to 1.040 ms on parity and from 1.454 to 0.579 ms on payer (median of the 12 nearest-rank p95s). On revision 35 both arms sent one label. Its median round trip was 0.375 versus 0.357 ms on parity and 0.289 versus 0.299 ms on payer. Median observed peak RSS growth above warmup was 0 KiB for both arms on both targets. The timing evidence supports sparse edits on this workload. Dense edits and trajectories with more than 12 simultaneous ranges need their own comparison before selecting a default.
+
+All 1,680 timed replies matched the independent cold Python replay on revision, verdict and diagnostic. The two representations checked and reused exactly the same number of steps on every revision. The control reproduced the archived widths and work counts. Each worker committed the expected proof hash. The segmented commits reproduced the archived audit, edit digest and cold rebuild. Both mmverify and metamath-knife accepted the 993,150-byte artifact with SHA-256 `25254758059b41ea591dd6e2b7b122b02f22440c3ee74eb114e3113abe18eb7b`.
+
+Build the locked extension at the linked revision and run from Proof Lab with the pinned Task 06 seed and adjacent policies.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/revision_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --compare-segments
+```
+
+[Per-revision unchanged labels, segment bounds, timings, checked steps and verification record](../../../artifacts/task_06/project030-middle/segmented-payload.json)
