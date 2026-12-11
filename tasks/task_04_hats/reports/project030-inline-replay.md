@@ -62,3 +62,50 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_04/project030-inlin
 ```
 
 [Runner and supplemental frames](../../../artifacts/task_04/project030-inline-replay) · [First cohort](../../../artifacts/task_04/project030-inline-replay/first.json) · [Repeat](../../../artifacts/task_04/project030-inline-replay/repeat.json)
+
+## Restoring the edited prefix
+
+The three broken `minimp-syllsimp` calls in the preceding experiment took 3,788 mapped steps to diagnose. The break replaces the last inference of a newly expanded lemma with a visible floating hypothesis. Execution can accept that hypothesis and detect the wrong type at the next rule. The unchanged prefix leading up to the replacement is already checked.
+
+The experimental worker can now save the live stack immediately before the final inserted step of a patch containing at least 64 labels. It keeps one private flat buffer per attempt, allowing up to 16,384 uint32 words including formula lengths. Every subsequent edit invalidates a saved position beyond its first changed coordinate. The native checker resumes there only when that stack advances further than the valid seed checkpoint. A step that is going to fail has not contributed to the saved stack. [Implementation and budget](https://github.com/epistemic-frontier/proof-scaffold/tree/257a26bff811f19d70c9eb115069586b1f87783e/benchmarks/project030/native)
+
+Each of two fresh cohorts repeated all 33 revisions using the same native binary and sealed seed images. The three workers in each round run the option disabled, enabled, and enabled again in an independent process. Each cohort uses all six orders twice. The disabled arm must reproduce the work counts from the preceding archived run. Enabled workers must match the entire cold diagnostic and the committed proof hash. An untimed integration run records the saved coordinate, allocated words and cumulative restore count after each revision.
+
+Stream times are median milliseconds. Savings are the median per-round reduction relative to the disabled worker. The control column gives the median absolute difference relative to the second enabled worker. Each pair of values gives the first cohort and the repeat.
+
+| Caller | Disabled (ms) | Enabled (ms) | Paired saving | Enabled wins out of 12 | Identical enabled workers, absolute difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `five_hat_conclusion` | 0.620 / 0.620 | 0.617 / 0.616 | 3.1 / 0.2% | 7 / 6 | 9.5 / 6.1% |
+| `mercolem6` | 6.227 / 5.806 | 5.653 / 6.436 | 4.0 / -10.4% | 8 / 4 | 23.0 / 21.6% |
+| `minimp-syllsimp` | 7.842 / 7.595 | 7.028 / 6.295 | 7.9 / 17.5% | 8 / 9 | 13.5 / 10.2% |
+
+Each row below covers one complete trajectory. The peak is the allocated private checkpoint buffer only. Transient working stacks, the Rust object and Python process memory are outside this count.
+
+| Caller | Checked steps, disabled / enabled | Restores | Peak private buffer (bytes) |
+| --- | ---: | ---: | ---: |
+| `five_hat_conclusion` | 95 / 95 | 0 | 0 |
+| `mercolem6` | 10,217 / 8,589 | 10 | 4,368 |
+| `minimp-syllsimp` | 11,562 / 3,998 | 6 | 9,484 |
+
+The next table sums each type of `minimp-syllsimp` revision within a paired round.
+
+| Edit | Checked steps, disabled / enabled | Disabled (ms) | Enabled (ms) | Paired saving |
+| --- | ---: | ---: | ---: | ---: |
+| inline | 3,887 / 3,887 | 3.051 / 3.037 | 3.297 / 2.905 | -4.5 / 3.0% |
+| break | 3,788 / 6 | 1.511 / 1.425 | 1.007 / 0.926 | 30.9 / 36.2% |
+| repair | 3,887 / 105 | 1.389 / 1.339 | 0.877 / 0.858 | 34.7 / 35.4% |
+| fold | 0 / 0 | 1.629 / 1.604 | 1.906 / 1.628 | -7.1 / 0.6% |
+
+For the three targeted error-and-repair cycles, the peak buffer was 9,484 bytes. Each of the three errors was detected in two checked steps. The paired median RTT savings for errors were 30.9% and 36.2%; for repairs they were 34.7% and 35.4%. The complete `minimp-syllsimp` stream improved in both cohorts. The short hats proof never allocated a checkpoint. On `mercolem6`, the complete stream improved by 4.0% in the first cohort and slowed by 10.4% in the repeat despite identical reductions in RPN work. The two identical enabled workers differed by median absolute 23.0% and 21.6% on that stream. Retain the opt-in experiment for edits near the end of newly expanded subproofs. These three trajectories support a targeted improvement and leave the general workload crossover unresolved.
+
+Across both cohorts, all 2,376 timed replies matched cold Python, including diagnostic contents and offsets. Both implementations produced the archived proof hashes and the same 994,016-byte artifact with SHA-256 `61aed8b958950f35109259c70d02a7ee85cf06b15a647976f548395532dffdff`. Each artifact matched its cold rebuild and passed the 58-axiom, eight-export and Task 04 dependency audits, mmverify and metamath-knife.
+
+Use the same inputs as above with the extension built at ProofScaffold `257a26bff811f19d70c9eb115069586b1f87783e`. The switch below selects the checkpoint experiment. The raw records include per-revision timings, checked and reused steps, checkpoint occupancy, both release receipts and binary digests.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_04/project030-inline-replay/inline_replay.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" \
+  "$SKFD_RPN_EXPERIMENT" "$KNIFE" --edited-prefix
+```
+
+[First checkpoint cohort](../../../artifacts/task_04/project030-inline-replay/edited-prefix-first.json) · [Repeat](../../../artifacts/task_04/project030-inline-replay/edited-prefix-repeat.json)

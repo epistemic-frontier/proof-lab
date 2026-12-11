@@ -22,6 +22,7 @@ from skfd.proof.session import LocalResult
 from suspended_memory import rss_window
 
 Edit = tuple[int, int, tuple[str, ...]]
+EDITED_PREFIX_WORDS = 16_384
 HISTORY_LIMITS = {"resume": 1, "resume-4": 4, "resume-8": 8}
 
 
@@ -53,6 +54,8 @@ def verdict(result: LocalResult) -> dict[str, object]:
 
 
 def replay_options(mode: str) -> dict[str, object]:
+    if mode == "edited-prefix":
+        return replay_options("adaptive-8") | {"edited_prefix_words": EDITED_PREFIX_WORDS}
     if mode in ("trim-8", "trim-both-8", "segments-8", "adaptive-8"):
         trim_options: dict[str, object] = {
             "revisions": "resume",
@@ -506,6 +509,7 @@ if __name__ == "__main__":
             "trim-both-8",
             "segments-8",
             "adaptive-8",
+            "edited-prefix",
         ),
     )
     parser.add_argument("--scaffold-src", type=Path)
