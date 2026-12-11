@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+from itertools import permutations
 from pathlib import Path
 from time import perf_counter_ns
 from typing import Any
+from unittest.mock import patch
 
 from revision_replay import Edit, trial
 from skfd.proof import session
@@ -105,3 +107,85 @@ def compare_workers(
             samples[arm] = [row[0] for row in observed["edits"]]
         rounds.append(samples)
     return {"restoration": measure_restoration(seed, edits), "round_trip_ns": rounds}
+
+
+def trace_tail_calls(
+    seed: tuple[str, ...], edits: list[Edit], adapter: Any
+) -> list[list[list[int]]]:
+    """Replay both splice updates outside workers and record the actual trim operands."""
+    trim = _ProofSplice.trim_seed_tail
+    state = _ProofSplice(seed, 0, 0, ())
+    segments: tuple[_ProofSplice, ...] = ()
+    trace = []
+    calls: list[list[int]] = []
+
+    def observe(raw: _ProofSplice) -> _ProofSplice:
+        trimmed = trim(raw)
+        calls.append([min(raw.stop - raw.start, len(raw.steps)), raw.stop - trimmed.stop])
+        return trimmed
+
+    with patch.object(_ProofSplice, "trim_seed_tail", observe):
+        for edit in edits:
+            calls = []
+            state = compose(state, edit).trim_seed_tail().trim_seed_prefix()
+            segments = adapter.replace_segments(
+                seed, segments, *edit, trim_tail=True, trim_prefix=True
+            )
+            if len(calls) != 2:
+                raise ValueError("expected one contiguous and one segment trim")
+            trace.append(calls)
+    return trace
+
+
+def parity_control_trials(
+    args: argparse.Namespace,
+    name: str,
+    edits: list[Edit],
+    image: tuple[int, str],
+    task: Path,
+    expected: list[dict[str, object]],
+    proof_hash: str,
+    counts: list[list[int]],
+) -> list[dict[str, Any]]:
+    """Compare scalar/block workers and two fresh workers with identical block code."""
+    orders = list(permutations(("scalar", "block", "block_repeat")))
+    block_src = Path(session.__file__).resolve().parents[2]
+    roots = {
+        "scalar": args.parity_controls.resolve(),
+        "block": block_src,
+        "block_repeat": block_src,
+    }
+    rounds = []
+    # Each tier sees every ordering twice. Alternate which tier runs first.
+    for index, order in enumerate(orders + orders[::-1]):
+        by_tier = {}
+        for tier in ("plain", "phases") if index % 2 == 0 else ("phases", "plain"):
+            samples: dict[str, list[int] | list[list[int]]] = {}
+            for arm in order:
+                result = trial(
+                    args,
+                    "adaptive-8",
+                    name,
+                    edits,
+                    image,
+                    task,
+                    expected,
+                    proof_hash,
+                    "phases" if tier == "phases" else None,
+                    scaffold_src=roots[arm],
+                )
+                if [row[1:] for row in result["edits"]] != counts:
+                    raise ValueError(f"{name} {arm} {tier}: replay work changed")
+                rtts = [row[0] for row in result["edits"]]
+                if tier == "phases":
+                    samples[arm] = [
+                        [rtt, *worker]
+                        for rtt, worker in zip(rtts, result["worker_ns"], strict=True)
+                    ]
+                else:
+                    samples[arm] = rtts
+            by_tier[tier] = samples
+        rounds.append(
+            {"order": order, "first_tier": "plain" if index % 2 == 0 else "phases", **by_tier}
+        )
+    return rounds

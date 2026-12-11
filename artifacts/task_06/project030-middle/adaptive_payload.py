@@ -18,7 +18,7 @@ from payload_crossover import HELPER, controlled_seed
 from revision_replay import Edit, replay_options, trajectory, trial, verdict
 from skfd.proof import session as session_module
 from skfd.proof.agent_handoff import Handoff
-from splice_cost import compare_workers
+from splice_cost import compare_workers, parity_control_trials, trace_tail_calls
 
 ARMS = ("trim-both-8", "segments-8", "adaptive-8")
 THRESHOLD = 512
@@ -102,6 +102,8 @@ def compare(
     statuses: list[str],
     integrated: Handoff,
     adapter: Any,
+    *,
+    measure_workers: bool = True,
 ) -> dict[str, Any]:
     session = Handoff.load(task).workspace.session(name)
     seed = session.proof_tokens
@@ -151,26 +153,33 @@ def compare(
             if final.proof_tokens != proof:
                 raise ValueError("committed proof mismatch")
 
-        if args.profile_transport or args.splice_baseline:
-            if args.splice_baseline:
-                samples = compare_workers(
-                    args, seed, name, edits, image, task, expected, final.proof_hash, counts
-                )
-            else:
-                samples = {
-                    "profile_rounds": profile_trials(
-                        args, name, edits, image, task, expected, final.proof_hash, counts
-                    )
-                }
-            return {
+        if args.profile_transport or args.splice_baseline or args.parity_controls:
+            data: dict[str, Any] = {
                 "edits": edits,
                 "expected": expected,
                 "checked_reused": counts,
                 "payload_widths": widths,
                 "adaptive_routes": routes,
                 "final_proof_hash": final.proof_hash,
-                **samples,
             }
+            if not measure_workers:
+                return data
+            if args.parity_controls:
+                data["tail_calls"] = trace_tail_calls(seed, edits, adapter)
+                data["control_rounds"] = parity_control_trials(
+                    args, name, edits, image, task, expected, final.proof_hash, counts
+                )
+            elif args.splice_baseline:
+                data.update(
+                    compare_workers(
+                        args, seed, name, edits, image, task, expected, final.proof_hash, counts
+                    )
+                )
+            else:
+                data["profile_rounds"] = profile_trials(
+                    args, name, edits, image, task, expected, final.proof_hash, counts
+                )
+            return data
 
         rounds = []
         for order in list(permutations(ARMS)) * 2:
@@ -208,9 +217,10 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     if not adapter.__file__ or Path(adapter.__file__).resolve() != args.adapter.resolve():
         raise ValueError("unexpected adapter")
     session_hashes = {}
-    if args.splice_baseline:
+    scalar_src = args.splice_baseline or args.parity_controls
+    if scalar_src:
         session_hashes = {
-            "scalar": digest((args.splice_baseline / "skfd/proof/session.py").read_bytes()),
+            "scalar": digest((scalar_src / "skfd/proof/session.py").read_bytes()),
             "block": digest(Path(session_module.__file__).read_bytes()),
         }
         if (
@@ -226,7 +236,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     grid = json.loads((ARCHIVE / "payload-crossover.json").read_bytes())
     prior_adaptive = (
         json.loads((ARCHIVE / "adaptive-payload.json").read_bytes())
-        if args.profile_transport or args.splice_baseline
+        if args.profile_transport or scalar_src
         else None
     )
     manifest = json.loads(original_task.read_bytes())
@@ -242,7 +252,10 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     mixed_task = root / "mixed.json"
     mixed_task.write_bytes(encode(manifest))
     streams = {}
-    for kind, task in (("mixed", mixed_task), ("archived", original_task)):
+    workloads = [("mixed", mixed_task)]
+    if not args.parity_controls:
+        workloads.append(("archived", original_task))
+    for kind, task in workloads:
         integrated = Handoff.load(task)
         targets = {}
         for name in cases:
@@ -256,7 +269,17 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
                 edits = trajectory(name, cases[name], seed)
                 gaps = prior["unchanged_labels_in_window"]
                 statuses = [r["status"] for r in prior["expected"]]
-            data = compare(args, task, name, edits, gaps, statuses, integrated, adapter)
+            data = compare(
+                args,
+                task,
+                name,
+                edits,
+                gaps,
+                statuses,
+                integrated,
+                adapter,
+                measure_workers=not args.parity_controls or name == "dc_parity_table",
+            )
             if kind == "archived" and (
                 data["expected"] != prior["expected"]
                 or data["checked_reused"] != [e[1:] for e in prior["rounds"][0][ARMS[0]]["edits"]]
@@ -295,7 +318,37 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
             raise ValueError("release gate failed")
         streams[kind] = {"targets": targets, "verification": receipt}
     metadata: dict[str, Any]
-    if args.splice_baseline:
+    if args.parity_controls:
+        prior_files = ["splice-cost.json", "splice-cost-repeat.json"]
+        prior_extensions = set()
+        for filename in prior_files:
+            old_splice = json.loads((ARCHIVE / filename).read_bytes())
+            prior_extensions.add(old_splice["extension_sha256"])
+            if (
+                old_splice["session_sha256"] != session_hashes
+                or old_splice["adapter_sha256"] != digest(args.adapter.read_bytes())
+                or old_splice["reference_sha256"]
+                != digest((ARCHIVE / "adaptive-payload.json").read_bytes())
+            ):
+                raise ValueError(f"comparison inputs differ from {filename}")
+        metadata = {
+            "schema": "proof-lab.parity-splice-controls.v1",
+            "target": "dc_parity_table",
+            "session_sha256": session_hashes,
+            "extension_matches_prior": prior_extensions == {digest(args.extension.read_bytes())},
+            "tail_call_columns": ["comparable_labels", "restored_labels"],
+            "prior_cohort_sha256": {f: digest((ARCHIVE / f).read_bytes()) for f in prior_files},
+            "phase_columns_ns": [
+                "round_trip",
+                "worker",
+                "splice",
+                "index",
+                "select",
+                "encode",
+                "kernel",
+            ],
+        }
+    elif args.splice_baseline:
         metadata = {
             "schema": "proof-lab.splice-cost.v1",
             "first_arm_by_round": ["scalar", "block"] * 6,
@@ -346,6 +399,12 @@ if __name__ == "__main__":
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--parity-controls",
+        type=Path,
+        metavar="SCALAR_SRC",
+        help="replay controlled parity with scalar and two identical block workers",
+    )
     group.add_argument(
         "--splice-baseline", type=Path, help="compare against the 451a353 src directory"
     )

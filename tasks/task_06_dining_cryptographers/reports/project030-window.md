@@ -1402,3 +1402,47 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middl
 ```
 
 [First cohort and release receipts](../../../artifacts/task_06/project030-middle/splice-cost.json) · [Repeat and release receipts](../../../artifacts/task_06/project030-middle/splice-cost-repeat.json)
+
+### Rechecking the controlled parity slowdown
+
+The previous repeat recorded a 7.6% whole-stream slowdown on `dc_parity_table` even though revision 39 improved in every pair. The table splits those original 12-pair cohorts at the initial cluster (1–31) and the distant deletion (39). Each cell is the mean paired difference in milliseconds, block minus scalar. These differences add up across windows; the reported 7.6% was a median of per-pair percentages.
+
+| Original cohort | 1–31 | 32–38 | 39 | 40–58 | Complete stream |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | +0.579 | −0.119 | −1.342 | −0.112 | −0.994 |
+| Repeat | +1.071 | +0.312 | −1.039 | +0.429 | +0.774 |
+
+In the repeat, the first 31 nearby insertions alone offset the mean saving on revision 39. An untimed replay recorded the trim operands for both the contiguous splice and the segment update. Across those first 62 calls, the longest comparable interval was 31 labels and none restored a trailing label. Across the complete stream, eight calls reached the 128-label comparison loop. The input geometry rules out time spent inside that loop as the explanation for the early excess.
+
+Two new cohorts used the same controlled stream, source revisions, adapter and native binary. Each round ran three independent workers: scalar, block and a second worker loading the identical block source. The two block workers provide an A/A control for variation under identical code. Each cohort included all six worker orders twice. Each round ran once with ordinary replies and once with the existing internal phase clocks, alternating which tier went first. The two comparisons share one block observation per round.
+
+The ordinary worker tier measures the complete request round trip. Percentages are medians of per-round differences relative to the comparison worker. The A/A absolute column takes the absolute value in each round before computing the median.
+
+| New cohort | Whole stream, scalar / block medians (ms) | Block vs scalar, paired change | Whole-stream block wins | Identical block workers, signed / absolute change | Revision 39, scalar / block medians (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | 13.108 / 11.611 | −10.4% | 10/12 | +4.3% / 7.4% | 1.419 / 0.344 |
+| Repeat | 13.555 / 11.580 | −12.7% | 10/12 | −4.7% / 6.5% | 1.458 / 0.340 |
+
+The initial 31 revisions in the ordinary tier had paired median differences of +0.023 and +0.029 ms. Revision 39 improved in all 24 ordinary pairs. The historical whole-stream slowdown did not recur in either cohort. Identical-code workers showed variation of similar magnitude to the historical observation. The old RTT-only samples do not identify which operation occupied that extra time.
+
+The instrumented tier measures the replace-and-check call inside the worker. The following mean paired differences partition each round trip. “Splice and index” includes both sites that call the modified suffix routine. “Other worker” includes encoding, the native call and remaining worker bookkeeping. “Outside worker” includes request and reply handling, pipes and time waiting outside the timed worker call. Each entry gives first / repeat in milliseconds; components are rounded independently.
+
+| Revisions | Round trip | Splice and index | Other worker | Outside worker |
+| --- | ---: | ---: | ---: | ---: |
+| 1–31 | +0.252 / +0.568 | −0.004 / +0.062 | −0.037 / +0.300 | +0.293 / +0.206 |
+| 39 | −1.137 / −1.199 | −1.126 / −1.144 | −0.007 / −0.010 | −0.005 / −0.045 |
+| 1–58 | −0.460 / −0.421 | −1.415 / −1.269 | +0.071 / +0.654 | +0.884 / +0.194 |
+
+Keep the block scan for long restored tails. The new phase measurements localize the revision 39 saving to splice and index work. Most of the early mean excess in both instrumented cohorts lies outside those two intervals. Use the identical-code control when interpreting whole-stream changes of a few percent on this fixture. These timings cover one Linux host and the controlled parity stream.
+
+Each cohort compared 4,176 replies (72 workers × 58 revisions) with cold Python, checked the exact diagnostics and checked/reused step counts, and compared all 72 committed proof hashes with the archive. The payer target was replayed alongside parity for integration. Both cohorts cold-rebuilt the 993,948-byte controlled artifact with SHA-256 `18268e8f36a1115e6d3c2027a0d43da9d3f14a1fe43f664f8af6550461be31f8`. The frame audit, mmverify and metamath-knife all passed.
+
+Run from Proof Lab with the same seed and tools as the preceding experiment. Each invocation creates fresh workers. The scalar argument is the `src` directory at ProofScaffold commit `451a353`; the block implementation is `92dbf0e`. The raw records include each round's order, per-revision timings and both source hashes.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/adaptive_payload.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE" \
+  --parity-controls "$SCALAR_CHECKOUT/src"
+```
+
+[First cohort and release receipt](../../../artifacts/task_06/project030-middle/parity-controls-first.json) · [Repeat and release receipt](../../../artifacts/task_06/project030-middle/parity-controls-repeat.json)
