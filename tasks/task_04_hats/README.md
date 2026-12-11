@@ -26,3 +26,5 @@ that checker remains computational evidence rather than a Metamath proof. See
 [problem/problem.md](problem/problem.md) for the puzzle and
 [reports/interpretation-decisions.md](reports/interpretation-decisions.md) for the exact trust
 boundary.
+
+Project 030 also uses the hats proof to compare resident feedback during lemma expansion and repair. [Replay measurements and release receipts](reports/project030-inline-replay.md)
