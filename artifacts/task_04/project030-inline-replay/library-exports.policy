@@ -1,0 +1,3 @@
+$( Append to the pinned package export policy, which declares the typed variables. $)
+minimp-syllsimp $a |- ( ( ( ph -> ps ) -> ch ) -> ( ps -> ch ) ) $.
+mercolem6 $a |- ( ( ph -> ( ps -> ( ph -> ch ) ) ) -> ( ps -> ( ph -> ch ) ) ) $.

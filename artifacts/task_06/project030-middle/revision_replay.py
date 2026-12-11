@@ -153,6 +153,7 @@ def trial(
     worker_sample: Literal["control", "phases"] | None = None,
     *,
     scaffold_src: Path | None = None,
+    sample_rss: bool = True,
 ) -> Trial:
     fd, sha = image
     cmd = [
@@ -197,7 +198,7 @@ def trial(
             assert proc.stdout and proc.stdin
             if proc.stdout.readline() != b"ready\n":
                 raise ValueError("missing worker warmup")
-            with rss_window(proc, memory, "edits"):
+            with rss_window(proc, memory if sample_rss else None, "edits"):
                 for edit, reference in zip(edits, expected, strict=True):
                     request = encode(edit) + b"\n"
                     begin = perf_counter_ns()
@@ -225,7 +226,7 @@ def trial(
         finally:
             if proc.poll() is None:
                 proc.kill()
-    result: Trial = {"edits": rows, "rss_kib": memory["edits"]}
+    result: Trial = {"edits": rows, "rss_kib": memory["edits"] if sample_rss else {}}
     if worker_sample:
         result["worker_ns"] = worker_rows
     return result
