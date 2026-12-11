@@ -1281,3 +1281,33 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" "$RUNNER" \
 ```
 
 [Initial sweep and release receipts](../../../artifacts/task_06/project030-middle/payload-crossover.json) · [Intermediate gaps and independent repeat](../../../artifacts/task_06/project030-middle/payload-refinement.json) · [Benchmark runner](../../../artifacts/task_06/project030-middle/payload_crossover.py)
+
+### Adaptive transport on complete mixed edit streams
+
+The fixed-size experiment timed the last edit after preparing a candidate. Here every revision is timed in the same resident worker and attempt, including edits that build the initial cluster, cross the 512-label cutoff, fail and repair it. Three arms use the same PyO3 binary, read-only checkpoint image, prefix and suffix trimming, and eight checkpoint ranges. The contiguous arm maintains a single splice. The segmented and adaptive arms also maintain the disjoint seed edits. Before each check the adaptive worker compares the number of contiguous literal IDs with the number of segment literal IDs. A saving of at least 512 selects segmented transport. A smaller saving selects contiguous transport while retaining the segments for the next revision. [Benchmark adapter](https://github.com/epistemic-frontier/proof-scaffold/tree/531067f72c03d62c7f9a85ae9d998b0bab61b7ef/benchmarks/project030/native)
+
+Each target has two streams. The controlled stream builds 31 nearby identity insertions in the same verified fixture as the fixed-size experiment, then adds, breaks, repairs and removes a helper call at different distances. Four one-step moves across the same seed token and back alternate savings of exactly 511 and 512 labels. The final proof is the independently verified 32-site, 32-gap candidate. The archived stream repeats the original 35-revision deletion, repair and restoration trajectory against the pinned Task 06 seed. Every arm receives the same requests in the same order within each stream.
+
+There are 12 matched rounds per target and stream. Each of the six arm orders runs twice. Every arm starts a fresh worker for the round, warms its seed once and commits once at the end. The timer runs from sending each JSON patch to receiving the verdict, full diagnostic and work counts. It includes range maintenance, per-check selection, label encoding, PyO3, stack replay and the graph check. Seed warmup, commit and release verification occur outside the timer. Totals below are medians of the summed round trips within a round.
+
+The first cohort showed small differences between adaptive and fixed segmented transport. A second cohort repeated the same command with newly started workers to check reproducibility. Timing cells give the median full-stream milliseconds for cohort 1 / cohort 2. The last two columns count rounds in which adaptive finished sooner on the same stream, across both cohorts (24 rounds per row).
+
+| Stream | Target | Contiguous (ms) | Segmented (ms) | Adaptive (ms) | Adaptive wins vs contiguous | Adaptive wins vs segmented |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Controlled mixed | parity | 18.58 / 18.79 | 14.77 / 14.91 | 14.72 / 15.62 | 20/24 | 11/24 |
+| Controlled mixed | payer | 16.64 / 18.43 | 15.43 / 16.09 | 14.52 / 16.37 | 20/24 | 14/24 |
+| Archived repairs | parity | 39.18 / 39.30 | 16.98 / 16.07 | 17.01 / 15.91 | 24/24 | 12/24 |
+| Archived repairs | payer | 28.87 / 25.66 | 14.38 / 12.86 | 14.55 / 13.02 | 24/24 | 12/24 |
+
+On the 58-revision controlled streams the adaptive worker sent 48 contiguous and 10 segmented payloads per target, switching 12 times. On the 35-revision archived streams it selected segments 32 times on parity and 30 times on payer, switching twice on each target. In the controlled parity stream, the median paired saving against fixed segmentation changed from +0.161 ms to −1.572 ms between cohorts. Across all four target/stream combinations, adaptive beat fixed contiguous transport in 88 of 96 matched rounds and fixed segmented transport in 49 of 96. The measurements support keeping the adaptive mode experimental. The worker still pays for maintaining segments on dense revisions. These timings capture that cost together with encoding and replay and do not isolate any one component.
+
+Both cohorts matched cold Python on the verdict and full diagnostic for every revision, including all four intentional failures per controlled stream and the twelve archived failures per target. The three transports checked and reused the same RPN step counts on each revision. Every worker committed the expected proof hash. The adaptive commits reproduced the audited 993,948-byte controlled artifact and the 993,150-byte archived artifact with warm and cold build digests in agreement. Both passed mmverify and metamath-knife against the 58 approved axiom frames and six expected exports.
+
+Build the locked native extension at the linked ProofScaffold revision and run from the Proof Lab checkout with the pinned Task 06 seed and adjacent policies. Running the same command a second time starts a fresh cohort.
+
+```sh
+PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_06/project030-middle/adaptive_payload.py \
+  "$SEED" "$SCAFFOLD/benchmarks/project030/native/shared_worker.py" "$SKFD_RPN_EXPERIMENT" "$KNIFE"
+```
+
+[First cohort and release records](../../../artifacts/task_06/project030-middle/adaptive-payload.json) · [Independent repeat](../../../artifacts/task_06/project030-middle/adaptive-repeat.json) · [Benchmark runner](../../../artifacts/task_06/project030-middle/adaptive_payload.py)
