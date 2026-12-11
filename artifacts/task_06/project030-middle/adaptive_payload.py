@@ -1,0 +1,242 @@
+"""Time three resident Project 030 transports on identical cumulative edit streams."""
+
+import argparse
+import importlib
+import json
+import os
+import platform
+import sys
+from itertools import permutations
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
+from typing import Any
+
+from distinct_stream import ARCHIVE, digest, encode
+from parallel_stream import archived_requests
+from payload_crossover import HELPER, controlled_seed
+from revision_replay import Edit, replay_options, trajectory, trial, verdict
+from skfd.proof.agent_handoff import Handoff
+
+ARMS = ("trim-both-8", "segments-8", "adaptive-8")
+THRESHOLD = 512
+
+
+def mixed_edits(seed: tuple[str, ...], sites: list[int]) -> tuple[list[Edit], list[int], list[str]]:
+    # Retain 31 nearby insertions. The final site moves independently in the
+    # unchanged seed. Each requested range uses the current proof coordinates.
+    cluster = sites[:-1]
+    anchor = cluster[0]
+    if len(cluster) != 31 or sites[-1] != anchor + 32:
+        raise ValueError("expected the archived 32-site dense layout")
+    edits: list[Edit] = []
+    gaps = []
+    statuses = []
+
+    def add(
+        start: int, stop: int, labels: tuple[str, ...], gap: int, *, reject: bool = False
+    ) -> None:
+        edits.append((start, stop, labels))
+        gaps.append(gap)
+        statuses.append("rejected" if reject else "accepted_locally")
+
+    for i, site in enumerate(cluster):
+        add(site + i, site + i, (HELPER,), site - anchor)
+    dense_gap = cluster[-1] - anchor
+    for gap in (32, 8192, 128, 2048):
+        pos = anchor + gap + len(cluster)
+        add(pos, pos, (HELPER,), gap)
+        add(pos, pos + 1, ("p030-missing",), gap, reject=True)
+        add(pos, pos + 1, (HELPER,), gap)
+        add(pos, pos + 1, (), dense_gap)
+    # Move one identity across the same seed label and back. This changes the
+    # saved width from 511 to 512 and back in single requests.
+    pos = anchor + 511 + len(cluster)
+    token = seed[anchor + 511]
+    add(pos, pos, (HELPER,), 511)
+    for _ in range(4):
+        add(pos, pos + 2, (token, HELPER), 512)
+        add(pos, pos + 2, (HELPER, token), 511)
+    add(pos, pos + 1, (), dense_gap)
+    last = sites[-1] + len(cluster)
+    add(last, last, (HELPER,), 32)
+    return edits, gaps, statuses
+
+
+def compare(
+    args: argparse.Namespace,
+    task: Path,
+    name: str,
+    edits: list[Edit],
+    gaps: list[int],
+    statuses: list[str],
+    integrated: Handoff,
+    adapter: Any,
+) -> dict[str, Any]:
+    session = Handoff.load(task).workspace.session(name)
+    seed = session.proof_tokens
+    proof = seed
+    expected = []
+    for revision, ((start, stop, tokens), status) in enumerate(
+        zip(edits, statuses, strict=True), 1
+    ):
+        proof = proof[:start] + tokens + proof[stop:]
+        cold = session.start_attempt(reuse_prefix=False)
+        cold.replace_steps(0, len(seed), proof, revision=0)
+        result = cold.check()
+        if result.status != status:
+            raise ValueError(f"{name} revision {revision}: unexpected cold verdict")
+        expected.append(json.loads(encode(verdict(result) | {"revision": revision})))
+        cold.rollback()
+
+    final = integrated.workspace.session(name)
+    counts = []
+    widths = []
+    routes = []
+    with adapter.checkpoint_image(session) as image:
+        with adapter.shared_replay(args.extension, {name: image}, **replay_options(ARMS[2])):
+            attempt = final.start_attempt(reuse_suffix=True)
+            if attempt.check().status != "accepted_locally":
+                raise ValueError("seed warmup failed")
+            current = seed
+            revision = 0
+            for edit, gap, reference in zip(edits, gaps, expected, strict=True):
+                start, stop, tokens = edit
+                current = current[:start] + tokens + current[stop:]
+                revision = attempt.replace_steps(*edit, revision=revision)
+                result = attempt.check()
+                dense = len(attempt.edit.steps)
+                compact = sum(len(p.steps) for p in attempt.segments)
+                if dense - compact != gap or attempt.uses_segmented_payload != (gap >= THRESHOLD):
+                    raise ValueError(f"{name} revision {revision}: unexpected payload selection")
+                if (
+                    attempt.edit.materialize() != current
+                    or json.loads(encode(verdict(result))) != reference
+                ):
+                    raise ValueError(f"{name} revision {revision}: adaptive replay differs")
+                counts.append([result.checked_steps, result.reused_steps])
+                widths.append([dense, compact, len(attempt.segments)])
+                routes.append("segmented" if attempt.uses_segmented_payload else "contiguous")
+            attempt.commit(revision=revision)
+            if final.proof_tokens != proof:
+                raise ValueError("committed proof mismatch")
+
+        rounds = []
+        for order in list(permutations(ARMS)) * 2:
+            samples = {}
+            for arm in order:
+                observed = trial(args, arm, name, edits, image, task, expected, final.proof_hash)
+                rows = observed["edits"]
+                if [row[1:] for row in rows] != counts:
+                    raise ValueError(f"{arm} {name}: replay work changed")
+                samples[arm] = [row[0] for row in rows]
+            rounds.append(samples)
+    totals = {arm: [sum(r[arm]) for r in rounds] for arm in ARMS}
+    return {
+        "edits": edits,
+        "expected": expected,
+        "checked_reused": counts,
+        "payload_widths": widths,
+        "adaptive_routes": routes,
+        "final_proof_hash": final.proof_hash,
+        "round_trip_ns": rounds,
+        "median_stream_ns": {arm: median(times) for arm, times in totals.items()},
+        "paired_adaptive_saving_ns": {
+            arm: median(t - a for t, a in zip(totals[arm], totals[ARMS[2]], strict=True))
+            for arm in ARMS[:2]
+        },
+        "adaptive_round_wins": {
+            arm: sum(a < t for t, a in zip(totals[arm], totals[ARMS[2]], strict=True))
+            for arm in ARMS[:2]
+        },
+    }
+
+
+def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    adapter = importlib.import_module("shared_worker")
+    if not adapter.__file__ or Path(adapter.__file__).resolve() != args.adapter.resolve():
+        raise ValueError("unexpected adapter")
+    original_task = root / "original.json"
+    cases = {n: c for n, c, _ in archived_requests(args.seed, original_task)}
+    old = json.loads((ARCHIVE / "segmented-payload.json").read_bytes())
+    grid = json.loads((ARCHIVE / "payload-crossover.json").read_bytes())
+    manifest = json.loads(original_task.read_bytes())
+    fixture = root / "controlled.mm"
+    fixture.write_bytes(controlled_seed(args.seed.read_bytes()))
+    fixture_sha = digest(fixture.read_bytes())
+    if fixture_sha != grid["base_verification"]["artifact_sha256"]:
+        raise ValueError("controlled base differs from the verified crossover seed")
+    manifest.update(
+        base=str(fixture), base_sha256=fixture_sha, targets={n: [HELPER] for n in cases}
+    )
+    del manifest["proof_windows"]
+    mixed_task = root / "mixed.json"
+    mixed_task.write_bytes(encode(manifest))
+    streams = {}
+    for kind, task in (("mixed", mixed_task), ("archived", original_task)):
+        integrated = Handoff.load(task)
+        targets = {}
+        for name in cases:
+            seed = integrated.workspace.session(name).proof_tokens
+            prior = old["targets"][name]
+            if kind == "mixed":
+                edits, gaps, statuses = mixed_edits(
+                    seed, grid["targets"][name]["32/32"]["seed_sites"]
+                )
+            else:
+                edits = trajectory(name, cases[name], seed)
+                gaps = prior["unchanged_labels_in_window"]
+                statuses = [r["status"] for r in prior["expected"]]
+            data = compare(args, task, name, edits, gaps, statuses, integrated, adapter)
+            if kind == "archived" and (
+                data["expected"] != prior["expected"]
+                or data["checked_reused"] != [e[1:] for e in prior["rounds"][0][ARMS[0]]["edits"]]
+                or data["final_proof_hash"] != prior["final_proof_hash"]
+            ):
+                raise ValueError("archived trajectory diverged")
+            targets[name] = data
+        record = root / "verification.json"
+        artifact = integrated.verify(args.knife, record, final=True)
+        receipt = json.loads(record.read_bytes())
+        ref = grid["layout_verification"]["32/32"] if kind == "mixed" else old["release"]
+        for field in (
+            "artifact_sha256",
+            "cold_rebuild_sha256",
+            "committed_edits_sha256",
+            "base_sha256",
+            "audit",
+        ):
+            if receipt[field] != ref[field]:
+                raise ValueError(f"{kind} release differs on {field}")
+        if digest(artifact) != ref["artifact_sha256"] or {
+            k: v["returncode"] for k, v in receipt["verifiers"].items()
+        } != {"mmverify": 0, "knife": 0}:
+            raise ValueError("release gate failed")
+        streams[kind] = {"targets": targets, "verification": receipt}
+    return {
+        "schema": "proof-lab.adaptive-payload.v1",
+        "threshold": THRESHOLD,
+        "arms": ARMS,
+        "round_orders": list(permutations(ARMS)) * 2,
+        "width_columns": ["contiguous_labels", "segment_literals", "segments"],
+        "streams": streams,
+        "python": sys.version,
+        "platform": platform.platform(),
+        "affinity": sorted(os.sched_getaffinity(0)),
+        "adapter_sha256": digest(args.adapter.read_bytes()),
+        "extension_sha256": digest(args.extension.read_bytes()),
+        "inputs_sha256": {
+            f: digest((ARCHIVE / f).read_bytes())
+            for f in ("payload-crossover.json", "segmented-payload.json")
+        },
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("seed", "adapter", "extension", "knife"):
+        parser.add_argument(arg, type=Path)
+    args = parser.parse_args()
+    sys.path.insert(0, str(args.adapter.resolve().parent))
+    with TemporaryDirectory() as temp:
+        print(json.dumps(run(args, Path(temp)), indent=2))

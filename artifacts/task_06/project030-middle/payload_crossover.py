@@ -68,6 +68,13 @@ def candidate(proof: tuple[str, ...], sites: list[int]) -> tuple[str, ...]:
     return proof
 
 
+def controlled_seed(original: bytes) -> bytes:
+    declaration = b"wph $f wff ph $.\n"
+    if original.count(declaration) != 1 or HELPER.encode() in original:
+        raise ValueError("unexpected fixture declarations")
+    return original.replace(declaration, declaration + f"{HELPER} $p wff ph $= wph $.\n".encode())
+
+
 def workspace(base: bytes, names: list[str]) -> ProofWorkspace:
     return ProofWorkspace(base, verified_sha256=digest(base), helpers={n: {HELPER} for n in names})
 
@@ -220,10 +227,7 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
         if digest(content) != audit[key + "_sha256"]:
             raise ValueError(f"unexpected {key}")
         policies[key] = content.decode()
-    declaration = b"wph $f wff ph $.\n"
-    if original.count(declaration) != 1 or HELPER.encode() in original:
-        raise ValueError("unexpected fixture declarations")
-    base = original.replace(declaration, declaration + f"{HELPER} $p wff ph $= wph $.\n".encode())
+    base = controlled_seed(original)
     fixture = root / "controlled.mm"
     fixture.write_bytes(base)
     names = list(manifest["targets"])

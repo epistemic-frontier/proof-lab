@@ -53,7 +53,7 @@ def verdict(result: LocalResult) -> dict[str, object]:
 
 
 def replay_options(mode: str) -> dict[str, object]:
-    if mode in ("trim-8", "trim-both-8", "segments-8"):
+    if mode in ("trim-8", "trim-both-8", "segments-8", "adaptive-8"):
         trim_options: dict[str, object] = {
             "revisions": "resume",
             "history_size": 8,
@@ -63,6 +63,8 @@ def replay_options(mode: str) -> dict[str, object]:
             trim_options["trim_restored_prefix"] = True
         if mode == "segments-8":
             trim_options["segmented_payload"] = True
+        elif mode == "adaptive-8":
+            trim_options["segmented_payload"] = "adaptive"
         return trim_options
     options: dict[str, object] = {"revisions": "seed" if mode == "seed" else "resume"}
     limit = HISTORY_LIMITS.get(mode, 1)
@@ -431,7 +433,16 @@ if __name__ == "__main__":
         help="compare a trimmed interval with seed-coordinate segments at eight ranges",
     )
     parser.add_argument(
-        "--mode", choices=("python", "seed", *HISTORY_LIMITS, "trim-8", "trim-both-8", "segments-8")
+        "--mode",
+        choices=(
+            "python",
+            "seed",
+            *HISTORY_LIMITS,
+            "trim-8",
+            "trim-both-8",
+            "segments-8",
+            "adaptive-8",
+        ),
     )
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
