@@ -13,7 +13,7 @@ from itertools import permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
-from typing import Any, TypedDict
+from typing import Any, Literal, TypedDict
 
 from distinct_stream import ARCHIVE, digest, encode
 from parallel_stream import archived_requests, exchange
@@ -74,16 +74,21 @@ def replay_options(mode: str) -> dict[str, object]:
 
 
 def worker(args: argparse.Namespace) -> None:
-    shared_replay = importlib.import_module("shared_worker").shared_replay
+    adapter = importlib.import_module("shared_worker")
+    options = replay_options(args.mode)
+    timers = adapter.ReplayTimings() if args.worker_sample == "phases" else None
+    if timers is not None:
+        options["timings"] = timers
+    samples = []
 
     session = Handoff.load(args.task).workspace.session(args.target)
     context = (
         nullcontext()
         if args.mode == "python"
-        else shared_replay(
+        else adapter.shared_replay(
             args.extension,
             {args.target: (args.fd, args.sha)},
-            **replay_options(args.mode),
+            **options,
         )
     )
     with context:
@@ -94,16 +99,40 @@ def worker(args: argparse.Namespace) -> None:
         revision = 0
         for line in sys.stdin.buffer:
             start, stop, steps = json.loads(line)
+            if args.worker_sample:
+                begin = perf_counter_ns()
             revision = attempt.replace_steps(start, stop, tuple(steps), revision=revision)
             result = attempt.check()
+            if args.worker_sample:
+                elapsed = perf_counter_ns() - begin
+                # Return cumulative counters after the stream. Replies during
+                # timing have the same JSON fields and bytes in both arms.
+                row = [elapsed]
+                if timers is not None:
+                    row.extend(
+                        (
+                            timers.splice_ns,
+                            timers.index_ns,
+                            timers.select_ns,
+                            timers.encode_ns,
+                            timers.kernel_ns,
+                        )
+                    )
+                samples.append(row)
             print(
                 json.dumps([verdict(result), result.checked_steps, result.reused_steps]), flush=True
             )
         attempt.commit(revision=revision)
         print(session.proof_hash, flush=True)
+        if args.worker_sample:
+            print(json.dumps(samples), flush=True)
 
 
-class Trial(TypedDict):
+class WorkerSamples(TypedDict, total=False):
+    worker_ns: list[list[int]]
+
+
+class Trial(WorkerSamples):
     edits: list[list[int]]
     rss_kib: dict[str, int]
 
@@ -117,6 +146,7 @@ def trial(
     task: Path,
     expected: list[dict[str, object]],
     final_hash: str,
+    worker_sample: Literal["control", "phases"] | None = None,
 ) -> Trial:
     fd, sha = image
     cmd = [
@@ -137,7 +167,10 @@ def trial(
         "--sha",
         sha,
     ]
+    if worker_sample:
+        cmd.extend(("--worker-sample", worker_sample))
     memory: dict[str, dict[str, int]] = {}
+    worker_rows = []
     rows = []
     with subprocess.Popen(
         cmd,
@@ -160,12 +193,27 @@ def trial(
                         raise ValueError(f"{mode} {target} {edit}: {observed} != {reference}")
                     rows.append([duration, checked, reused])
             proc.stdin.close()
-            if proc.stdout.readline().decode().strip() != final_hash or proc.wait(timeout=30):
+            if proc.stdout.readline().decode().strip() != final_hash:
                 raise ValueError("committed proof mismatch")
+            if worker_sample:
+                samples = json.loads(proc.stdout.readline())
+                previous = [0] * (5 if worker_sample == "phases" else 0)
+                for sample, (round_trip, _, _) in zip(samples, rows, strict=True):
+                    elapsed, *cumulative = sample
+                    phases = [v - p for v, p in zip(cumulative, previous, strict=True)]
+                    if min(phases, default=0) < 0 or not sum(phases) <= elapsed <= round_trip:
+                        raise ValueError("phase durations exceed their enclosing request")
+                    worker_rows.append([elapsed, *phases])
+                    previous = cumulative
+            if proc.wait(timeout=30):
+                raise ValueError("worker failed after commit")
         finally:
             if proc.poll() is None:
                 proc.kill()
-    return {"edits": rows, "rss_kib": memory["edits"]}
+    result: Trial = {"edits": rows, "rss_kib": memory["edits"]}
+    if worker_sample:
+        result["worker_ns"] = worker_rows
+    return result
 
 
 def history_sample(tails: tuple[Any, ...]) -> list[int]:
@@ -444,6 +492,7 @@ if __name__ == "__main__":
             "adaptive-8",
         ),
     )
+    parser.add_argument("--worker-sample", choices=("control", "phases"))
     parser.add_argument("--task", type=Path)
     parser.add_argument("--target")
     parser.add_argument("--fd", type=int)

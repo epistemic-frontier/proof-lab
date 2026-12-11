@@ -10,7 +10,7 @@ from itertools import permutations
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, Literal
 
 from distinct_stream import ARCHIVE, digest, encode
 from parallel_stream import archived_requests
@@ -61,6 +61,34 @@ def mixed_edits(seed: tuple[str, ...], sites: list[int]) -> tuple[list[Edit], li
     last = sites[-1] + len(cluster)
     add(last, last, (HELPER,), 32)
     return edits, gaps, statuses
+
+
+def profile_trials(
+    args: argparse.Namespace,
+    name: str,
+    edits: list[Edit],
+    image: tuple[int, str],
+    task: Path,
+    expected: list[dict[str, object]],
+    proof_hash: str,
+    counts: list[list[int]],
+) -> list[dict[str, list[list[int]]]]:
+    order: tuple[Literal["control", "phases"], ...] = ("control", "phases")
+    rounds = []
+    for index in range(12):
+        samples: dict[str, list[list[int]]] = {}
+        for sample in order if index % 2 == 0 else order[::-1]:
+            observed = trial(
+                args, "adaptive-8", name, edits, image, task, expected, proof_hash, sample
+            )
+            if [row[1:] for row in observed["edits"]] != counts:
+                raise ValueError(f"{sample} {name}: profiling changed replay work")
+            samples[sample] = [
+                [row[0], *worker]
+                for row, worker in zip(observed["edits"], observed["worker_ns"], strict=True)
+            ]
+        rounds.append(samples)
+    return rounds
 
 
 def compare(
@@ -121,6 +149,19 @@ def compare(
             if final.proof_tokens != proof:
                 raise ValueError("committed proof mismatch")
 
+        if args.profile_transport:
+            return {
+                "edits": edits,
+                "expected": expected,
+                "checked_reused": counts,
+                "payload_widths": widths,
+                "adaptive_routes": routes,
+                "final_proof_hash": final.proof_hash,
+                "profile_rounds": profile_trials(
+                    args, name, edits, image, task, expected, final.proof_hash, counts
+                ),
+            }
+
         rounds = []
         for order in list(permutations(ARMS)) * 2:
             samples = {}
@@ -160,6 +201,11 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     cases = {n: c for n, c, _ in archived_requests(args.seed, original_task)}
     old = json.loads((ARCHIVE / "segmented-payload.json").read_bytes())
     grid = json.loads((ARCHIVE / "payload-crossover.json").read_bytes())
+    prior_adaptive = (
+        json.loads((ARCHIVE / "adaptive-payload.json").read_bytes())
+        if args.profile_transport
+        else None
+    )
     manifest = json.loads(original_task.read_bytes())
     fixture = root / "controlled.mm"
     fixture.write_bytes(controlled_seed(args.seed.read_bytes()))
@@ -194,6 +240,18 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
                 or data["final_proof_hash"] != prior["final_proof_hash"]
             ):
                 raise ValueError("archived trajectory diverged")
+            if prior_adaptive is not None:
+                baseline = prior_adaptive["streams"][kind]["targets"][name]
+                for field in (
+                    "edits",
+                    "expected",
+                    "checked_reused",
+                    "payload_widths",
+                    "adaptive_routes",
+                    "final_proof_hash",
+                ):
+                    if encode(data[field]) != encode(baseline[field]):
+                        raise ValueError(f"{kind} {name}: archived {field} differs")
             targets[name] = data
         record = root / "verification.json"
         artifact = integrated.verify(args.knife, record, final=True)
@@ -214,10 +272,30 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
             raise ValueError("release gate failed")
         streams[kind] = {"targets": targets, "verification": receipt}
     return {
-        "schema": "proof-lab.adaptive-payload.v1",
+        **(
+            {
+                "schema": "proof-lab.adaptive-transport-profile.v1",
+                "arms": ["adaptive-8"],
+                "first_arm_by_round": ["control", "phases"] * 6,
+                "sample_columns": [
+                    "round_trip_ns",
+                    "worker_ns",
+                    "splice_ns",
+                    "index_ns",
+                    "select_ns",
+                    "encode_ns",
+                    "kernel_ns",
+                ],
+                "reference_sha256": digest((ARCHIVE / "adaptive-payload.json").read_bytes()),
+            }
+            if args.profile_transport
+            else {
+                "schema": "proof-lab.adaptive-payload.v1",
+                "arms": ARMS,
+                "round_orders": list(permutations(ARMS)) * 2,
+            }
+        ),
         "threshold": THRESHOLD,
-        "arms": ARMS,
-        "round_orders": list(permutations(ARMS)) * 2,
         "width_columns": ["contiguous_labels", "segment_literals", "segments"],
         "streams": streams,
         "python": sys.version,
@@ -236,6 +314,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("seed", "adapter", "extension", "knife"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument(
+        "--profile-transport",
+        action="store_true",
+        help="pair the adaptive worker with and without internal phase clocks",
+    )
     args = parser.parse_args()
     sys.path.insert(0, str(args.adapter.resolve().parent))
     with TemporaryDirectory() as temp:
