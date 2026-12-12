@@ -1,0 +1,23 @@
+{
+  "target": "cramertripp",
+  "seed_digest": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+  "anchors": {
+    "statement_hash": "d7b883c5c2363de2cb9165f9e05a4d994af66f0cbdfdef2e14d69c93bc005a3d",
+    "contract_digest": "fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a"
+  },
+  "environment_hash": "41b1e29d1011aa336e94e2fb4f3fe21c211999b196821aeeaa932fb0cda2b66a",
+  "submitted_body_sha256": "b885000da2f1a7ea3d54e5d1082c781f286c65bd4ab3a4ee9add2a7412d108bc",
+  "normal_rpn_sha256": "d182c94794e6f95f40c49d9470b7162df8333a8c3fbba27e0812d9340a527644",
+  "normal_step_count": 57448,
+  "last_check_backend": "native",
+  "local_result": {
+    "status": "accepted_locally",
+    "snapshot_digest": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+    "target": "cramertripp",
+    "base_version": 0,
+    "revision": 1,
+    "reused_steps": 0,
+    "checked_steps": 57448,
+    "diagnostic": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "A": {
+    "artifact_sha256": "42fce81b76bab8ecef9c4baeaba3f1e58b3dcfa6fa786feab70300b6c3a5aeaf",
+    "mmverify_returncode": 0,
+    "verified_theorems": 48704,
+    "log_sha256": "b82b830b3c523ef127c50f0af371ee1e75fc7db3ca19fd0ebe0a2c3dbd5b2784",
+    "seconds": 106.798
+  },
+  "B": {
+    "artifact_sha256": "6352d83644fa881d4f074c7fe15878844d0737740e4aa1ae66ceb1910ac1f7d9",
+    "mmverify_returncode": 0,
+    "verified_theorems": 48705,
+    "log_sha256": "2a49ef5256a95e16715dde11e865de2fe33d608f48fbbdde377a81b950928933",
+    "seconds": 106.473
+  }
+}
