@@ -51,3 +51,5 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_04/project030-inlin
 ```
 
 [First cohort](../../../artifacts/task_04/project030-inline-replay/placement-first.json) · [Reverse-order repeat](../../../artifacts/task_04/project030-inline-replay/placement-repeat.json) · [Experiment runner](../../../artifacts/task_04/project030-inline-replay/placement.py)
+
+The next experiment captures a live refactor with six successive edit locations and compares the two placements on its exact submissions. [Agent-authored proof revisions](project030-author-revisions.md)

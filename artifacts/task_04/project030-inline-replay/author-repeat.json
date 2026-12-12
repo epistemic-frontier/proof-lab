@@ -1,0 +1,877 @@
+{
+  "schema": "proof-lab.author-replay.v1",
+  "trace_sha256": "86220462bc956a9a8ff993b1da94885df8b56ed98a0a31bf49538b62522ffbe5",
+  "image_sha256": "e71fb19035319c42e6ca53d3a411de58c0c7f2dd80d89c22756f5f6b75858389",
+  "adapter_sha256": "1d69927be297e57a3f4f9902c43ec8ae4634c1f9a6886d11063c728a47caf149",
+  "extension_sha256": "d8e0d095e5b7a27757142c704ccccab7739b1a71ebfc998d67130f9b4cbe9950",
+  "reverse": true,
+  "seed_verification": {
+    "artifact_bytes": 996874,
+    "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "audit": {
+      "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+      "axiom_frames": 58,
+      "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+      "export_frames": 8,
+      "forbidden_dependencies": {
+        "five_hat_conclusion": [
+          "ax-10",
+          "ax-11",
+          "ax-12",
+          "ax-13",
+          "ax-4",
+          "ax-5",
+          "ax-6",
+          "ax-7",
+          "ax-8",
+          "ax-9",
+          "ax-gen",
+          "cv0",
+          "df-3an",
+          "df-3or",
+          "df-an",
+          "df-bi",
+          "df-cad",
+          "df-eu",
+          "df-ex",
+          "df-fal",
+          "df-had",
+          "df-ifp",
+          "df-mo",
+          "df-nan",
+          "df-nf",
+          "df-nor",
+          "df-or",
+          "df-sb",
+          "df-tru",
+          "df-xor",
+          "w3a",
+          "w3o",
+          "wa",
+          "wal",
+          "wb",
+          "wcad",
+          "wcel",
+          "wceq",
+          "weq",
+          "weu",
+          "wex",
+          "wfal",
+          "whad",
+          "wif",
+          "wmo",
+          "wnan",
+          "wnf",
+          "wnor",
+          "wo",
+          "wsb",
+          "wtru",
+          "wxo"
+        ]
+      }
+    },
+    "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "encoding": "normal",
+    "python_version": "3.12.13",
+    "schema": "proof-scaffold.workspace-verification.v1",
+    "verifiers": {
+      "knife": {
+        "returncode": 0,
+        "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+      },
+      "mmverify": {
+        "returncode": 0,
+        "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+      }
+    }
+  },
+  "checked_reused": {
+    "off": [
+      [
+        5129,
+        0
+      ],
+      [
+        5181,
+        0
+      ],
+      [
+        5303,
+        0
+      ],
+      [
+        5419,
+        0
+      ],
+      [
+        5529,
+        0
+      ],
+      [
+        5813,
+        0
+      ],
+      [
+        6045,
+        0
+      ]
+    ],
+    "last": [
+      [
+        5129,
+        0
+      ],
+      [
+        5181,
+        0
+      ],
+      [
+        5303,
+        0
+      ],
+      [
+        5419,
+        0
+      ],
+      [
+        2775,
+        2754
+      ],
+      [
+        5813,
+        0
+      ],
+      [
+        6045,
+        0
+      ]
+    ],
+    "middle": [
+      [
+        5129,
+        0
+      ],
+      [
+        2614,
+        2567
+      ],
+      [
+        5303,
+        0
+      ],
+      [
+        5419,
+        0
+      ],
+      [
+        4112,
+        1417
+      ],
+      [
+        5813,
+        0
+      ],
+      [
+        6045,
+        0
+      ]
+    ]
+  },
+  "checkpoint_position_words_restores": {
+    "off": [],
+    "last": [
+      [
+        5128,
+        108,
+        0
+      ],
+      [
+        5179,
+        461,
+        0
+      ],
+      [
+        4574,
+        1191,
+        0
+      ],
+      [
+        2754,
+        1191,
+        0
+      ],
+      [
+        5526,
+        1191,
+        1
+      ],
+      [
+        4973,
+        2180,
+        1
+      ],
+      [
+        2985,
+        2180,
+        1
+      ]
+    ],
+    "middle": [
+      [
+        2567,
+        3838,
+        0
+      ],
+      [
+        4821,
+        3838,
+        1
+      ],
+      [
+        3624,
+        3838,
+        1
+      ],
+      [
+        1417,
+        3838,
+        1
+      ],
+      [
+        5253,
+        3838,
+        2
+      ],
+      [
+        4109,
+        3838,
+        2
+      ],
+      [
+        2261,
+        3838,
+        2
+      ]
+    ]
+  },
+  "verification": {
+    "off": {
+      "artifact_bytes": 996427,
+      "artifact_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "committed_edits_sha256": "06fd335eefb1d6f3166d6fdcd4d8c04087f709978c0ee6af74e1e5a63ad89d03",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "last": {
+      "artifact_bytes": 996427,
+      "artifact_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "committed_edits_sha256": "06fd335eefb1d6f3166d6fdcd4d8c04087f709978c0ee6af74e1e5a63ad89d03",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "middle": {
+      "artifact_bytes": 996427,
+      "artifact_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+      "committed_edits_sha256": "06fd335eefb1d6f3166d6fdcd4d8c04087f709978c0ee6af74e1e5a63ad89d03",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "order": [
+        "middle_repeat",
+        "off",
+        "middle",
+        "last"
+      ],
+      "rtt_ns": {
+        "middle_repeat": [
+          4516229,
+          2769602,
+          4009318,
+          8770658,
+          2988116,
+          4515766,
+          4259490
+        ],
+        "off": [
+          2875387,
+          1951811,
+          2263778,
+          3000357,
+          1742681,
+          2275311,
+          2384270
+        ],
+        "middle": [
+          2905754,
+          1555634,
+          2258769,
+          2619125,
+          1592311,
+          2262762,
+          2201118
+        ],
+        "last": [
+          2954946,
+          1808674,
+          2381741,
+          2611317,
+          1377658,
+          2287290,
+          2140405
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle",
+        "middle_repeat",
+        "last",
+        "off"
+      ],
+      "rtt_ns": {
+        "middle": [
+          2925004,
+          1499775,
+          2289367,
+          2512972,
+          1590248,
+          2206674,
+          2213103
+        ],
+        "middle_repeat": [
+          3065653,
+          1578783,
+          2450180,
+          3253787,
+          2827071,
+          2508170,
+          2519709
+        ],
+        "last": [
+          2945444,
+          2121094,
+          4059043,
+          2707352,
+          1421350,
+          2561720,
+          2669590
+        ],
+        "off": [
+          3125030,
+          1840106,
+          2326492,
+          2646102,
+          1733182,
+          4171553,
+          3357908
+        ]
+      }
+    },
+    {
+      "order": [
+        "last",
+        "middle",
+        "off",
+        "middle_repeat"
+      ],
+      "rtt_ns": {
+        "last": [
+          3942762,
+          1981489,
+          2684405,
+          3628289,
+          1488152,
+          2387123,
+          2287313
+        ],
+        "middle": [
+          3531573,
+          1575398,
+          2603663,
+          3768222,
+          2684199,
+          3286955,
+          2536825
+        ],
+        "off": [
+          4020360,
+          2374170,
+          3366629,
+          3657461,
+          3195488,
+          3326024,
+          4873774
+        ],
+        "middle_repeat": [
+          4846929,
+          3156631,
+          2771746,
+          3374511,
+          2179138,
+          2855942,
+          2731920
+        ]
+      }
+    },
+    {
+      "order": [
+        "off",
+        "last",
+        "middle_repeat",
+        "middle"
+      ],
+      "rtt_ns": {
+        "off": [
+          3494440,
+          1852919,
+          2516089,
+          2691137,
+          2019335,
+          4676267,
+          4152454
+        ],
+        "last": [
+          3011341,
+          1911710,
+          2297632,
+          2711444,
+          1533691,
+          2469634,
+          2300386
+        ],
+        "middle_repeat": [
+          2872430,
+          1531458,
+          2426224,
+          2695032,
+          2539553,
+          3899171,
+          2224761
+        ],
+        "middle": [
+          3063608,
+          1572227,
+          2252375,
+          2586588,
+          1548158,
+          2283332,
+          2213362
+        ]
+      }
+    },
+    {
+      "order": [
+        "off",
+        "last",
+        "middle_repeat",
+        "middle"
+      ],
+      "rtt_ns": {
+        "off": [
+          3320063,
+          1857353,
+          2475436,
+          3314050,
+          1780027,
+          2880697,
+          2271734
+        ],
+        "last": [
+          2921788,
+          1864475,
+          2299919,
+          2599122,
+          1450911,
+          2213306,
+          2206286
+        ],
+        "middle_repeat": [
+          2833170,
+          1648004,
+          2338988,
+          2649674,
+          1954013,
+          2323072,
+          3536711
+        ],
+        "middle": [
+          5760224,
+          2900611,
+          4042708,
+          4888741,
+          2963450,
+          4558002,
+          4442630
+        ]
+      }
+    },
+    {
+      "order": [
+        "last",
+        "middle",
+        "off",
+        "middle_repeat"
+      ],
+      "rtt_ns": {
+        "last": [
+          3869894,
+          3093434,
+          2674257,
+          3754460,
+          1666152,
+          2394208,
+          2224616
+        ],
+        "middle": [
+          3149296,
+          1592064,
+          2378669,
+          2599356,
+          1614731,
+          2245275,
+          2437985
+        ],
+        "off": [
+          3278768,
+          1926705,
+          2340113,
+          4150169,
+          4066464,
+          2819073,
+          2290162
+        ],
+        "middle_repeat": [
+          3027453,
+          1557889,
+          2339566,
+          2828007,
+          1596775,
+          2368296,
+          2283258
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle",
+        "middle_repeat",
+        "last",
+        "off"
+      ],
+      "rtt_ns": {
+        "middle": [
+          3299756,
+          1794496,
+          4511400,
+          3075983,
+          1725563,
+          2921370,
+          2313632
+        ],
+        "middle_repeat": [
+          3153028,
+          1537987,
+          2345795,
+          2754450,
+          2093098,
+          4381770,
+          2817227
+        ],
+        "last": [
+          3980218,
+          3512011,
+          2487223,
+          2802913,
+          1588030,
+          2460246,
+          2457237
+        ],
+        "off": [
+          3923589,
+          1821353,
+          2281503,
+          2780138,
+          1965716,
+          2418340,
+          2278336
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle_repeat",
+        "off",
+        "middle",
+        "last"
+      ],
+      "rtt_ns": {
+        "middle_repeat": [
+          3688635,
+          1688123,
+          2433666,
+          2621164,
+          3212098,
+          2578636,
+          2515198
+        ],
+        "off": [
+          3418180,
+          2399327,
+          2520065,
+          4068363,
+          4698596,
+          4286278,
+          2947345
+        ],
+        "middle": [
+          3854227,
+          1626749,
+          2611172,
+          2618010,
+          2002525,
+          2335474,
+          2689871
+        ],
+        "last": [
+          2844208,
+          1923436,
+          2356704,
+          2577410,
+          1451645,
+          2228787,
+          2242900
+        ]
+      }
+    }
+  ]
+}
