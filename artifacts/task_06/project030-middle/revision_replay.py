@@ -54,6 +54,8 @@ def verdict(result: LocalResult) -> dict[str, object]:
 
 
 def replay_options(mode: str) -> dict[str, object]:
+    if mode == "middle-prefix":
+        return replay_options("edited-prefix") | {"edited_prefix_placement": "middle"}
     if mode == "edited-prefix":
         return replay_options("adaptive-8") | {"edited_prefix_words": EDITED_PREFIX_WORDS}
     if mode in ("trim-8", "trim-both-8", "segments-8", "adaptive-8"):
@@ -510,6 +512,7 @@ if __name__ == "__main__":
             "segments-8",
             "adaptive-8",
             "edited-prefix",
+            "middle-prefix",
         ),
     )
     parser.add_argument("--scaffold-src", type=Path)
