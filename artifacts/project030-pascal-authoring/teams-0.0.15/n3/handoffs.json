@@ -1,0 +1,45 @@
+[
+  {
+    "source": "w3/step64.rpn",
+    "sha256": "83798ba237d2bfc7a2074da23709fb74e8df9c2eb1d8ee8d0b9cab246a5d644d",
+    "bytes": 1502
+  },
+  {
+    "source": "w2/helpers.mm",
+    "sha256": "3b141fc2dc104205e650c630041de1339f8a65f25cbae09c7104b26dbbf36a1a",
+    "bytes": 134366,
+    "verbatim_in_final_helpers": false
+  },
+  {
+    "source": "w2/helper-check.json",
+    "sha256": "38cb21a16d52a81df1f9e5556bfd968cd28da21ec4cbbbd7c52651f8d5585b3c",
+    "bytes": 131
+  },
+  {
+    "source": "w2/minor1.rpn",
+    "sha256": "d05794183e43f3ff8a0619639a9897737cc2f303b75a8380362a081eeee8e32c",
+    "bytes": 165
+  },
+  {
+    "source": "w2/minor2.rpn",
+    "sha256": "bfbde762640269e18fa2a82bc65661851c92c6e6e21d898d9485a9d60ebe8f09",
+    "bytes": 5941
+  },
+  {
+    "source": "w2/minor3.rpn",
+    "sha256": "9e00e260a86dd10fdaed11d179e5cffc95ab2b92e71c6088ccf174c55cfc19e1",
+    "bytes": 3235
+  },
+  {
+    "source": "w1/build.py",
+    "sha256": "0ac80c801bbfd44580b1bb67c360c285ebe217918c4e052253cfa1b829921172",
+    "bytes": 1845,
+    "archived_as": "integration/w1-build.py.txt"
+  },
+  {
+    "source": "w1/finish.py",
+    "sha256": "93563bdf57a091360612cef213f1613da8d1b511c3c701860c1271b9b5cb102a",
+    "bytes": 1567,
+    "archived_as": "integration/w1-finish.py.txt"
+  }
+]

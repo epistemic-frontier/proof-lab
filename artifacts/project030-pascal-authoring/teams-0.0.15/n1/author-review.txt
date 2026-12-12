@@ -1,0 +1,21 @@
+# cramertripp, one-author result
+
+The first submitted candidate passed Metamath C's whole-database verification and metamath-knife reported zero diagnostics. The original proof had 1,769 displayed steps. The replacement has 553 in the target and 353 in its helper, totaling 906, a reduction of 863 steps (48.8%). The judge accepted it 323.5 seconds after group release. The first submission had no verifier diagnostic.
+
+## Mathematical changes
+
+Write the original matrix with rows \((K,L,M),(N,O,P),(Q,R,S)\), its cofactor matrix with rows \((a,b,c),(d,e,f),(g,h,i)\), and its determinant as \(D=(gQ+hR)+iS\). The seed's application of **pascalbrlem10** at target display step 63 reduces the triple-product transformation to computing the determinant of the cofactor matrix.
+
+The new **cramertrippcof** proves \(ei-hf=DK\) for nine complex entries by distributing products, collecting equal monomials and canceling opposite terms. The three target applications at steps **319, 321 and 336** prove the complementary minor identities for \(K,L,M\) by cycling columns. This replaces the seed's longer expansion of the determinant identity. First-row expansion now gives \(a(DK)+b(DL)+c(DM)\). Factoring out \(D\) and using the seed's equality \((aK+bL)+cM=D\) at step 548 gives \(D^2\) at step 550. The identities use polynomial arithmetic throughout and apply when \(D=0\).
+
+## Authorship and evidence
+
+The sole author, w1, designed the helper, wrote a local constructor for ring equalities, applied the helper three times, integrated the seed's triple-product and cyclic determinant arguments, and submitted the result. During integration ProofScaffold detected that an application supplied floating hypotheses in alphabetical order. The constructor now reads the database declaration order. That authoring diagnostic preceded the first submission.
+
+The helper's only essential hypotheses are complex membership for the nine entries. The target authoring environment imported its contract from the staged database containing the proved helper. ProofScaffold 0.0.15 and proof-scaffold-native 0.0.15 checked the complete helper and target. Both attempts report the native backend, with 19,024 and 80,086 expanded RPN steps respectively and zero reused steps.
+
+- [Scoped helper](helpers.mm), [target proof](candidate.proof) and [native bindings and counts](native-check.json)
+- [Proof constructor](../w1/proof.py) and [pinned slice setup](../w1/setup_env.py)
+- [First submission verdict](submissions/7d32d889d2724d158d1064a5a340e719/result.json), [Metamath C display](submissions/7d32d889d2724d158d1064a5a340e719/display.txt) and [knife log](submissions/7d32d889d2724d158d1064a5a340e719/knife.log)
+
+The submitted database SHA-256 is `c126e7a9e298e9bdd4d6c9cd9bef160e041cb7401a3f2fbcbf9d0f35ea615f5a`. All proof obligations closed in the first judge run.

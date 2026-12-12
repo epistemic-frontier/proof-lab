@@ -1,0 +1,104 @@
+{
+  "group": "n2",
+  "author_count": 2,
+  "release_ns": 1797070119527242657,
+  "deadline_ns": 1797071019527242657,
+  "workers": {
+    "w1": {
+      "first_command_ns": 1797070135855527578,
+      "slot_available_ns": 1797070119527242657,
+      "completion_event_ns": 1797070566692922089,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 16.328284921,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 16.328284921
+    },
+    "w2": {
+      "first_command_ns": 1797070141215701186,
+      "slot_available_ns": 1797070119527242657,
+      "completion_event_ns": 1797070462898646583,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 21.688458529,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 21.688458529
+    }
+  },
+  "events": [
+    {
+      "time_ns": 1797070135855527578,
+      "worker": "w1",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797070141215701186,
+      "worker": "w2",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797070155598963048,
+      "worker": "w1",
+      "kind": "contract",
+      "detail": "minorcore w2 middle determinant algebra replacement via @N and RPN. w1 handles DAG, endpoints and integration"
+    },
+    {
+      "time_ns": 1797070209347818973,
+      "worker": "w2",
+      "kind": "contract",
+      "detail": "minorbridge scalar BAC-CAB component and Sarrus grouping, replace middle arithmetic span through 1267 via JSON step-to-RPN map"
+    },
+    {
+      "time_ns": 1797070451616397834,
+      "worker": "w2",
+      "kind": "send",
+      "detail": "minorbridge w2/replacements.json raw1270 + w2/helpers.mm crossp3coord, native helper proof accepted and component uses checked by apply_rule"
+    },
+    {
+      "time_ns": 1797070462898646583,
+      "worker": "w2",
+      "kind": "done",
+      "detail": "minorbridge delivered, checked helper and checked determinant bridge available for lead integration"
+    },
+    {
+      "time_ns": 1797070466776518872,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "minorbridge raw1270 and crossp3coord from w2, starting target integration"
+    },
+    {
+      "time_ns": 1797070518980109354,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "minorbridge crossp3coord and raw determinant identity composed with cyclic reduction in the target"
+    },
+    {
+      "time_ns": 1797070566692922089,
+      "worker": "w1",
+      "kind": "done",
+      "detail": "accepted first submission 483 total (262 target, 82 cyclic, 139 coordinate), both verifiers passed and review written"
+    }
+  ],
+  "submissions": [
+    {
+      "started_ns": 1797070528146817861,
+      "accepted": true,
+      "steps": {
+        "cramercofcyc": 82,
+        "crossp3coord": 139,
+        "cramertripp": 262
+      },
+      "total_steps": 483,
+      "artifact_sha256": "0a8d77956cbc68d6d1f5a3f563e065d5c65c0c8134d3ff589673df6e29663044",
+      "proof_bytes": 5228,
+      "helper_bytes": 4540,
+      "finished_ns": 1797070542247181199
+    }
+  ],
+  "qualified": true,
+  "seconds_to_first_qualified": 422.719938542,
+  "seconds_to_first_submission": 408.619575204,
+  "final_verification_s": 14.100363338,
+  "native_receipt_mtime_ns": 1797070520828775970,
+  "seconds_to_persisted_native_and_judge": 422.719938542
+}

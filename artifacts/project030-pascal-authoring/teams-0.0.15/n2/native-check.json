@@ -1,0 +1,19 @@
+{
+  "target": "cramertripp",
+  "environment_sha256": "0a8d77956cbc68d6d1f5a3f563e065d5c65c0c8134d3ff589673df6e29663044",
+  "statement_hash": "d7b883c5c2363de2cb9165f9e05a4d994af66f0cbdfdef2e14d69c93bc005a3d",
+  "contract_digest": "fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a",
+  "proof_sha256": "29e351bb0071b8c2be1971aa30e9b8c1f5f31045c874ac7c64fb5623cc4e0841",
+  "proof_hash": "44679814fefd1012b3535db5d2f2376651e3b6cee305b4687a7c3176c88176e7",
+  "last_check_backend": "native",
+  "status": "accepted_locally",
+  "checked_steps": 27301,
+  "reused_steps": 0,
+  "rpn_steps": 27301,
+  "bound_artifact_sha256": "0a8d77956cbc68d6d1f5a3f563e065d5c65c0c8134d3ff589673df6e29663044",
+  "seed_sha256": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+  "candidate_proof_sha256": "3f2712d6a3f3228ab29423314f309efab921778e871eec1e9bfe35ed3803246d",
+  "helpers_sha256": "195476e87f2c3c9b61cf618fb0ce632fa79d2e0aaaa765a4463e089dd991c3a0",
+  "proof_file": "candidate.proof",
+  "helpers_file": "helpers.mm"
+}

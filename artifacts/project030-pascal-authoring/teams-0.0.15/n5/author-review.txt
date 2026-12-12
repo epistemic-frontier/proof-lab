@@ -1,0 +1,33 @@
+# Cramer coordinates and the adjugate determinant
+
+The independent judge accepted 780 displayed steps, down from 1,769 by 989 (55.9%). It finished 638.56 seconds after release. The original assertion and enclosing block, including all twelve ordered hypotheses and distinct-variable conditions, were preserved byte for byte through the start of the proof.
+
+| Assertion | Displayed steps |
+| --- | ---: |
+| `cramertripp` | 397 |
+| `cramertrippcyc` | 183 |
+| `cramertripp-mul3eq` | 4 |
+| `cramertripp-baccab` | 196 |
+| **Total** | **780** |
+
+## Reading the proof
+
+Write the three original rows as $a,b,c$, and the rows of cofactors as $p=b\times c$, $q=c\times a$, and $r=a\times b$. The seed's `pascalbrlem10` gives covariance under the linear transformation with rows $p,q,r$. The remaining polynomial identity says that its determinant equals $D^2$, where $D=r\cdot c$.
+
+The proof groups the six determinant terms as $p\cdot(q\times r)$. The coordinate form of the vector triple-product identity gives $q\times(a\times b)=a(q\cdot b)-b(q\cdot a)$. Cyclic invariance of the scalar triple product gives $q\cdot b=p\cdot a=D$. Applying the same cyclic identity with a repeated row gives $q\cdot a=0$ by commutativity of multiplication. Substitution and distributivity give $D^2$. Every algebraic operation in this reduction is valid when $D=0$.
+
+Use the target section of [the Lemmon display](submissions/a91167f530b04f22b01cbbd0d95cef6c/display.txt) for explicit substitutions. At step 40, `pascalbrlem10` uses the target's binder directly. Steps 43, 44, 47, 50, 53, 55 change the field multiplication to ordinary multiplication in the six cubic terms. Steps 207, 237, 258 are the three cyclic coordinate instances of BAC–CAB. Steps 280, 283, 391 identify equal determinant expansions and evaluate the repeated-row case.
+
+## Proof inputs
+
+- **w2** identified the original display's cyclic cofactor expansions at steps 1451 and 1763, the exact permutation relating them, and the nine complex-membership cuts. **w4** consumed that interface, extracted and checked the scoped proof of `cramertrippcyc`, and supplied both substitutions. See [w2's derivation](../exchange/w2-patterns.md) and [w4's calls](../w4/patch.py).
+- **w3** checked direct binder instantiation and produced a reusable, type-checked RPN subproof for changing the multiplication operations. **w5** consumed it, extracted `cramertripp-mul3eq`, and supplied the zero-term and common-factor simplifications. See [w3's handoff](../exchange/w3-rules.md) and [w5's patch](../w5/patch.py).
+- **w1** built the typed DAG rooted at the pinned target, proved the scalar BAC–CAB identity, regrouped the determinant for its three applications, and supplied the third cyclic specialization with the repeated row. w1 integrated and checked the combined proof and encoded the shared derivations. The [scalar constructor](../w1/main_algebra.py) and [repeated-row specialization](../w1/repeated.py) expose these steps directly.
+
+## Contracts and verification
+
+The cyclic and BAC–CAB helpers each assume nine complex-membership statements. The multiplication helper assumes a single equality of operations. These were provisional imports during target construction. All three were independently discharged in the combined database by Metamath C and metamath-knife. The [individual native helper receipts](../w1/helpers-native.json) bind their normal RPN projections before compression.
+
+The [target native receipt](native-check.json) records 61,501 checked RPN labels, zero reused, and the native backend. Its SHA-256 binds the [submitted proof](candidate.proof). The encoder decoded each compressed body back to its full RPN and checked token equality. The whole-database [judge result](submissions/a91167f530b04f22b01cbbd0d95cef6c/result.json) and [knife log](submissions/a91167f530b04f22b01cbbd0d95cef6c/knife.log) bind the submitted artifact. The seed and final target have the same public contract digest, `fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a`.
+
+The first submission's flat RPN passed both verifiers but displayed 3,376 steps. The next encoding attempted to save a hypothesis as a local label, which Metamath C rejected. The accepted encoding saves only assertion applications. The arithmetic derivation is identical in all three submissions.

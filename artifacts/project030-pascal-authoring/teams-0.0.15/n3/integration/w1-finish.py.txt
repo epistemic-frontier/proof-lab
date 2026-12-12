@@ -1,0 +1,27 @@
+import argparse, json
+from dag import *
+from fieldop import field_conversion
+from encode import compressed
+from skfd.proof.session import ProofSession
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def render(g,replacements, dest):
+    root=g.rewritten(g.root,replacements)
+    rpn=g.normal(root)
+    body,count=compressed(g,root)
+    print('DAG proved statement nodes',count, 'RPN length',len(rpn),'compressed bytes',len(body),flush=True)
+    session=ProofSession(g.env)
+    a=session.start_attempt(reuse_prefix=False)
+    a.replace_steps(0,0,rpn,revision=0)
+    result=a.check()
+    snapshot=dict(seed_sha256=DIGEST, target=result.target,statement_hash=session.anchors.statement_hash, contract_digest=session.anchors.contract_digest, environment_hash=session.environment_hash, candidate_sha256=digest(body.encode()),rpn_sha256=digest(' '.join(rpn).encode()),proof_hash=a.proof_hash, status=result.status, last_check_backend=a.last_check_backend, checked_rpn_steps=result.checked_steps,reused_rpn_steps=result.reused_steps, total_rpn_steps=len(rpn), snapshot_digest=result.snapshot_digest,diagnostic=str(result.diagnostic) if result.diagnostic else None)
+    print(snapshot,flush=True)
+    (dest/'native-check.json').write_text(json.dumps(snapshot,indent=2)+'\n')
+    assert result.status=='accepted_locally' and result.checked_steps==len(rpn)
+    (dest/'candidate.proof').write_text(body)
+    return root
+
+def index_and_field(g):
+    return {g.step[64]:g.read_rpn((HERE.parent/'w3/step64.rpn').read_text().split()),g.step[134]:field_conversion(g)}

@@ -1,0 +1,41 @@
+from finish import *
+from algebra import Algebra,expanded_env
+from pathlib import Path
+import re
+W2=HERE.parent/'w2'
+def prepared_helper():
+    raw=(W2/'helpers.mm').read_bytes()
+    head,body=raw.split(b'$=',1)
+    proof,tail=body.split(b'$.',1)
+    rpn=tuple(proof.decode().split())
+    seed=(INPUT/'seed.mm').read_bytes()
+    assert digest(seed)==DIGEST
+    pos=seed.index(b'    cramertripp $p ')
+    block=seed.rindex(b'\n  ${',0,pos)+1
+    data=seed[:block]+raw+b'\n'+seed[block:]
+    env=TheoremSlice.for_authoring(data,'cofac2minor',verified_sha256=digest(data),references=set(rpn))
+    g=Graph(env)
+    root=g.read_rpn(rpn)
+    assert g.nodes[root].expr==env.conclusion
+    compact,num=compressed(g,root)
+    helper=head+b'$=\n'+b'\n'.join(b'      '+s for s in compact.encode().splitlines())+b' $.\n  $}\n'
+    print('cofac2minor displayed estimate',num,flush=True)
+    return helper
+
+helper=prepared_helper()
+minorfiles=[(W2/f'minor{i}.rpn').read_text().split() for i in range(1,4)]
+refs=set(x for ls in minorfiles for x in ls)
+env=expanded_env(refs,helper)
+g=original(env)
+a=Algebra(g)
+expansion=a.sarrus()
+minors=[g.read_rpn(ls) for ls in minorfiles]
+det=a.finish_det(expansion,minors)
+patch=index_and_field(g)
+patch[g.step[1766]]=det
+(FINAL/'helpers.mm').write_bytes(helper)
+r=render(g,patch,FINAL)
+record=json.loads((FINAL/'native-check.json').read_text())
+proof=(FINAL/'candidate.proof').read_bytes()
+record.update(proof_body_sha256=digest(proof.strip()), augmented_seed_sha256=env.digest, helpers_file_sha256=digest(helper), helper_native_check=json.loads((W2/'helper-check.json').read_text()),helper_contract='cofac2minor requires K,L,M,N,O,P,Q,R,S real. Three cyclic instances prove the complementary minors. It is scoped and proved before cramertripp.')
+(FINAL/'native-check.json').write_text(json.dumps(record,indent=2)+'\n')

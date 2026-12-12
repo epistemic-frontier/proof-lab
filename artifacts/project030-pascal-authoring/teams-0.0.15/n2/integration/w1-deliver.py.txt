@@ -1,0 +1,25 @@
+from solve import *
+def main():
+ cyc=prep_cyclic()
+ help2=Path('../w2/helpers.mm').read_bytes()
+ helpers=cyc+b'\n'+help2
+ raw=json.loads(Path('../w2/replacements.json').read_text())['raw1270'].split()
+ labels={w for w in raw if not w.startswith('@')}|{'cramercofcyc'}|set(extra)
+ data=augmented(helpers);g=Solve(getslice(labels,data));g.populate()
+ core=g.parse(raw);proof=g.entire(core,raw=True)
+ assert g.expr[proof]==g.env.conclusion
+ ws=g.output(proof);compressed=compress(g,proof).strip().encode()
+ lhs=data.index(b'$=',data.index(b'    cramertripp $p'))+2
+ rhs=data.index(b'$.',lhs)
+ artifact=data[:lhs]+b'\n'+compressed+b'\n'+data[rhs:]
+ all_env=TheoremSlice.for_authoring(artifact,'cramertripp',verified_sha256=hashlib.sha256(artifact).hexdigest(),references=set(ws))
+ e=verify(all_env,ws)
+ assert e['last_check_backend']=='native'
+ (final/'candidate.proof').write_bytes(compressed+b'\n')
+ (final/'helpers.mm').write_bytes(helpers)
+ e.update(bound_artifact_sha256=hashlib.sha256(artifact).hexdigest(),seed_sha256=PIN,
+          candidate_proof_sha256=hashlib.sha256(compressed).hexdigest(),helpers_sha256=hashlib.sha256(helpers).hexdigest(),
+          proof_file='candidate.proof',helpers_file='helpers.mm')
+ (final/'native-check.json').write_text(json.dumps(e,indent=2)+'\n')
+ print(e,flush=True)
+if __name__=='__main__':main()

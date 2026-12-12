@@ -1,0 +1,42 @@
+{
+  "seed_commit": "3f05d244305e87f93e87341e52b96d51a757f5d7",
+  "python": "3.15.2",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+  "input_sha256": {
+    "cramertripp-steps.txt": "2d600417f70161109ae8b80888ae2fee284d3819dd5452d331ebb3a11505541f",
+    "event.py": "1c67ac0279ef9ad13979b59130fd78f953fc78c18235993e39b330993d42253d",
+    "normal.rpn": "57228fb6bd2c56067938649af7dc2bb38a9e196cc60602f71ea21ffba97d43dc",
+    "seed.mm": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+    "submit.py": "dc7334703a82486a354c6b2cddcdd8439cc62bca8c5ff52823742a53a22872d6",
+    "team-brief.txt": "29958ad1332ba692c7dd759b35239415e1209dae3e4acafb77be81ff79e61d8c"
+  },
+  "author_wheels": {
+    "proof-scaffold": {
+      "version": "0.0.15",
+      "wheel": "proof_scaffold-0.0.15-py3-none-any.whl",
+      "sha256": "e4e3bf4d71adea46d5d5ab6f5c8632bfb277b9c58901064b867e6fd7788cf3bd"
+    },
+    "proof-scaffold-native": {
+      "version": "0.0.15",
+      "wheel": "proof_scaffold_native-0.0.15-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "c5daf33abbfce89b8df94dd322a98dcad257570c4f9debea9b811c15624cce4a"
+    }
+  },
+  "skill_sha256": {
+    "SKILL.md": "cf65c4063847d04862c3d5d8f9c32434c494b402f3410d4a7a1aa4d14c849009",
+    "references/authoring.md": "973a33fc7275c817c305439e2c9619d114409790ef751c671134c0464753fa33",
+    "references/coordinator.md": "7cbbb91ca086b06b6595893b7dfc4077d6b956eb6cc967359149c309ab0a5297",
+    "references/worker.md": "4c31cfe396b8e8cb156c7923f9872a32eeff0cef2f0c265c702290f6bc24d000"
+  },
+  "judge_binary_sha256": {
+    "metamath": "475a7ca3b9cc8b5c6e82d4a10f25e9a10b72adc0297391a12e54364e1b173397",
+    "knife": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+  },
+  "role_of_tools": {
+    "host": "fresh author conversations, within-team messages and shared files; experiment coordinator supplies no mathematical hints",
+    "proofscaffold": "installed skill, public contract lookup, local proof construction/checking and native backend observations",
+    "final_judge": "unchanged timed checker inserts only closed proofs/helpers into pinned set.mm and runs both full validators"
+  },
+  "stop_rule": "first qualifying full submission within 900 seconds per group; authors may finish review notes afterward"
+}

@@ -1,0 +1,19 @@
+# Review of cramertripp
+
+The first submitted proof passed both whole-database verifiers. Metamath C counted 294 displayed steps for `cramertripp` and 452 for the one new helper, `cofac2minor`, giving 746 steps against the original 1,769. The saving is 1,023 displayed steps (57.8%). The judge accepted the artifact 344.21 seconds after team release. It used `SHOW PROOF /LEMMON /RENUMBER /NO_REPEATED_STEPS` for both counts. [Judge result](submissions/b202ff9e73ac4442bab01d89da32c68e/result.json) · [Metamath C verification and step display](submissions/b202ff9e73ac4442bab01d89da32c68e/display.txt) · [Knife verification](submissions/b202ff9e73ac4442bab01d89da32c68e/knife.log)
+
+## Proof
+
+Write the scalar-input rows as a = (K,L,M), b = (N,O,P), and c = (Q,R,S). Let U = b × c, V = c × a, W = a × b and D = W · c. The three rows U, V and W give the Cramer coordinates by taking their dot products with each input vector. The existing theorem `pascalbrlem10` at displayed step 40 gives covariance of the triple product under this linear map. Applying it at the target's bound variable j avoids the three changes of dummy variable in the seed. The proof transports the equality of real-field multiplication with ordinary multiplication through the six determinant terms.
+
+Grouping the six signed terms along W gives (U × V) · W. The helper proves the first scalar identity U₂V₃ − U₃V₂ = DQ by distributivity, reordering products, and cancelling additive inverses. Cyclic permutations of all three input rows' **coordinate positions** give the second and third components, DR and DS. The determinant written in cyclic order is restored to the original ordering by associativity and commutativity of addition. The helper calls appear at target steps 231, 243 and 277. Factoring D out of the dot product gives D(W₁Q + W₂R + W₃S) = D². This derivation also applies when D = 0. [Displayed proof](submissions/b202ff9e73ac4442bab01d89da32c68e/display.txt)
+
+## Contracts and authors
+
+The target keeps the nine real-number hypotheses, the three hypotheses that X, Y and Z are real vectors indexed by 1 through 3, the original disjoint-variable declarations and the original conclusion. The helper has nine ordered real-membership hypotheses K through S and is a scoped proved assertion immediately before the target block. Its contract was provisional during target authoring. Its proof and its three uses passed the whole-database judge. [Helper and exact statement](helpers.mm) · [Accepted database](submissions/b202ff9e73ac4442bab01d89da32c68e/candidate.mm)
+
+- w1 built the checked proof DAG, proved the field-operation conversion, regrouped the signed terms along W, combined the three minor proofs and factored D. w1 integrated, compressed, and verified the shared result. [Proof DAG](../w1/dag.py) · [Determinant derivation](../w1/algebra.py) · [Integration](../w1/build.py)
+- w2 proved `cofac2minor` by polynomial normalization and supplied checked proofs of the three cyclic instances. The helper's native check covered all 31,474 normal RPN steps. [Component construction](../w2/minor.py) · [Helper check](../w2/helper-check.json)
+- w3 instantiated `pascalbrlem10` at j and checked that its 269-label derivation reproduces seed display step 64 exactly. [Index substitution](../w3/index3.py) · [Handoff proof](../w3/step64.rpn)
+
+The first closed-target check used the Python backend. A second check independently expanded the delivered compressed proof, matched its normal RPN hash to the authored proof and used the native backend. It accepted all 71,513 labels with zero reuse. The final statement and contract hashes match the pinned target. [Submitted proof](candidate.proof) · [Native receipt](native-check.json) · [Compressed-proof audit](../w1/audit_encoding.py)

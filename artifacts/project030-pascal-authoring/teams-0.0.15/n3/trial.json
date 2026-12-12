@@ -1,0 +1,166 @@
+{
+  "group": "n3",
+  "author_count": 3,
+  "release_ns": 1797070575446283752,
+  "deadline_ns": 1797071475446283752,
+  "workers": {
+    "w1": {
+      "first_command_ns": 1797070587350026665,
+      "slot_available_ns": 1797070575446283752,
+      "completion_event_ns": 1797070969133408408,
+      "host_launch_request_ns": 1797070575446283752,
+      "release_to_start_s": 11.903742913,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 11.903742913
+    },
+    "w2": {
+      "first_command_ns": 1797070593632898142,
+      "slot_available_ns": 1797070575446283752,
+      "completion_event_ns": 1797070851383582499,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 18.18661439,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 18.18661439
+    },
+    "w3": {
+      "first_command_ns": 1797070601387336404,
+      "slot_available_ns": 1797070575446283752,
+      "completion_event_ns": 1797070678454473929,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 25.941052652,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 25.941052652
+    }
+  },
+  "events": [
+    {
+      "time_ns": 1797070587350026665,
+      "worker": "w1",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797070593632898142,
+      "worker": "w2",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797070601387336404,
+      "worker": "w3",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797070605618747668,
+      "worker": "w3",
+      "kind": "contract",
+      "detail": "index3 simplify three cofactor index changes at 9/15/21"
+    },
+    {
+      "time_ns": 1797070606836414072,
+      "worker": "w1",
+      "kind": "contract",
+      "detail": "cofactor w2 owns later algebra, mapidx w3 owns index changes, w1 integrates DAG and native check"
+    },
+    {
+      "time_ns": 1797070632254657992,
+      "worker": "w2",
+      "kind": "contract",
+      "detail": "coord1270 replace scalar Sarrus/BAC-CAB by cyclic coordinate identity"
+    },
+    {
+      "time_ns": 1797070669268274723,
+      "worker": "w3",
+      "kind": "send",
+      "detail": "index3 w1 step64.rpn and index3.py, checked exact step64 at j by apply_rule, 269 RPN labels"
+    },
+    {
+      "time_ns": 1797070671549684575,
+      "worker": "w1",
+      "kind": "send",
+      "detail": "dagkit original proof DAG indexed by display step with checked node constructor available w1/dag.py"
+    },
+    {
+      "time_ns": 1797070678454473929,
+      "worker": "w3",
+      "kind": "done",
+      "detail": "index3 finished checked handoff to w1"
+    },
+    {
+      "time_ns": 1797070689014179142,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "index3 w3 supplied checked 269 labels for step 64"
+    },
+    {
+      "time_ns": 1797070710880998132,
+      "worker": "w2",
+      "kind": "receive",
+      "detail": "dagkit proof DAG and apply_rule interfaces"
+    },
+    {
+      "time_ns": 1797070710923459140,
+      "worker": "w2",
+      "kind": "contract",
+      "detail": "coord1270 strengthen to step 1766 via adjugate minors"
+    },
+    {
+      "time_ns": 1797070747989996547,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "index3 + fieldop composed map and direct congruence proofs for displayed steps 64 and 134"
+    },
+    {
+      "time_ns": 1797070827184966269,
+      "worker": "w2",
+      "kind": "send",
+      "detail": "minorproofs w2/helpers.mm and minor1.rpn minor2.rpn minor3.rpn, all apply_rule checked from original hypotheses"
+    },
+    {
+      "time_ns": 1797070851383582499,
+      "worker": "w2",
+      "kind": "done",
+      "detail": "minorproofs cofac2minor accepted_locally native 31474 RPN, all three instances delivered to w1"
+    },
+    {
+      "time_ns": 1797070870024187558,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "minorproofs w2 cofac2minor and three cyclic instances plus helper native receipt"
+    },
+    {
+      "time_ns": 1797070905500911481,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "minorproofs three complementary minors in checked final determinant square"
+    },
+    {
+      "time_ns": 1797070969133408408,
+      "worker": "w1",
+      "kind": "done",
+      "detail": "accepted first judge 746 displayed steps; native 71513 labels, review saved"
+    }
+  ],
+  "submissions": [
+    {
+      "started_ns": 1797070905549726780,
+      "accepted": true,
+      "steps": {
+        "cofac2minor": 452,
+        "cramertripp": 294
+      },
+      "total_steps": 746,
+      "artifact_sha256": "66bd537534cd9c63edbd7da331f19bbbd7b67f8d77b15f2daaaa901b0e2206b8",
+      "proof_bytes": 5626,
+      "helper_bytes": 8108,
+      "finished_ns": 1797070919660768774
+    }
+  ],
+  "qualified": true,
+  "seconds_to_first_qualified": 344.214485022,
+  "seconds_to_first_submission": 330.103443028,
+  "final_verification_s": 14.111041994,
+  "native_receipt_mtime_ns": 1797070930138639774,
+  "seconds_to_persisted_native_and_judge": 354.692356022
+}

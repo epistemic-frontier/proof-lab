@@ -1,0 +1,135 @@
+{
+  "1": {
+    "qualified": true,
+    "wall_s": 323.516758895,
+    "seconds_from_first_command": 311.595068574,
+    "judge_and_native_receipt_s": 323.516758895,
+    "steps_including_helpers": 906,
+    "at_least_half_shorter": false,
+    "submissions": 1,
+    "peak_started_authors": 1,
+    "author_minutes_to_verdict_or_deadline": 5.1932511429,
+    "matched_handoffs": [],
+    "elapsed_speedup_vs_one": 1.0
+  },
+  "2": {
+    "qualified": true,
+    "wall_s": 422.719938542,
+    "seconds_from_first_command": 406.391653621,
+    "judge_and_native_receipt_s": 422.719938542,
+    "steps_including_helpers": 483,
+    "at_least_half_shorter": true,
+    "submissions": 1,
+    "peak_started_authors": 2,
+    "author_minutes_to_verdict_or_deadline": 12.1345766503,
+    "matched_handoffs": [
+      {
+        "item": "minorbridge",
+        "sender": "w2",
+        "receiver": "w1",
+        "seconds": 15.160121038
+      }
+    ],
+    "elapsed_speedup_vs_one": 0.7653217399937157
+  },
+  "3": {
+    "qualified": true,
+    "wall_s": 344.214485022,
+    "seconds_from_first_command": 332.310742109,
+    "judge_and_native_receipt_s": 354.692356022,
+    "steps_including_helpers": 746,
+    "at_least_half_shorter": true,
+    "submissions": 1,
+    "peak_started_authors": 3,
+    "author_minutes_to_verdict_or_deadline": 11.11880939985,
+    "matched_handoffs": [
+      {
+        "item": "index3",
+        "sender": "w3",
+        "receiver": "w1",
+        "seconds": 19.745904419
+      },
+      {
+        "item": "dagkit",
+        "sender": "w1",
+        "receiver": "w2",
+        "seconds": 39.331313557
+      },
+      {
+        "item": "minorproofs",
+        "sender": "w2",
+        "receiver": "w1",
+        "seconds": 42.839221289
+      }
+    ],
+    "elapsed_speedup_vs_one": 0.9398696829226197
+  },
+  "5": {
+    "qualified": true,
+    "wall_s": 638.555892634,
+    "seconds_from_first_command": 624.449577335,
+    "judge_and_native_receipt_s": 638.555892634,
+    "steps_including_helpers": 780,
+    "at_least_half_shorter": true,
+    "submissions": 3,
+    "peak_started_authors": 3,
+    "author_minutes_to_verdict_or_deadline": 19.063440194066665,
+    "matched_handoffs": [
+      {
+        "item": "w3rules",
+        "sender": "w3",
+        "receiver": "w1",
+        "seconds": 13.939962562
+      },
+      {
+        "item": "cycdet",
+        "sender": "w2",
+        "receiver": "w4",
+        "seconds": 19.345153651
+      },
+      {
+        "item": "cycdet",
+        "sender": "w2",
+        "receiver": "w1",
+        "seconds": 37.973396904
+      },
+      {
+        "item": "dagapi",
+        "sender": "w1",
+        "receiver": "w5",
+        "seconds": 125.924481702
+      },
+      {
+        "item": "w3rules",
+        "sender": "w3",
+        "receiver": "w5",
+        "seconds": 63.94784506
+      },
+      {
+        "item": "dagapi",
+        "sender": "w1",
+        "receiver": "w4",
+        "seconds": 131.190945892
+      },
+      {
+        "item": "w4cyclic",
+        "sender": "w4",
+        "receiver": "w1",
+        "seconds": 74.116972929
+      },
+      {
+        "item": "w5early",
+        "sender": "w5",
+        "receiver": "w1",
+        "seconds": 100.43715877
+      },
+      {
+        "item": "w5patch",
+        "sender": "w5",
+        "receiver": "w1",
+        "seconds": 33.269114904
+      }
+    ],
+    "elapsed_speedup_vs_one": 0.506638123031823
+  }
+}

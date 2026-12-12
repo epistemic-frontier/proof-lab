@@ -1,0 +1,20 @@
+[
+  {
+    "started_ns": 1797071844321125477,
+    "finished_ns": 1797071857717472756,
+    "error": "candidate must reduce total displayed steps including new helpers",
+    "input_body_format": "normal",
+    "metamath_all_proofs": true,
+    "knife_zero_diagnostics": true,
+    "total_steps": 3376
+  },
+  {
+    "started_ns": 1797071928072215688,
+    "finished_ns": 1797071939466379784,
+    "error": "metamath verification failed; see display.txt",
+    "input_body_format": "compressed",
+    "metamath_all_proofs": false,
+    "knife_zero_diagnostics": false,
+    "first_metamath_error": "The hypothesis or local label reference at proof step 1 declares a local label.  Only \"$a\" and \"$p\" statement labels may have local label declarations."
+  }
+]

@@ -1,0 +1,48 @@
+from __future__ import annotations
+import importlib.util,json,textwrap,time
+from dag import *
+import main_algebra,repeated
+from skfd.proof.session import ProofSession
+from skfd.proof import TheoremSlice
+from pathlib import Path
+import hashlib
+def imp(i):
+    spec=importlib.util.spec_from_file_location(f'worker{i}',TEAM/f'w{i}'/'patch.py')
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    return m
+def hash_(b):return hashlib.sha256(b).hexdigest()
+def receipt(env,proof):
+    a=ProofSession(env).start_attempt(); a.replace_steps(0,0,proof,revision=0);res=a.check()
+    assert res.status=='accepted_locally',res
+    return dict(target=res.target,last_check_backend=a.last_check_backend,status=res.status,checked_rpn_steps=res.checked_steps,
+                reused_rpn_steps=res.reused_steps,total_rpn_steps=len(proof),rpn_sha256=hash_(' '.join(proof).encode()),
+                environment_sha256=env.digest,statement_hash=env.anchors.statement_hash,
+                contract_digest=env.anchors.contract_digest,base_version=res.base_version,revision=res.revision,
+                snapshot_digest=res.snapshot_digest)
+def main():
+    workers=[imp(4),imp(5)]
+    helpers='\n'.join([m.HELPERS for m in workers]+[(W/'baccab.mm').read_text()])
+    refs=sum([m.REFS for m in workers],[])+main_algebra.REFS+repeated.REFS+[main_algebra.LABEL]
+    g=Graph(envload(refs,helpers))
+    # Use each available real-membership derivation when moving to CC.
+    for i in (33,38,41,46,50,53,56,59,62):
+        r=g.step[i]
+        n=g.form[('class',)+r.expr[1:-2]]
+        p=g.node('recni',n,r)
+        g.form[p.expr]=p
+    for m in workers:m.patch(g)
+    main_algebra.patch(g)
+    repeated.patch(g)
+    root=g.replace(g.root)
+    assert root.expr==g.env.conclusion
+    proof=tuple(flat(root));print('target',count(root),len(proof),flush=True)
+    rec=receipt(g.env,proof);print('target receipt',rec['status'],rec['last_check_backend'],flush=True)
+    f=TEAM/'final'
+    body='\n'.join(textwrap.wrap(' '.join(proof),width=100,break_on_hyphens=False,break_long_words=False))+'\n'
+    (f/'candidate.proof').write_text(body); (f/'helpers.mm').write_text(helpers)
+    rec.update(seed_sha256=SHA,proof_format='normal RPN',candidate_proof_sha256=hash_(body.encode()),
+               helper_bytes_sha256=hash_(helpers.encode()),provisional_imports=['cramertrippcyc','cramertripp-mul3eq',main_algebra.LABEL])
+    # Each helper was authored against earlier statements, and is discharged separately.
+    (f/'native-check.json').write_text(json.dumps(rec,indent=2)+'\n')
+    print('written',time.time(),flush=True)
+if __name__=='__main__':main()
