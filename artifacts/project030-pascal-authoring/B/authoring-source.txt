@@ -1,0 +1,307 @@
+===== tmp/frames.py =====
+import re,pickle
+from pathlib import Path
+s=Path('../input/seed.mm').read_text()
+s=s[:s.index('$=',s.index('    cramertripp $p '))]+'$= ? $.'
+s=re.sub(r'\$\(\s.*?\s\$\)',' ',s,flags=re.S)
+s=re.sub(r'\$=\s.*?\s\$\.', '$.',s,flags=re.S)
+sc=[]; f={}; es=[]; out={}
+for m in re.finditer(r'\$\{|\$\}|(?:(\S+)\s+)?\$([fcvedap])\s+(.*?)\s+\$\.',s,re.S):
+ t=m.group()
+ if t=='${':sc.append((list(f),len(es)));continue
+ if t=='$}':
+  keep,le=sc.pop(); f={k:f[k] for k in keep};del es[le:];continue
+ l,kind,body=m.groups(); a=body.split()
+ if kind=='f':f[a[1]]=(l,a[0]);out[l]=(kind,a,[],[]);continue
+ if kind=='e':es.append((l,a));out[l]=(kind,a,[],[]);continue
+ if kind in 'ap':
+  vars_=set(a)
+  for _,e in es:vars_.update(e)
+  out[l]=(kind,a,[(v,k,t) for v,(k,t) in f.items() if v in vars_],[k for k,_ in es])
+with open('tmp/frames.p','wb') as fp:pickle.dump(out,fp)
+
+===== tmp/edit.py =====
+import pickle,re,sys
+from collections import Counter
+from pathlib import Path
+from functools import lru_cache
+F=pickle.load(open('tmp/frames.p','rb'))
+D=[]; IDX={}
+def node(label,*cs):
+ k=(label,tuple(cs))
+ if k not in IDX:
+  IDX[k]=len(D);D.append(k)
+ return IDX[k]
+def popargs(st,n):
+ if n:
+  a=st[-n:];del st[-n:];return a
+ return ()
+def parse():
+ ls=Path('../input/normal.rpn').read_text().split()
+ ar={l:len(F[l][2])+len(F[l][3]) for l in set(ls)}
+ stack=[];seen=set(); steps=[None]; labs=[None]
+ for l in ls:
+  n=node(l,*popargs(stack,ar[l])); stack.append(n)
+  if n not in seen and F[l][1][0]=='|-':
+   steps.append(n);labs.append(l);seen.add(n)
+ assert len(stack)==1
+ return steps,labs
+old,labels=parse()
+print(len(old),len(D),file=sys.stderr)
+lines=Path('../input/cramertripp-steps.txt').read_text().splitlines()
+assert [line.split('$')[0].split()[-1] for line in lines]==labels[1:]
+def compress(n,label):
+ hdr=[l for _,l,t in F[label][2]]+F[label][3]
+ count=Counter()
+ def visit(i):
+  count[i]+=1
+  if count[i]==1:
+   for j in D[i][1]:visit(j)
+ visit(n)
+ labs=sorted({D[i][0] for i in count}-set(hdr));all_=hdr+labs
+ nums={l:i for i,l in enumerate(all_,1)}; refs={};out=[]
+ def code(v):
+  c=chr(65+(v-1)%20);v=(v-1)//20
+  while v:
+   c=chr(85+(v-1)%5)+c;v=(v-1)//5
+  return c
+ def wr(i):
+  if i in refs:out.append(code(refs[i]));return
+  l,cs=D[i]
+  for j in cs:wr(j)
+  out.append(code(nums[l]))
+  if cs and count[i]>1:
+   out.append('Z');refs[i]=len(all_)+len(refs)+1
+ wr(n)
+ from textwrap import wrap
+ return '( '+' '.join(labs)+' )\n      '+'\n      '.join(wrap(''.join(out),76))
+def substitute_tree(n,rep):
+ @lru_cache(None)
+ def sub(i):
+  if i in rep:return rep[i]
+  l,cs=D[i];return node(l,*map(sub,cs))
+ return sub(n)
+if __name__=='__main__':
+ for i in (1,9,21,61,62,63,64,65,66,134,1270,1450,1577,1677,1763):
+  print(i, labels[i],[(D[j][0],j) for j in D[old[i]][1]])
+
+===== tmp/build.py =====
+from edit import *
+from collections import namedtuple
+from itertools import chain
+P,M,S=map(node,['caddc','cmul','cmin'])
+N=node('cneg'); zero=node('cc0')
+def op(x,sg,y):return node('co',x,y,sg)
+def add(x,y):return op(x,P,y)
+def mul(x,y):return op(x,M,y)
+def sub(x,y):return op(x,S,y)
+def neg(x):return node('cnegval',x) if False else node('cneg',x)
+E=namedtuple('E','x y p')
+def identity(x):return E(x,x,None)
+def sym(e):
+ if e.p is None:return e
+ return E(e.y,e.x,node('eqcomi',e.x,e.y,e.p))
+def trans(*seq):
+ seq=[e for e in seq if e.p is not None] or seq[:1]
+ for a,b in zip(seq,seq[1:]):
+  assert a.y==b.x,(D[a.y],D[b.x])
+ if len(seq)==1:return seq[0]
+ if len(seq)>=3:
+  a,b,c,*more=seq;return trans(E(a.x,c.y,node('3eqtri',a.x,a.y,b.y,c.y,a.p,b.p,c.p)),*more)
+ a,b=seq;return E(a.x,b.y,node('eqtri',a.x,a.y,b.y,a.p,b.p))
+def cong(e,s,f):
+ a,b=e.x,e.y;c,d=f.x,f.y
+ if not e.p and not f.p:return identity(op(a,s,c))
+ if not e.p:p=node('oveq2i',c,d,a,s,f.p)
+ elif not f.p:p=node('oveq1i',a,b,c,s,e.p)
+ else:p=node('oveq12i',a,b,c,d,s,e.p,f.p)
+ return E(op(a,s,c),op(b,s,d),p)
+def ncon(e):return E(neg(e.x),neg(e.y),node('negeqi',e.x,e.y,e.p)) if e.p is not None else identity(neg(e.x))
+close={}
+def cl(x):
+ if x not in close:
+  l,cs=D[x]
+  if l=='co':
+   a,b,s=cs;close[x]=node({P:'addcli',M:'mulcli',S:'subcli'}[s],a,b,cl(a),cl(b))
+  elif l=='cneg':close[x]=node('negcli',cs[0],cl(cs[0]))
+  elif x==zero:close[x]=node('0cn')
+  else:raise ValueError(l,cs)
+ return close[x]
+def term(t,env):
+ w=next(t)
+ if w=='(':
+  a=term(t,env);s=next(t);b=term(t,env);assert next(t)==')';return op(a,{'+':P,'x.':M,'-':S}[s],b)
+ if w=='-u':return neg(term(t,env))
+ if w=='0':return zero
+ return env[w]
+def ax(l,*args):
+ _,stmt,vs,es=F[l];env=dict(zip([v for v,k,t in vs],args))
+ it=iter(stmt[1:]);a=term(it,env);assert next(it)=='=';b=term(it,env)
+ assert all(F[k][1][2:]==['e.','CC'] for k in es)
+ return E(a,b,node(l,*args,*[cl(env[F[k][1][1]]) for k in es]))
+def explode(x,s):
+ if D[x][0]=='co' and D[x][1][2]==s:
+  a,b,_=D[x][1];return [*explode(a,s),*explode(b,s)]
+ return [x]
+def right(terms,s):
+ assert terms
+ v=terms[-1]
+ for u in reversed(terms[:-1]):v=op(u,s,v)
+ return v
+def associate(x,s):
+ vals=explode(x,s)
+ if x==right(vals,s):return identity(x)
+ a,b,_=D[x][1]
+ e1=cong(associate(a,s),s,associate(b,s))
+ a,b,_=D[e1.y][1]
+ if D[a][0]=='co' and D[a][1][2]==s:
+  u,v,_=D[a][1]
+  e2=ax('addassi' if s==P else 'mulassi',u,v,b)
+  e3=cong(identity(u),s,associate(op(v,s,b),s))
+  return trans(e1,e2,e3)
+ return e1
+def task_permute(parts,order,s):
+ # Move the requested summand or factor to the front, then reorder its tail.
+ def front(seq,k):
+  if not k:return identity(right(seq,s))
+  if len(seq)==2:return ax('addcomi' if s==P else 'mulcomi',*seq)
+  moved=front(seq[1:],k-1)
+  l,r,_=D[moved.y][1]
+  return trans(cong(identity(seq[0]),s,moved),ax('add12i' if s==P else 'mul12i',seq[0],l,r))
+ if parts==order:return identity(right(parts,s))
+ k=parts.index(order[0]);e=front(parts,k)
+ rest=parts[:k]+parts[k+1:]
+ return trans(e,cong(identity(order[0]),s,task_permute(rest,order[1:],s)))
+def rearrange(x,y,s):
+ xs=explode(x,s);ys=explode(y,s)
+ return trans(associate(x,s),task_permute(xs,ys,s),sym(associate(y,s)))
+def distribute(s,x,y):
+ # For the one cofactor identity, expand products into a signed sum.
+ if s==P:return identity(add(x,y))
+ if s==S:
+  e=sym(ax('negsubi',x,y));return trans(e,cong(identity(x),P,pushneg(y)))
+ if D[x][0]=='co' and D[x][1][2]==P:
+  a,b,_=D[x][1];return trans(ax('adddiri',a,b,y),cong(distribute(s,a,y),P,distribute(s,b,y)))
+ if D[y][0]=='co' and D[y][1][2]==P:
+  a,b,_=D[y][1];return trans(ax('adddii',x,a,b),cong(distribute(s,x,a),P,distribute(s,x,b)))
+ if D[x][0]=='cneg':
+  a=D[x][1][0];t=distribute(M,a,y);return trans(ax('mulneg1i',a,y),ncon(t),pushneg(t.y))
+ if D[y][0]=='cneg':
+  b=D[y][1][0];t=distribute(M,x,b);return trans(ax('mulneg2i',x,b),ncon(t),pushneg(t.y))
+ return identity(mul(x,y))
+def pushneg(x):
+ if D[x][0]=='co' and D[x][1][2]==P:
+  a,b,_=D[x][1];return trans(ax('negdii',a,b),cong(pushneg(a),P,pushneg(b)))
+ if D[x][0]=='cneg':return ax('negnegi',D[x][1][0])
+ return identity(neg(x))
+def expand(x,atoms):
+ if x in atoms:return identity(x)
+ l,args=D[x]
+ if l=='cneg':
+  e=expand(args[0],atoms);return trans(ncon(e),pushneg(e.y))
+ else:
+  a,b,s=args;e=cong(expand(a,atoms),s,expand(b,atoms))
+  return trans(e,distribute(s,*D[e.y][1][:2]))
+def monom(x,rank):
+ if D[x][0]=='cneg':return ncon(monom(D[x][1][0],rank))
+ vals=explode(x,M)
+ # rank names each factor, including the nine whole cofactors during regrouping
+ return rearrange(x,right(sorted(vals,key=rank.index),M),M)
+def terms_sorted(x,rank):
+ if D[x][0]=='co' and D[x][1][2]==P:
+  a,b,_=D[x][1];return cong(terms_sorted(a,rank),P,terms_sorted(b,rank))
+ return monom(x,rank)
+def cofactor_terms(x,rank):
+ e=expand(x,set(rank))
+ return trans(e,terms_sorted(e.y,rank))
+def minus(a,b,c,d):return sub(mul(a,b),mul(c,d))
+def cross(row1,row2):
+ return [minus(row1[(k+1)%3],row2[(k+2)%3],row1[(k+2)%3],row2[(k+1)%3]) for k in range(3)]
+def dot(u,v):return add(add(mul(u[0],v[0]),mul(u[1],v[1])),mul(u[2],v[2]))
+def components(v):
+ a,b,c=[v[i:i+3] for i in (0,3,6)];h=cross(a,b);return a,b,c,cross(b,c),cross(c,a),h,dot(h,c)
+def fmt(x):
+ l,cs=D[x]
+ if l=='co':
+  a,b,s=cs;return '( '+fmt(a)+' '+{P:'+',M:'x.',S:'-'}[s]+' '+fmt(b)+' )'
+ if l=='cneg':return '-u '+fmt(cs[0])
+ return l[1:]
+helper_label='cof3minor1'
+v=[node('c'+c) for c in 'ABCDEFGHI']
+for x,c in zip(v,'abcdefghi'):close[x]=node(helper_label+'.'+c)
+a,b,c,bc,ca,ab,det=components(v)
+left=cross(bc,ca)[0];right_=mul(c[0],det)
+lp=cofactor_terms(left,v);rp=cofactor_terms(right_,v)
+# Six surviving terms match on both sides. The fourth-degree products with
+# factors A,D,H,I cancel in opposite pairs on the left.
+xs=explode(lp.y,P);ys=explode(rp.y,P)
+extra=xs[:]
+for t in ys:extra.remove(t)
+assert len(extra)==2
+if D[extra[0]][0]=='cneg':extra.reverse()
+u,nu=extra;assert neg(u)==nu
+tail=right(ys,P)
+pp=rearrange(lp.y,add(add(u,nu),tail),P)
+cancel=cong(ax('negidi',u),P,identity(tail))
+proof=trans(lp,pp,cancel,ax('addlidi',tail),sym(associate(rp.y,P)),sym(rp))
+F[helper_label]=('p',[],[(c,'c'+c,'class') for c in 'ABCDEFGHI'],[helper_label+'.'+c for c in 'abcdefghi'])
+header='  ${\n'+''.join(f'    {helper_label}.{c.lower()} $e |- {c} e. CC $.\n' for c in 'ABCDEFGHI')
+comment='''    $( A two-by-two minor of the cofactor matrix of a three-by-three
+       matrix.  The first component of (b cross c) cross (c cross a) is
+       the first component of c times the determinant (a cross b) dot c.
+       Cyclically permuting columns gives the other two components. $)
+'''
+Path('helpers.mm').write_text(header+comment+'    '+helper_label+' $p |- '+fmt(left)+' = '+fmt(right_)+' $=\n      '+compress(proof.p,helper_label)+' $.\n  $}\n')
+v=[node('c'+c) for c in 'KLMNOPQRS']
+for j,x in enumerate(v,1):close[x]=node('recni',x,node('cramertripp.'+str(j)))
+a,b,c,bc,ca,ab,det=components(v)
+# Use the library transformation theorem directly with the public map index.
+oldcall=D[old[63]][1]
+newcall=node('pascalbrlem10',*oldcall[:4],node('vj'),*oldcall[5:])
+public_lhs=D[old[64]][1][1]
+field_rhs=D[old[64]][1][2]
+covariance=E(public_lhs,field_rhs,newcall)
+# Change real-field multiplication to ordinary multiplication throughout
+# the Sarrus sum and its final product with the scalar triple product.
+field=D[old[66]][1][1]
+def proof_of(e):return node('eqid',e.x) if e.p is None else e.p
+def fieldmul(x):
+ if D[x][0]=='cneg':return ncon(fieldmul(D[x][1][0]))
+ if D[x][0]!='co':return identity(x)
+ a,b,s=D[x][1]
+ # Untouched factors are atomic cofactors and the scalar triple product.
+ if s not in (P,field):return identity(x)
+ e,f=fieldmul(a),fieldmul(b)
+ if s==P:return cong(e,s,f)
+ if e.p is None and f.p is None:p=node('oveqi',field,M,a,b,old[66])
+ else:p=node('oveq123i',a,b,e.y,f.y,field,M,proof_of(e),proof_of(f),old[66])
+ return E(x,mul(e.y,f.y),p)
+arith=fieldmul(field_rhs)
+sarrus,tripp,s=D[arith.y][1]
+assert s==M and sarrus==D[old[1270]][1][0]
+# The six-term Sarrus form is the dot product of the last row with the
+# cross product of the first two rows. Regroup its signed terms.
+cof=cross(bc,ca)
+group=dot(cof,ab)
+rank=bc+ca+ab
+l=cofactor_terms(sarrus,rank);r=cofactor_terms(group,rank)
+laplace=trans(l,rearrange(l.y,r.y,P),sym(r))
+minor=[]
+for k in range(3):
+ rotate=lambda w:w[k:]+w[:k]
+ vv=rotate(a)+rotate(b)+rotate(c)
+ _,_,cv,bcv,cav,abv,detv=components(vv)
+ use=E(cross(bcv,cav)[0],mul(cv[0],detv),node(helper_label,*vv,*map(cl,vv)))
+ assert use.x==cof[k]
+ minor.append(trans(use,cong(identity(cv[0]),M,rearrange(detv,det,P))))
+def sum3eq(el):
+ return cong(cong(el[0],P,el[1]),P,el[2])
+insert=sum3eq([cong(eq,M,identity(mult)) for eq,mult in zip(minor,ab)])
+permuted=sum3eq([rearrange(mul(mul(x,det),z),mul(mul(z,x),det),M) for x,z in zip(c,ab)])
+t=[mul(x,y) for x,y in zip(ab,c)]
+dis=trans(ax('adddiri',add(t[0],t[1]),t[2],det),cong(ax('adddiri',t[0],t[1],det),P,identity(mul(t[2],det))))
+assert dis.x==mul(det,det)
+sq=trans(laplace,insert,permuted,sym(dis))
+final=trans(covariance,arith,cong(sq,M,identity(tripp)))
+assert final.y==D[old[-1]][1][2]
+Path('candidate.proof').write_text(compress(final.p,'cramertripp')+'\n')

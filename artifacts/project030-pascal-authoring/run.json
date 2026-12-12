@@ -1,0 +1,77 @@
+{
+  "seed_commit": "3f05d244305e87f93e87341e52b96d51a757f5d7",
+  "author_model": "same inherited Codex session model and reasoning configuration; fresh conversations",
+  "budget_seconds": 900,
+  "common_input_sha256": {
+    "seed.mm": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+    "normal.rpn": "57228fb6bd2c56067938649af7dc2bb38a9e196cc60602f71ea21ffba97d43dc",
+    "cramertripp-steps.txt": "2d600417f70161109ae8b80888ae2fee284d3819dd5452d331ebb3a11505541f",
+    "brief.txt": "6a553004c233fea0889668c9a31613e7eec9cfc1f73f592b0ec69cf9467b9d32",
+    "submit.py": "dc7334703a82486a354c6b2cddcdd8439cc62bca8c5ff52823742a53a22872d6"
+  },
+  "tools": {
+    "metamath": {
+      "sha256": "475a7ca3b9cc8b5c6e82d4a10f25e9a10b72adc0297391a12e54364e1b173397"
+    },
+    "knife": {
+      "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+    },
+    "scaffold_wheel": {
+      "sha256": "abd1ffab53df27258338a2842398209eb33e31b437228e8123ec735e4cf02083",
+      "source_commit": "3f0c499ed868359a80795a9166843708b3c867ef",
+      "python": "3.15.2"
+    },
+    "mmverify": {
+      "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911",
+      "python": "3.15.2"
+    }
+  },
+  "timing": {
+    "A": {
+      "agent_task": "pascal_route_a",
+      "start_ns": 1797061004698592103,
+      "submissions": [
+        {
+          "started_ns": 1797061339133821049,
+          "accepted": true,
+          "total_steps": 426,
+          "artifact_sha256": "a9396a6db827a350859e0b5cd053719fb2ee12b41f846bbbb075a13e029b355e",
+          "finished_ns": 1797061353651907577
+        }
+      ],
+      "review_written_ns": 1797061383063091684
+    },
+    "B": {
+      "agent_task": "pascal_route_b",
+      "start_ns": 1797061011473687597,
+      "submissions": [
+        {
+          "started_ns": 1797061375868854366,
+          "accepted": false,
+          "error": "metamath verification failed; see display.txt",
+          "finished_ns": 1797061388192927770
+        },
+        {
+          "started_ns": 1797061408765100216,
+          "accepted": true,
+          "total_steps": 784,
+          "artifact_sha256": "782c122aae7d181a038eb5dbfc9ffa02a2595b19174d5ec69493da1f6671080b",
+          "finished_ns": 1797061423554977429
+        }
+      ],
+      "review_written_ns": 1797061441022216680
+    }
+  },
+  "postcheck": {
+    "A": {
+      "artifact_sha256": "a9396a6db827a350859e0b5cd053719fb2ee12b41f846bbbb075a13e029b355e",
+      "mmverify_returncode": 0,
+      "verified_theorems": 48705
+    },
+    "B": {
+      "artifact_sha256": "782c122aae7d181a038eb5dbfc9ffa02a2595b19174d5ec69493da1f6671080b",
+      "mmverify_returncode": 0,
+      "verified_theorems": 48704
+    }
+  }
+}
