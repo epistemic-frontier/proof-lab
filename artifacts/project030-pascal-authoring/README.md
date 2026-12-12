@@ -53,3 +53,18 @@ git -C "$SETMM_REPO" show 3f05d244305e87f93e87341e52b96d51a757f5d7:set.mm > /tmp
 python3 pascal_audit.py /tmp/pascal-5535-seed.mm "$METAMATH" "$KNIFE" --artifacts "$OUT" > /tmp/pascal-quality.json
 diff -u quality.json /tmp/pascal-quality.json
 ```
+
+## 使用公开 API 重放 A 路线
+
+归档中的作者脚本调用了两个内部函数。重放补丁用 `TheoremSlice.for_authoring` 从固定数据库读取可见规则，用 `apply_rule` 对有序操作数做单步推导。原脚本探测过四个在该输入中找不到的标签，重放时从探测列表中移除了它们。目标和两个辅助引理的创作代码沿用计时实验的原稿。[迁移补丁](A/public-api.patch) · [ProofScaffold 接口变更](https://github.com/epistemic-frontier/proof-scaffold/pull/98)
+
+从本目录运行下面的命令。`METAMATH` 是官方 C 验证器的路径，种子文件取自上一节的固定提交。脚本重新导出原始 RPN 并核对两份输入摘要，从归档恢复作者源码，应用补丁后逐字节比较最终证明体与辅助引理。
+
+```sh
+uv venv /tmp/pascal-public-api-env
+uv pip install --python /tmp/pascal-public-api-env/bin/python \
+  'proof-scaffold @ git+https://github.com/epistemic-frontier/proof-scaffold.git@64b49463849c1d886b409a1539a06be1f5f24ff1'
+A/replay-public-api.sh /tmp/pascal-5535-seed.mm "$METAMATH" /tmp/pascal-public-api-env/bin/python
+```
+
+这次兼容性重放得到同一个全库 SHA-256 `a9396a6db827a350859e0b5cd053719fb2ee12b41f846bbbb075a13e029b355e`。Metamath C、metamath-knife 和 mmverify 均通过。显示步数为主定理 249 步，加上两个引理的 97 步和 80 步，共 426 步。上表的创作耗时取自首次独立试验。
