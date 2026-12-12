@@ -156,6 +156,7 @@ def trial(
     extension: Path,
     image: tuple[int, str],
     mode: str,
+    count_copies: bool,
 ) -> tuple[list[dict[str, int | None]], list[int]]:
     session = ProofSession(env)
     with adapter.shared_replay(
@@ -167,7 +168,7 @@ def trial(
         trim_restored_prefix=True,
         segmented_payload="adaptive",
         edited_prefix_words=0 if mode == "off" else BUDGET,
-        edited_prefix_placement="middle" if mode == "middle" else "last",
+        edited_prefix_placement="last" if mode == "off" else mode,
     ):
         attempt = session.start_attempt(reuse_suffix=True)
         if attempt.check().status != "accepted_locally":
@@ -191,6 +192,11 @@ def trial(
                     "restores": cache.restores if cache else 0,
                 }
             )
+            if count_copies:
+                rows[-1].update(
+                    saves=cache.saves if cache else 0,
+                    copied_words=cache.copied_words if cache else 0,
+                )
         attempt.commit(revision=len(edits))
         if session.proof_tokens != fixed:
             raise ValueError("committed proof differs from upstream repair")
@@ -206,6 +212,8 @@ def compare(
     adapter: ModuleType,
     extension: Path,
     reverse: bool,
+    rolling: bool,
+    success_only: bool = False,
 ) -> dict[str, Any]:
     references = []
     for proof in (failed, fixed):
@@ -225,16 +233,21 @@ def compare(
 
     work: dict[str, list[dict[str, int | None]]] = {}
     edits = [(0, len(env.proof), failed), (start, end, fixed[start:end])]
+    if success_only:
+        edits = [(0, len(env.proof), fixed)]
+        references = references[1:]
     with adapter.checkpoint_image(ProofSession(env)) as image:
-        modes = ("off", "last", "middle")
+        modes = (
+            ("off", "middle", "three_quarters", "rolling") if rolling else ("off", "last", "middle")
+        )
         orders = list(permutations(modes))
         rounds = []
-        # Discard one complete warm-up block, then counterbalance all three arm positions.
+        # Discard one complete warm-up block, then counterbalance the arm positions.
         for block, order in enumerate([modes] + (orders[::-1] if reverse else orders)):
             samples = {}
             for mode in order:
                 rows, elapsed = trial(
-                    env, fixed, edits, references, adapter, extension, image, mode
+                    env, fixed, edits, references, adapter, extension, image, mode, rolling
                 )
                 if mode in work and work[mode] != rows:
                     raise ValueError("work changed between trials")
@@ -248,6 +261,11 @@ def compare(
         "statement_hash": env.anchors.statement_hash,
         "contract_digest": env.anchors.contract_digest,
         "verdicts": references,
+        **(
+            {"submitted_ranges": [(begin, stop, len(labels)) for begin, stop, labels in edits]}
+            if rolling
+            else {}
+        ),
         "work": work,
         "rounds": rounds,
     }
@@ -317,8 +335,21 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
         raise ValueError("seed frame changed")
     # The full short database retains every previously verified direct rule at its original position.
     fresh = replace(fresh, imports=MappingProxyType(dict(known.imports) | dict(fresh.imports)))
+    # The wide repair submits an identical result with more unchanged labels in the patch.
+    scenarios = [("short", fresh, start, False), ("known_repair", known, start, False)]
+    if args.rolling:
+        wide_start = len(failed) * 5 // 8
+        if wide_start >= start:
+            raise ValueError("wide repair must preserve the historical splice")
+        scenarios.extend(
+            [("short_wide", fresh, wide_start, False), ("short_success", fresh, 0, True)]
+        )
     return {
-        "schema": "proof-lab.historical-wzel-repair.v1",
+        "schema": (
+            "proof-lab.wzel-rolling-checkpoint.v1"
+            if args.rolling
+            else "proof-lab.historical-wzel-repair.v1"
+        ),
         "upstream": {key: row[2] for key, row in sources.items()},
         "patch": {
             "start": start,
@@ -349,8 +380,19 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
         },
         "short_seed_proof": short,
         "sessions": {
-            name: compare(seed, failed, fixed, start, end, adapter, extension, args.reverse)
-            for name, seed in (("short", fresh), ("known_repair", known))
+            name: compare(
+                seed,
+                failed,
+                fixed,
+                boundary,
+                end,
+                adapter,
+                extension,
+                args.reverse,
+                args.rolling,
+                success_only,
+            )
+            for name, seed, boundary, success_only in scenarios
         },
     }
 
@@ -359,6 +401,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("repo", "metamath", "knife", "adapter", "extension"):
         parser.add_argument(field, type=Path)
+    parser.add_argument(
+        "--rolling",
+        action="store_true",
+        help="compare single and rolling checkpoints on narrow repairs, wide repairs and successful submissions",
+    )
     parser.add_argument("--reverse", action="store_true", help="reverse the order of timing blocks")
     with TemporaryDirectory() as temp:
         print(json.dumps(run(parser.parse_args(), Path(temp)), indent=2, sort_keys=True))
