@@ -109,3 +109,5 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" artifacts/task_04/project030-inlin
 ```
 
 [First checkpoint cohort](../../../artifacts/task_04/project030-inline-replay/edited-prefix-first.json) · [Repeat](../../../artifacts/task_04/project030-inline-replay/edited-prefix-repeat.json)
+
+A follow-up measures both checkpoint placements with errors at one-quarter, three-quarters and the final step of each expanded proof fragment. [Checkpoint placement on interior edits](project030-checkpoint-placement.md)
