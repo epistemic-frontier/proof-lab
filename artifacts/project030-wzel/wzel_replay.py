@@ -51,33 +51,46 @@ def sha(data: bytes) -> str:
 def extract(
     repo: Path, metamath: Path, directory: Path, name: str
 ) -> tuple[bytes, Proof, dict[str, Any]]:
-    commit, pinned = PINS[name]
+    failure = 'The hypotheses of statement "ax-mp" at proof step 223 cannot be unified.'
+    return extract_at(
+        repo, metamath, directory, TARGET, *PINS[name], failure if name == "failed" else None
+    )
+
+
+def extract_at(
+    repo: Path,
+    metamath: Path,
+    directory: Path,
+    target: str,
+    commit: str,
+    pinned: str,
+    failure: str | None,
+) -> tuple[bytes, Proof, dict[str, Any]]:
     directory.mkdir()
     data = subprocess.check_output(["git", "-C", repo, "show", f"{commit}:set.mm"])
     if sha(data) != pinned:
-        raise ValueError(f"{name}: unexpected set.mm bytes")
+        raise ValueError(f"{target}@{commit}: unexpected set.mm bytes")
     (directory / "input.mm").write_bytes(data)
     log = subprocess.check_output(
         [
             metamath,
             "set scroll continuous",
             "read input.mm",
-            "verify proof wzel",
-            "show proof wzel /normal",
-            "write source closure.mm /extract wzel",
+            f"verify proof {target}",
+            f"show proof {target} /normal",
+            f"write source closure.mm /extract {target}",
             "exit",
         ],
         cwd=directory,
         stdin=subprocess.DEVNULL,
         timeout=180,
     ).decode()
-    check = log.split("MM> verify proof wzel\n", 1)[1].split("MM> ", 1)[0].strip()
-    fail = 'The hypotheses of statement "ax-mp" at proof step 223 cannot be unified.'
-    if (name == "failed" and fail not in check) or (name != "failed" and check != "wzel"):
-        raise ValueError(f"{name}: unexpected C verifier diagnostic: {check}")
+    check = log.split(f"MM> verify proof {target}\n", 1)[1].split("MM> ", 1)[0].strip()
+    if (failure is not None and failure not in check) or (failure is None and check != target):
+        raise ValueError(f"{target}@{commit}: unexpected C verifier diagnostic: {check}")
     match = re.search(r"put it in the source file:\n(.*?)\s*\$\.\s*\n-", log, re.S)
     if not match:
-        raise ValueError(f"{name}: missing normal proof")
+        raise ValueError(f"{target}@{commit}: missing normal proof")
     proof = tuple(match[1].split())
     # Strip extractor comments (including dates and file names) and retain every MM token.
     rows = _statements((directory / "closure.mm").read_text(encoding="utf-8"))
@@ -91,23 +104,24 @@ def extract(
             "closure_sha256": sha(data),
             "normal_sha256": sha(" ".join(proof).encode()),
             "normal_labels": len(proof),
-            "c_verify_target": fail if name == "failed" else "accepted",
+            "c_verify_target": failure or "accepted",
         },
     )
 
 
-def emit(data: bytes, proof: Proof, alias_proof: Proof = ()) -> bytes:
+def emit(data: bytes, proof: Proof, alias_proof: Proof = (), *, target: str = TARGET) -> bytes:
+    alias = target + ".replay-seed"
     output = []
     count = 0
     for row in data.decode().splitlines():
-        if row.startswith(f"{ALIAS} "):
+        if row.startswith(f"{alias} "):
             raise ValueError("seed alias already exists")
-        if row.startswith(TARGET + " $p "):
+        if row.startswith(target + " $p "):
             count += 1
             label, _, frame = row.partition(" ")
             header = frame.split(" $= ", 1)[0] + " $= "
             if alias_proof:
-                output.append(ALIAS + " " + header + " ".join(alias_proof) + " $.")
+                output.append(alias + " " + header + " ".join(alias_proof) + " $.")
             row = label + " " + header + " ".join(proof) + " $."
         output.append(row)
     if count != 1:
@@ -148,7 +162,7 @@ def verdict(result: LocalResult) -> dict[str, Any]:
 
 
 def trial(
-    env: TheoremSlice,
+    session: ProofSession,
     fixed: Proof,
     edits: list[tuple[int, int, Proof]],
     references: list[dict[str, Any]],
@@ -159,13 +173,12 @@ def trial(
     count_copies: bool,
     measure_compare: bool = False,
 ) -> tuple[list[dict[str, int | None]], list[int], list[int]]:
-    session = ProofSession(env)
     placement = mode.removesuffix("_exact")
     options = {"compare_edited_prefix": True} if mode.endswith("_exact") else {}
     timings = adapter.ReplayTimings() if measure_compare else None
     with adapter.shared_replay(
         extension,
-        {TARGET: image},
+        {session.environment.target: image},
         revisions="resume",
         history_size=8,
         trim_restored_tail=True,
@@ -243,13 +256,26 @@ def compare(
     ):
         raise ValueError("unexpected reference verdicts")
 
-    work: dict[str, list[dict[str, int | None]]] = {}
     edits = [(0, len(env.proof), failed), (start, end, fixed[start:end])]
     if intermediate:
         edits.insert(1, (0, len(failed), intermediate))
     if success_only:
         edits = [(0, len(env.proof), fixed)]
         references = references[1:]
+    return measure(env, fixed, edits, references, adapter, extension, reverse, experiment)
+
+
+def measure(
+    env: TheoremSlice,
+    fixed: Proof,
+    edits: list[tuple[int, int, Proof]],
+    references: list[dict[str, Any]],
+    adapter: ModuleType,
+    extension: Path,
+    reverse: bool,
+    experiment: str,
+) -> dict[str, Any]:
+    work: dict[str, list[dict[str, int | None]]] = {}
     with adapter.checkpoint_image(ProofSession(env)) as image:
         modes = {
             "original": ("off", "last", "middle"),
@@ -263,7 +289,7 @@ def compare(
             samples = {}
             for mode in order:
                 rows, elapsed, _ = trial(
-                    env,
+                    ProofSession(env),
                     fixed,
                     edits,
                     references,
@@ -284,7 +310,7 @@ def compare(
                     for mode in order:
                         if mode.endswith("_exact"):
                             rows, _, phase = trial(
-                                env,
+                                ProofSession(env),
                                 fixed,
                                 edits,
                                 references,
