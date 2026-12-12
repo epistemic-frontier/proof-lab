@@ -36,6 +36,53 @@ admission paths. Wall times and executable hashes are host-specific.
 
 [Inputs, exact replies, measurements and verification records](../../../artifacts/task_06/project030-window) · [Pinned replay implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/e05cec07d6648426ef84eafe91591268d9ba7a8a/benchmarks/project030/task06_handoff.py)
 
+## Installed wheel and agent handoff review
+
+A fresh environment built the pinned seed above using the Lab lock on CPython
+3.12.13. A separate CPython 3.15.2 environment installed the candidate
+ProofScaffold wheel from commit `3f0c499ed868359a80795a9166843708b3c867ef`.
+The wheel used for this run had SHA-256
+`abd1ffab53df27258338a2842398209eb33e31b437228e8123ec735e4cf02083`.
+The two environments each passed `uv pip check`. The current Lab lock and
+`metamath-logic==0.0.6` both require `proof-scaffold==0.0.9`.
+
+| Target | RPN range (zero-based, stop excluded) | Seed rule → submitted rule | Reply bytes |
+| --- | --- | --- | ---: |
+| `dc_parity_table` | [54782, 54783) | `pm3.2i` → `pm3.2i0` | 371 |
+| `dc_payer_bijection_table` | [53526, 53527) | `pm3.2i` → `pm3.2i0` | 380 |
+
+For the first target, deleting the rule returned `rejected` and
+`diagnostic.code=final_stack_size` at offset 54782. Sending the replacement
+to the same `check-stream` process returned `accepted_locally` after 63
+checked steps and 54,720 reused steps. The one-shot `check` also rejected
+the deletion, with a nonzero exit and 14,801 bytes of text on stderr.
+The small edit is easy to submit. The full expected/actual formulas in the
+failure can dominate the model context. The two pretty-printed input packets
+occupy 40,496 and 52,274 bytes respectively, including their import contracts.
+
+A reviewer can reproduce the table by joining each packet's `proof_window`
+to the archived response's `replace_steps`. The assignment in `handoff.json`
+binds the packet and response digests. Its `verification_sha256` binds the
+verifier record. The 3.15 run matched the original artifact, cold rebuild,
+edit digest, 58 axiom frames and six exports. Both verifiers returned zero.
+The recorded policy checks preserve the seed's formal frames. Review of the
+mathematical intent still uses the task and claim ledger.
+
+To replay from the checked-out suffix control, set `CONTROL` to its seed,
+task and policies, `REC` to the archived window evidence, and `RUN` to a
+fresh directory. Set `WHEEL` and `KNIFE` to absolute paths.
+
+```sh
+uv venv --python 3.15 "$RUN/env"
+uv pip install --python "$RUN/env/bin/python" "$WHEEL"
+uv pip check --python "$RUN/env/bin/python"
+"$RUN/env/bin/python" -I -m skfd.proof.agent_handoff integrate "$CONTROL/task.json" \
+  "$REC/responses/dc_parity_table.json" "$REC/responses/dc_payer_bijection_table.json" \
+  --knife "$KNIFE" --out "$RUN/final"
+```
+
+[Installed-wheel verification record](../../../artifacts/task_06/project030-window/wheel-python315.json) · [Worker responses and original receipt](../../../artifacts/task_06/project030-window) · [ProofScaffold wheel gate](https://github.com/epistemic-frontier/proof-scaffold/pull/97)
+
 ## Middle edit control
 
 With the same seed and verifier versions, pass `--position middle` to the

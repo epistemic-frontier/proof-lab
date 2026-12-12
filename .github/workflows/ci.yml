@@ -57,7 +57,11 @@ jobs:
           tasks/task_06_dining_cryptographers/claims/claims.yaml
 
   formal-verification:
-    name: Admitted package verification
+    name: Admitted package verification / Python ${{ matrix.python-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.15"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -68,7 +72,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -76,7 +80,7 @@ jobs:
           enable-cache: true
 
       - name: Install the locked development environment
-        run: uv sync --locked --dev
+        run: uv sync --locked --dev --python "${{ matrix.python-version }}"
 
       - name: Verify the admitted package and declared coverage
         run: uv run --frozen skfd verify proof-lab --level 1 --coverage declared
