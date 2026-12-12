@@ -9,3 +9,7 @@ trace or experimental evidence, verifier results, and the task outcome.
 
 Large or reproducible generated files may be excluded from version control later, but their
 schemas, retention policy, and hashes must remain explicit.
+
+[Two-agent Pascal proof-maintenance case study](project030-pascal-authoring/README.md)
+compares the time and final proofs for a ProofScaffold author and a direct
+Metamath author working on the same pinned `cramertripp` statement.

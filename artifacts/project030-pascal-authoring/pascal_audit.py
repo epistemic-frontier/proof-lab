@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import re
@@ -97,7 +96,9 @@ def verify(
     )
 
 
-def audit(seed: bytes, metamath: Path, knife: Path) -> dict[str, object]:
+def audit(
+    seed: bytes, metamath: Path, knife: Path, artifacts: Path | None = None
+) -> dict[str, object]:
     if sha(seed) != SEED:
         raise ValueError("unexpected set.mm bytes")
     pos = seed.index(b"    cramertripp $p ")
@@ -108,8 +109,8 @@ def audit(seed: bytes, metamath: Path, knife: Path) -> dict[str, object]:
     baseline["proof_bytes"] = len(seed[start:stop].strip())
     baseline["used_axiom_frames"] = len(original_axioms)
     outcomes = {}
-    for path in sorted(HERE.glob("*/candidate.proof.gz")):
-        proof = gzip.decompress(path.read_bytes()).strip()
+    for path in sorted(HERE.glob("*/candidate.proof")):
+        proof = path.read_bytes().strip()
         helper_path = path.parent / "helpers.mm.txt"
         helpers = helper_path.read_bytes() if helper_path.exists() else b""
         tokens = re.sub(rb"\$\(\s.*?\s\$\)", b" ", helpers, flags=re.S).split()
@@ -142,6 +143,10 @@ def audit(seed: bytes, metamath: Path, knife: Path) -> dict[str, object]:
         }
         result["proof_bytes"] = len(proof)
         result["helper_bytes"] = len(helpers)
+        if artifacts is not None:
+            artifacts.mkdir(parents=True, exist_ok=True)
+            with (artifacts / f"{path.parent.name}.mm").open("xb") as output:
+                output.write(data)
         outcomes[path.parent.name] = result
     return {"seed": baseline, "outcomes": outcomes}
 
@@ -151,9 +156,16 @@ if __name__ == "__main__":
     parser.add_argument("seed", type=Path)
     parser.add_argument("metamath", type=Path)
     parser.add_argument("knife", type=Path)
+    parser.add_argument("--artifacts", type=Path, help="save verified databases as A.mm and B.mm")
     args = parser.parse_args()
     print(
         json.dumps(
-            audit(args.seed.read_bytes(), args.metamath.resolve(), args.knife.resolve()), indent=2
+            audit(
+                args.seed.read_bytes(),
+                args.metamath.resolve(),
+                args.knife.resolve(),
+                args.artifacts,
+            ),
+            indent=2,
         )
     )

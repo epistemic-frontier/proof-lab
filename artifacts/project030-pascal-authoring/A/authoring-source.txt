@@ -1,0 +1,346 @@
+===== temp/extract.py =====
+from pathlib import Path
+import pickle,sys
+from skfd.proof.slice import TheoremSlice
+s=Path('../input/seed.mm').read_bytes()
+norm=tuple(Path('../input/normal.rpn').read_text().split())
+names='cc cr cfv wcel c2 c3 c1 cmdat cmpo cc0 cmulr cneg wtru cfz cmap remulcli resubcli eqtr3i eqtr4i oveqi mulcli addlidi addridi cnf cA cB cC cD cE cF cG cH cI pascalbrlem9 pascalbrmdet eqid oveqi oveq3i oveq123i 3eqtri eqtr4i eqtr3i 3eqtr4i subdii subdiri mul12i add32i add4i addcomi addsub4i subadd4 subadd4d pnpcan pnpcand mp3an mp4an addsubi subidi subid1i subid0i sub0i 0cn negsubi 0re addridi addassri subcli mulcli addcli recni w3a syl ax-mp 3pm3.2i wa wi eqcomi a1i mptru weq wceq wcel cvv cmulr crefld eqeltri sylbir adddii adddiri oveq2i oveq1i oveq12i mulcomi mulassi mul32i eqtri remulr mul02i subid1i subid1 recnd cA cB cC cD cE cF cG cH cI cJ cK cL cM cN cO cP cQ cR cS cT cU cV cW cX cY cZ vi vj vk cmpo cmdat'.split()
+# Capture provider frame data as parsed by the validator for authoring.
+from skfd.proof.slice import Contract
+cache={}
+env=next(TheoremSlice._scan(s,{'cramertripp'},'c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff',norm,cache,None))
+want=set(norm)|set(names)
+frames={k:c for k,c in cache.items() if k in want}
+print('missing',sorted(set(names)-frames.keys()-env.hypotheses.keys()),flush=True)
+with open('temp/base.pickle','wb') as f:pickle.dump((env.digest,env.conclusion,env.constants,env.variables,env.disjoint,dict(env.hypotheses),frames),f)
+
+===== temp/core.py =====
+from pathlib import Path
+import pickle,sys,re
+from dataclasses import dataclass, replace
+from functools import cache
+from skfd.proof.slice import TheoremSlice, Hypothesis, Contract
+from skfd.proof.session import _advance, ProofSession, Hole
+D,C,constants,vs,dvs,hs,fs=pickle.load(open('temp/base.pickle','rb'))
+norm=tuple(sys.intern(w) for w in Path('../input/normal.rpn').read_text().split())
+env=TheoremSlice(D,'cramertripp',C,norm,constants,vs,dvs,hs,fs)
+@dataclass(frozen=True, eq=False)
+class N:
+ label: str
+ ch: tuple
+ form: tuple
+ @property
+ def val(self):return self.form[1:]
+index={}; orig={}
+@cache
+def node(label,*ch):
+ st=[c.form for c in ch]
+ bad=_advance(env,label,st,0)
+ if bad:raise ValueError(label,bad)
+ assert len(st)==1
+ n=N(label,ch,st[0]);index.setdefault(n.form,n)
+ return n
+def seed():
+ st=[]
+ for w in norm:
+  f=fs.get(w)
+  k=len(f.hypotheses) if f else 0
+  if k:
+   n=node(w,*st[-k:]);del st[-k:]
+  else:n=node(w)
+  st.append(n)
+ assert st[0].form==C and len(st)==1
+ orig.update(index)
+def lookup(text,kind='class'):
+ t=tuple(text.split()) if isinstance(text,str) else tuple(text)
+ got=index.get((kind,*t))
+ if got is not None:return got
+ if len(t)==1:
+  for lab,h in hs.items():
+   if h.formula==(kind,*t):return node(lab)
+  for lab,f in fs.items():
+   if f.conclusion==(kind,*t) and not f.hypotheses:return node(lab)
+ if kind=='wff' and '->' in t and t[:3]==('(','T.','->'):
+  return node('wi',node('wtru'),lookup(t[3:-1],'wff'))
+ if kind=='wff':
+  for sym,lab in [('=','wceq'),('e.','wcel')]:
+   for i in top_indices(t):
+    if t[i]==sym:return node(lab,lookup(t[:i]),lookup(t[i+1:]))
+ if kind=='class' and t[0]=='-u':return node('cneg',lookup(t[1:]))
+ if kind=='class' and t[0]=='(' and t[-1]==')':
+  z=t[1:-1]
+  for i in top_indices(z):
+   op=z[i]
+   if op in ['+','-','x.','...','^m','maDet']:return node('co',lookup(z[:i]),lookup(z[i+1:]),lookup([op]))
+   if op=='`':return node('cfv',lookup(z[i+1:]),lookup(z[:i]))
+ raise ValueError(('no syntax',kind,' '.join(t)[:650]))
+def top_indices(t):
+ depth=0
+ for i,x in enumerate(t):
+  if x==')':depth-=1
+  if depth==0:yield i
+  if x=='(':depth+=1
+def rule(label, d, *prem):
+ f=fs[label]
+ floats=[h for h in f.hypotheses if h.kind=='$f']
+ if isinstance(d,(list,tuple)):d=dict(zip([h.formula[1] for h in floats],d,strict=True))
+ return node(label,*[d[h.formula[1]] for h in floats],*prem)
+def sides(p):
+ t=p.val
+ i=next(i for i in top_indices(t) if t[i]=='=')
+ return lookup(t[:i]),lookup(t[i+1:])
+def sym(p):
+ return rule('eqcomi',sides(p),p)
+def trans(*pp):
+ pp=[p for p in pp if p is not None]
+ if len(pp)==1:return pp[0]
+ a,b=sides(pp[0]);root=pp[0]
+ for q in pp[1:]:
+  c,d=sides(q)
+  assert b.form==c.form,(b.val,c.val)
+  root=rule('eqtri',[a,b,d],root,q);b=d
+ return root
+def op(a,s,b):return node('co',a,b,lookup(s))
+def plus(a,b):return op(a,'+',b)
+def sub(a,b):return op(a,'-',b)
+def mul(a,b):return op(a,'x.',b)
+def lift(s,p=None,q=None,a=None,b=None):
+ f=lookup(s)
+ if p and q:
+  x,y=sides(p);z,w=sides(q);return rule('oveq12i',[x,y,z,w,f],p,q)
+ if p:
+  x,y=sides(p);return rule('oveq1i',[x,y,b,f],p)
+ if q:
+  x,y=sides(q);return rule('oveq2i',[x,y,a,f],q)
+ raise ValueError
+def ded(p):
+ return rule('a1i',[lookup(p.val,'wff'),node('wtru')],p)
+def unded(p):
+ return rule('mptru',[lookup(p.val[3:-1],'wff')],p)
+def member(a,s):return ('|-',*a.val,'e.',s)
+ccbase={}
+def cc(a):
+ if a in ccbase:return ccbase[a]
+ if a.label=='co':
+  x,y,s=a.ch
+  if s.val[0] in ['+','-','x.']:
+   return rule({'+':'addcli','-':'subcli','x.':'mulcli'}[s.val[0]],[x,y],cc(x),cc(y))
+ if a.label=='cc0':return node('0cn')
+ raise ValueError(('no cc',a.val))
+def ar(l,*args):
+ return rule(l,list(args),*[cc(x) for x in args])
+def ar_ded(l,*args):
+ return unded(rule(l,[node('wtru'),*args],*[ded(cc(x)) for x in args]))
+def out(n):
+ for c in n.ch:yield from out(c)
+ yield n.label
+def flat(n):return tuple(out(n))
+def hyp(label,kind,formula):
+ hs[label]=Hypothesis(kind,label,formula);return node(label)
+def prove_and_emit(label,proof,newhyps):
+ # Model the local frame using just the shared active global floating hypotheses.
+ local={k:h for k,h in hs.items() if h.kind=='$f' or k in newhyps}
+ env2=replace(env,target=label,conclusion=proof.form,hypotheses=local,proof=('?',))
+ ss=ProofSession(env2);att=ss.start_attempt(reuse_prefix=False)
+ h=Hole('goal',0,proof.form)
+ r=att.replace_steps(0,1,(h,),revision=0)
+ r=att.fill_hole(0,flat(proof),revision=r)
+ res=att.check();print('helper',label,res.status,res.checked_steps,flush=True)
+ assert res.status=='accepted_locally',res
+ att.commit(revision=r)
+ fs[label]=Contract.from_active(tuple(local.values()),proof.form,vs,dvs)
+ return ss.proof_tokens
+
+===== temp/author.py =====
+from core import *
+from collections import Counter
+import textwrap, time
+seed();print('loaded',len(orig),flush=True)
+allhelpers=[]
+def compress(n,hyp_order):
+ # Metamath compressed proof. Share identical non-leaf subproofs.
+ refs=Counter();expanded=set();labels=[]
+ def walk(t):
+  refs[t]+=1
+  if t in expanded:return
+  expanded.add(t)
+  for c in t.ch:walk(c)
+  if t.label not in labelset:
+   labelset.add(t.label);labels.append(t.label)
+ labelset=set(hyp_order)
+ walk(n);di={s:i+1 for i,s in enumerate(hyp_order+labels)}
+ def number(i):
+  i,x=divmod(i-1,20);s=chr(65+x)
+  while i:
+   i,x=divmod(i-1,5);s=chr(85+x)+s
+  return s
+ seq=[];saved={}
+ def emit(t):
+  if t in saved:seq.append(number(saved[t]));return
+  for c in t.ch:emit(c)
+  seq.append(number(di[t.label]))
+  if t.ch and refs[t]>1:
+   saved[t]=len(di)+len(saved)+1;seq.append('Z')
+ emit(n)
+ return '( '+' '.join(labels)+' )\n      '+'\n      '.join(textwrap.wrap(''.join(seq),70))
+def helper(label,n,hyps,comment):
+ tokens=prove_and_emit(label,n,hyps)
+ order=[h.label for h in fs[label].hypotheses]
+ allhelpers.append('  ${\n'+''.join('    '+l+' $e '+' '.join(hs[l].formula)+' $.\n' for l in hyps)+
+   '    $( '+comment+' $)\n    '+label+' $p '+' '.join(n.form)+' $=\n      '+compress(n,order)+' $.\n  $}\n')
+def abstract_vars(label,letters):
+ ccbase.clear();hh=[]
+ args=[lookup(s) for s in letters]
+ for a in args:
+  lab=label+'.'+a.val[0].lower();hh.append(lab);ccbase[a]=hyp(lab,'$e',member(a,'CC'))
+ return args,hh
+def triple(f):return plus(plus(f[0],f[1]),f[2])
+def dot(a,b):return triple([mul(x,y) for x,y in zip(a,b)])
+def rot(a,i=1):return a[i:]+a[:i]
+def cross(a,b):
+ return [sub(mul(a[(i+1)%3],b[(i+2)%3]),mul(a[(i+2)%3],b[(i+1)%3])) for i in range(3)]
+def lift3(ps):
+ return lift('+',lift('+',ps[0],ps[1]),ps[2])
+def rot3sum(xs,i):
+ a,b,c=xs
+ if i==1:
+  return trans(ar('addassi',a,b,c),ar('addcomi',a,plus(b,c)))
+ if i==2:
+  return sym(rot3sum(rot(xs,2),1))
+ raise ValueError
+def cycprod(x,y,z):
+ # (xy)z = (yz)x
+ return trans(ar('mulassi',x,y,z),ar('mulcomi',x,mul(y,z)))
+def ternary_diff(p,q):
+ # (p1-q1)+(p2-q2)+(p3-q3) = sum(p)-sum(q)
+ r=sym(ar('addsub4i',p[0],p[1],q[0],q[1]))
+ return trans(lift('+',r,b=sub(p[2],q[2])),sym(ar('addsub4i',plus(p[0],p[1]),p[2],plus(q[0],q[1]),q[2])))
+def expand_cross_dot(a,b,c):
+ positives=[];negatives=[];proofs=[]
+ for i in range(3):
+  j,k=(i+1)%3,(i+2)%3
+  ac,bd=mul(a[j],b[k]),mul(a[k],b[j])
+  positives.append(mul(ac,c[i]));negatives.append(mul(bd,c[i]))
+  proofs.append(ar('subdiri',ac,bd,c[i]))
+ return trans(lift3(proofs),ternary_diff(positives,negatives))
+cycname='cof3dotcyc'
+letters='ABCDEFGHI'
+args,hyps=abstract_vars(cycname,letters)
+a,b,c=args[:3],args[3:6],args[6:]
+def perm_products(positive):
+ ps=[]
+ for i in range(3):
+  j,k=(i+1)%3,(i+2)%3
+  if not positive:j,k=k,j
+  ps.append(cycprod(a[j],b[k],c[i]))
+ return trans(lift3(ps),rot3sum([sides(p)[1] for p in ps],2 if positive else 1))
+cycp=trans(expand_cross_dot(a,b,c),lift('-',perm_products(True),perm_products(False)),sym(expand_cross_dot(b,c,a)))
+helper(cycname,cycp,hyps,'Cyclic invariance of the scalar product of the coordinate cross product of two triples with a third triple of complex numbers.')
+def usecyc(a,b,c):
+ return ar(cycname,*(a+b+c))
+bacname='cof3bac1'
+args,hyps=abstract_vars(bacname,'ABCDEFGHI')
+x,y,z,a,b,c,d,e,f=args
+# The first component of v cross (a cross b).
+def from_middle(t,j,k):
+ # t*(j*k) = (t*k)*j
+ return trans(sym(ar('mulassi',t,j,k)),ar('mul32i',t,j,k))
+def from_last(t,j,k):
+ return sym(ar('mulassi',t,j,k))
+# Distribute each difference, then collect the positive and negative terms.
+ld1=ar('subdii',y,mul(a,e),mul(b,d))
+ld2=ar('subdii',z,mul(c,d),mul(a,f))
+g1=from_middle(y,a,e);g2=from_last(y,b,d);g3=from_last(z,c,d);g4=from_middle(z,a,f)
+A,B,Cc,Dd=[sides(p)[1] for p in [g1,g2,g3,g4]]
+to_four=trans(lift('-',ld1,ld2),lift('-',lift('-',g1,g2),lift('-',g3,g4)),ar_ded('subadd4d',A,B,Cc,Dd))
+# Normalize each dot product times its external factor and cancel its common first term.
+def expand_last(t,vec,factor):
+ l,m,r=[mul(v,w) for v,w in zip(t,vec)]
+ return trans(lift('x.',ar('addassi',l,m,r),b=factor),ar('adddiri',l,plus(m,r),factor),lift('+',q=ar('adddiri',m,r,factor),a=mul(l,factor)))
+p=expand_last([x,y,z],[d,e,f],a)
+q=expand_last([x,y,z],[a,b,c],d)
+p=trans(p,lift('+',ar('mul32i',x,d,a),b=plus(A,Dd)))
+common=mul(mul(x,a),d)
+cancel=ar_ded('pnpcand',common,plus(A,Dd),plus(B,Cc))
+reverse=trans(lift('-',p,q),cancel)
+bac=trans(to_four,sym(reverse))
+helper(bacname,bac,hyps,'First coordinate of the vector triple product identity over the complex numbers. Cyclic permutation gives the other two coordinates.')
+print('two helpers built',flush=True)
+ccbase.clear()
+origargs=[lookup(c) for c in 'KLMNOPQRS']
+A,B,C=origargs[:3],origargs[3:6],origargs[6:]
+U,V,W=cross(B,C),cross(C,A),cross(A,B)
+original=hyp0=[node('cramertripp.'+str(i)) for i in range(1,13)]
+for a,h in zip(origargs,original[:9]):
+ ccbase[a]=rule('recni',[a],h)
+zero=node('cc0')
+def orth(a,b):
+ # (axb).b = (bxb).a = 0.
+ first=usecyc(a,b,b);ps=[]
+ for i in range(3):
+  p,q=b[(i+1)%3],b[(i+2)%3]
+  pq,qp=mul(p,q),mul(q,p)
+  diff=trans(lift('-',q=ar('mulcomi',q,p),a=pq),ar('subidi',pq))
+  ps.append(trans(lift('x.',diff,b=a[i]),ar('mul02i',a[i])))
+ return trans(first,lift3(ps),lift('+',ar('addridi',zero),b=zero),ar('addridi',zero))
+D=dot(W,C)
+contraction=usecyc(C,A,B)
+perpendicular=orth(C,A)
+def cofactor_minor(i):
+ v,a,b=rot(V,i),rot(A,i),rot(B,i)
+ proof=ar(bacname,*(v+a+b))
+ toD,to0=contraction,perpendicular
+ if i:
+  r1=rot3sum([mul(x,y) for x,y in zip(V,B)],i)
+  r2=rot3sum([mul(x,y) for x,y in zip(V,A)],i)
+  toD=trans(sym(r1),toD);to0=trans(sym(r2),to0)
+ clean=trans(lift('x.',to0,b=b[0]),ar('mul02i',b[0]))
+ return trans(proof,lift('-',lift('x.',toD,b=a[0]),clean),ar('subid1i',mul(D,a[0])))
+def determinant_term(i):
+ j,k=(i+1)%3,(i+2)%3;ui=U[i]
+ p=ar('mulassi',ui,V[j],W[k]);q=ar('mulassi',ui,V[k],W[j])
+ return trans(lift('-',p,q),sym(ar('subdii',ui,mul(V[j],W[k]),mul(V[k],W[j]))),
+    lift('x.',q=cofactor_minor(i),a=ui),ar('mul12i',ui,D,A[i]))
+ps=[determinant_term(i) for i in range(3)]
+terms=[mul(x,y) for x,y in zip(U,A)]
+factor1=lift('+',sym(ar('adddii',D,terms[0],terms[1])),b=mul(D,terms[2]))
+factor2=sym(ar('adddii',D,plus(terms[0],terms[1]),terms[2]))
+square=trans(lift3(ps),factor1,factor2,lift('x.',q=sym(usecyc(A,B,C)),a=D))
+print('adjugate determinant factored',flush=True)
+rows=U+V+W
+real=[orig[member(a,'RR')] for a in rows]
+# Apply the transformation theorem directly with the bound variable in the goal.
+X,Y,Z=[lookup(c) for c in 'XYZ']
+s=dict(zip(letters,rows))
+t=rule('pascalbrlem10',dict(s,k=node('vj'),X=X,Y=Y,Z=Z),*original[9:],*real)
+# The two evaluations of precisely the same matrix turn Sarrus form into expansion along row one.
+de=[ded(h) for h in real]
+ij=dict(s,i=node('vj'),j=node('vk'))
+p9=rule('pascalbrlem9',ij,*de)
+md=rule('pascalbrmdet',ij,*de)
+vs1,vs2=node('vj'),node('vk')
+intv=op(node('c1'),'...',node('c3'))
+def case(v,tr):
+ vc=node('cv',v)
+ return node('cif',node('wceq',vc,node('c1')),tr[0],node('cif',node('wceq',vc,node('c2')),tr[1],tr[2]))
+mat=node('cmpo',vs1,vs2,intv,intv,case(vs1,[case(vs2,r) for r in [U,V,W]]))
+det=node('cfv',mat,op(intv,'maDet',node('crefld')))
+to_group=rule('eqtr3i',[det,sides(p9)[1],sides(md)[1]],p9,md)
+assert sides(to_group)[1].form==sides(square)[0].form
+coefficient=trans(to_group,square)
+tripp=op(Y,'( tripp ` X )',Z)
+mulr=lookup('( .r ` RRfld )')
+relabel=rule('oveqi',[mulr,node('cmul'),sides(p9)[1],tripp],sym(node('remulr')))
+answer=trans(t,relabel,lift('x.',coefficient,b=tripp))
+assert answer.form==env.conclusion
+target_h={l:h for l,h in hs.items() if h.kind=='$f' or l.startswith('cramertripp.')}
+target_env=replace(env,hypotheses=target_h)
+ss=ProofSession(target_env);at=ss.start_attempt(reuse_prefix=False)
+r=at.replace_steps(0,len(norm),(Hole('covariance',0,env.conclusion),),revision=0)
+r=at.fill_hole(0,flat(answer),revision=r)
+result=at.check();assert result.status=='accepted_locally',result
+at.commit(revision=r)
+mf=Contract.from_active(tuple(target_h.values()),env.conclusion,env.variables,env.disjoint)
+print('main',result,'normal steps',len(ss.proof_tokens),flush=True)
+Path('candidate.proof').write_text(compress(answer,[h.label for h in mf.hypotheses])+'\n')
+Path('helpers.mm').write_text('\n'.join(allhelpers))
