@@ -44,3 +44,5 @@ jq -S 'del(.sessions[].rounds)' /tmp/placement-repeat.json | diff - /tmp/placeme
 ```
 
 The archived evidence contains the common non-timing fields, including each submitted range, every verdict and the tool digests. The timing file holds one JSON object per cohort, scenario and permutation. The values in each `patch_check_ns` array follow submission order. Independent builds and machines can have different executable digests and host metadata.
+
+A follow-up checked the labels covered by wide submissions before discarding a saved stack. It recovered both late checkpoints on the historical repair and measured the cost of an unsuccessful comparison on a separate synthetic candidate. [Exact-prefix invalidation](prefix-invalidation.md)
