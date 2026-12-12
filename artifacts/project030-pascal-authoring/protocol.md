@@ -34,9 +34,9 @@ block. The common checker inserts them into the pinned source, runs both
 independent native verifiers over the entire resulting database, and counts
 the displayed steps in the target and any new helpers. The first submission
 with both verifiers passing and fewer than 1,769 total steps qualifies;
-the author then writes a short review. No public assertion, axiom or definition
-may change. Dependency and scope inspection is part of the coordinator's final
+the author then writes a short review. Every existing public assertion, axiom and definition retains its frame. Dependency and scope inspection is part of the coordinator's final
 review. The generated databases stay outside the repository.
+[Common assignment](assignment.txt) · [Original timed checker, including the run-host paths](submission-judge.py.txt)
 
 ## Measurements
 
