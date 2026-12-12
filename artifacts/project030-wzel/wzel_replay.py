@@ -157,8 +157,12 @@ def trial(
     image: tuple[int, str],
     mode: str,
     count_copies: bool,
-) -> tuple[list[dict[str, int | None]], list[int]]:
+    measure_compare: bool = False,
+) -> tuple[list[dict[str, int | None]], list[int], list[int]]:
     session = ProofSession(env)
+    placement = mode.removesuffix("_exact")
+    options = {"compare_edited_prefix": True} if mode.endswith("_exact") else {}
+    timings = adapter.ReplayTimings() if measure_compare else None
     with adapter.shared_replay(
         extension,
         {TARGET: image},
@@ -168,18 +172,24 @@ def trial(
         trim_restored_prefix=True,
         segmented_payload="adaptive",
         edited_prefix_words=0 if mode == "off" else BUDGET,
-        edited_prefix_placement="last" if mode == "off" else mode,
+        edited_prefix_placement="last" if mode == "off" else placement,
+        timings=timings,
+        **options,
     ):
         attempt = session.start_attempt(reuse_suffix=True)
         if attempt.check().status != "accepted_locally":
             raise ValueError("verified seed rejected")
         elapsed = []
+        phase = []
         rows = []
         for revision, edit in enumerate(edits):
+            before_compare = timings.prefix_compare_ns if timings is not None else 0
             begin = perf_counter_ns()
             attempt.replace_steps(*edit, revision=revision)
             result = attempt.check()
             elapsed.append(perf_counter_ns() - begin)
+            if timings is not None:
+                phase.append(timings.prefix_compare_ns - before_compare)
             if verdict(result) != references[revision]:
                 raise ValueError(f"{mode}: diagnostic differs at revision {revision + 1}")
             cache = getattr(attempt, "edited_prefix", None)
@@ -200,7 +210,7 @@ def trial(
         attempt.commit(revision=len(edits))
         if session.proof_tokens != fixed:
             raise ValueError("committed proof differs from upstream repair")
-    return rows, elapsed
+    return rows, elapsed, phase
 
 
 def compare(
@@ -212,11 +222,12 @@ def compare(
     adapter: ModuleType,
     extension: Path,
     reverse: bool,
-    rolling: bool,
+    experiment: str,
     success_only: bool = False,
+    intermediate: Proof = (),
 ) -> dict[str, Any]:
     references = []
-    for proof in (failed, fixed):
+    for proof in (failed, intermediate, fixed) if intermediate else (failed, fixed):
         cold = ProofSession(env).start_attempt(reuse_prefix=False)
         cold.replace_steps(0, len(env.proof), proof, revision=0)
         references.append(verdict(cold.check()))
@@ -227,34 +238,68 @@ def compare(
         or references[0]["status"] != "rejected"
         or diag["code"] != "essential_mismatch"
         or diag["rule"] != "ax-mp"
-        or references[1]["status"] != "accepted_locally"
+        or references[-1]["status"] != "accepted_locally"
+        or (intermediate and references[1]["status"] != "rejected")
     ):
         raise ValueError("unexpected reference verdicts")
 
     work: dict[str, list[dict[str, int | None]]] = {}
     edits = [(0, len(env.proof), failed), (start, end, fixed[start:end])]
+    if intermediate:
+        edits.insert(1, (0, len(failed), intermediate))
     if success_only:
         edits = [(0, len(env.proof), fixed)]
         references = references[1:]
     with adapter.checkpoint_image(ProofSession(env)) as image:
-        modes = (
-            ("off", "middle", "three_quarters", "rolling") if rolling else ("off", "last", "middle")
-        )
+        modes = {
+            "original": ("off", "last", "middle"),
+            "placement": ("off", "middle", "three_quarters", "rolling"),
+            "invalidation": ("three_quarters", "three_quarters_exact", "rolling", "rolling_exact"),
+        }[experiment]
         orders = list(permutations(modes))
         rounds = []
         # Discard one complete warm-up block, then counterbalance the arm positions.
         for block, order in enumerate([modes] + (orders[::-1] if reverse else orders)):
             samples = {}
             for mode in order:
-                rows, elapsed = trial(
-                    env, fixed, edits, references, adapter, extension, image, mode, rolling
+                rows, elapsed, _ = trial(
+                    env,
+                    fixed,
+                    edits,
+                    references,
+                    adapter,
+                    extension,
+                    image,
+                    mode,
+                    experiment != "original",
                 )
                 if mode in work and work[mode] != rows:
                     raise ValueError("work changed between trials")
                 work[mode] = rows
                 samples[mode] = elapsed
             if block:
-                rounds.append({"order": order, "patch_check_ns": samples})
+                record: dict[str, Any] = {"order": order, "patch_check_ns": samples}
+                if experiment == "invalidation":
+                    phases = {}
+                    for mode in order:
+                        if mode.endswith("_exact"):
+                            rows, _, phase = trial(
+                                env,
+                                fixed,
+                                edits,
+                                references,
+                                adapter,
+                                extension,
+                                image,
+                                mode,
+                                True,
+                                measure_compare=True,
+                            )
+                            if rows != work[mode]:
+                                raise ValueError("instrumented work differs from normal trial")
+                            phases[mode] = phase
+                    record["prefix_compare_ns"] = phases
+                rounds.append(record)
     return {
         "seed_labels": len(env.proof),
         "image_sha256": image[1],
@@ -263,7 +308,7 @@ def compare(
         "verdicts": references,
         **(
             {"submitted_ranges": [(begin, stop, len(labels)) for begin, stop, labels in edits]}
-            if rolling
+            if experiment != "original"
             else {}
         ),
         "work": work,
@@ -336,20 +381,35 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
     # The full short database retains every previously verified direct rule at its original position.
     fresh = replace(fresh, imports=MappingProxyType(dict(known.imports) | dict(fresh.imports)))
     # The wide repair submits an identical result with more unchanged labels in the patch.
-    scenarios = [("short", fresh, start, False), ("known_repair", known, start, False)]
-    if args.rolling:
+    scenarios = [("short", fresh, start, end, False), ("known_repair", known, start, end, False)]
+    if args.experiment != "original":
         wide_start = len(failed) * 5 // 8
         if wide_start >= start:
             raise ValueError("wide repair must preserve the historical splice")
         scenarios.extend(
-            [("short_wide", fresh, wide_start, False), ("short_success", fresh, 0, True)]
+            [("short_wide", fresh, wide_start, end, False), ("short_success", fresh, 0, end, True)]
+        )
+    miss: Proof = ()
+    if args.experiment == "invalidation":
+        # Deliberately change one more visible rule before both saved stacks.
+        if fixed[820] != "cA":
+            raise ValueError("unexpected negative-control label")
+        miss = fixed[:820] + ("wcel",) + fixed[821:]
+        verification["synthetic_miss_with_seed_alias"] = dual(
+            root / "alias-miss.mm", emit(base, miss, fixed), knife, TARGET
+        )
+        scenarios.extend(
+            [
+                ("short_full", fresh, 0, len(failed), False),
+                ("short_full_miss", fresh, 0, len(failed), False),
+            ]
         )
     return {
-        "schema": (
-            "proof-lab.wzel-rolling-checkpoint.v1"
-            if args.rolling
-            else "proof-lab.historical-wzel-repair.v1"
-        ),
+        "schema": {
+            "original": "proof-lab.historical-wzel-repair.v1",
+            "placement": "proof-lab.wzel-rolling-checkpoint.v1",
+            "invalidation": "proof-lab.wzel-prefix-invalidation.v1",
+        }[args.experiment],
         "upstream": {key: row[2] for key, row in sources.items()},
         "patch": {
             "start": start,
@@ -385,14 +445,15 @@ def run(args: argparse.Namespace, root: Path) -> dict[str, Any]:
                 failed,
                 fixed,
                 boundary,
-                end,
+                stop,
                 adapter,
                 extension,
                 args.reverse,
-                args.rolling,
+                args.experiment,
                 success_only,
+                miss if name == "short_full_miss" else (),
             )
-            for name, seed, boundary, success_only in scenarios
+            for name, seed, boundary, stop, success_only in scenarios
         },
     }
 
@@ -401,10 +462,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("repo", "metamath", "knife", "adapter", "extension"):
         parser.add_argument(field, type=Path)
-    parser.add_argument(
+    parser.set_defaults(experiment="original")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--rolling",
-        action="store_true",
+        action="store_const",
+        dest="experiment",
+        const="placement",
         help="compare single and rolling checkpoints on narrow repairs, wide repairs and successful submissions",
+    )
+    group.add_argument(
+        "--compare-prefix",
+        action="store_const",
+        dest="experiment",
+        const="invalidation",
+        help="compare submitted-range and exact-prefix checkpoint invalidation",
     )
     parser.add_argument("--reverse", action="store_true", help="reverse the order of timing blocks")
     with TemporaryDirectory() as temp:
