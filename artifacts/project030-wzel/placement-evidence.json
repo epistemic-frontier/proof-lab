@@ -1,0 +1,746 @@
+{
+  "checkpoint_budget_words": 16384,
+  "direct_rules": 58,
+  "direct_rules_with_dv": 6,
+  "environment_hash": "e77feeabd0700a16a971eadcc4bbe10011fccad371034ea97036ce3643c8cdf4",
+  "machine": {
+    "affinity": [
+      1
+    ],
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]"
+  },
+  "patch": {
+    "after": [
+      "cvv",
+      "cR"
+    ],
+    "before": [
+      "cR",
+      "cvv"
+    ],
+    "common_suffix": 249,
+    "start": 876,
+    "stop": 878
+  },
+  "schema": "proof-lab.wzel-rolling-checkpoint.v1",
+  "sessions": {
+    "known_repair": {
+      "contract_digest": "3da24aa1a1aa8bca935fb044b65b524b5d2e15e1e5dda1e811ee25a78052be32",
+      "image_sha256": "293cb78156dccbcc27bfe1b5cefb69cfdd9790d251c433ad13e1d6cdd95a017e",
+      "seed_labels": 1127,
+      "statement_hash": "fe4acafcad2cc785aabeeeeb7a42a80febbc96dbf0c82569e07606bb854eb7df",
+      "submitted_ranges": [
+        [
+          0,
+          1127,
+          1127
+        ],
+        [
+          876,
+          878,
+          2
+        ]
+      ],
+      "verdicts": [
+        {
+          "diagnostic": {
+            "actual": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "R",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "_V",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "_V",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "code": "essential_mismatch",
+            "expected": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "_V",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "R",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "R",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "offset": 883,
+            "rule": "ax-mp"
+          },
+          "status": "rejected"
+        },
+        {
+          "diagnostic": null,
+          "status": "accepted_locally"
+        }
+      ],
+      "work": {
+        "middle": [
+          {
+            "allocated_words": 0,
+            "checked": 52,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 832,
+            "saves": 0
+          },
+          {
+            "allocated_words": 0,
+            "checked": 0,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 1127,
+            "saves": 0
+          }
+        ],
+        "off": [
+          {
+            "allocated_words": 0,
+            "checked": 52,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 832,
+            "saves": 0
+          },
+          {
+            "allocated_words": 0,
+            "checked": 0,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 1127,
+            "saves": 0
+          }
+        ],
+        "rolling": [
+          {
+            "allocated_words": 0,
+            "checked": 52,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 832,
+            "saves": 0
+          },
+          {
+            "allocated_words": 0,
+            "checked": 0,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 1127,
+            "saves": 0
+          }
+        ],
+        "three_quarters": [
+          {
+            "allocated_words": 758,
+            "checked": 52,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 0,
+            "reused": 832,
+            "saves": 1
+          },
+          {
+            "allocated_words": 758,
+            "checked": 0,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 0,
+            "reused": 1127,
+            "saves": 1
+          }
+        ]
+      }
+    },
+    "short": {
+      "contract_digest": "3da24aa1a1aa8bca935fb044b65b524b5d2e15e1e5dda1e811ee25a78052be32",
+      "image_sha256": "ed816188597fa0e66f1e19592edc7d22dd95a28f38c86bbf3cc44cbd2dcd9a47",
+      "seed_labels": 3,
+      "statement_hash": "fe4acafcad2cc785aabeeeeb7a42a80febbc96dbf0c82569e07606bb854eb7df",
+      "submitted_ranges": [
+        [
+          0,
+          3,
+          1127
+        ],
+        [
+          876,
+          878,
+          2
+        ]
+      ],
+      "verdicts": [
+        {
+          "diagnostic": {
+            "actual": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "R",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "_V",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "_V",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "code": "essential_mismatch",
+            "expected": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "_V",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "R",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "R",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "offset": 883,
+            "rule": "ax-mp"
+          },
+          "status": "rejected"
+        },
+        {
+          "diagnostic": null,
+          "status": "accepted_locally"
+        }
+      ],
+      "work": {
+        "middle": [
+          {
+            "allocated_words": 593,
+            "checked": 884,
+            "checkpoint_position": 563,
+            "copied_words": 593,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          },
+          {
+            "allocated_words": 593,
+            "checked": 564,
+            "checkpoint_position": 563,
+            "copied_words": 593,
+            "restores": 1,
+            "reused": 563,
+            "saves": 1
+          }
+        ],
+        "off": [
+          {
+            "allocated_words": 0,
+            "checked": 884,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 0,
+            "saves": 0
+          },
+          {
+            "allocated_words": 0,
+            "checked": 1127,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 0,
+            "saves": 0
+          }
+        ],
+        "rolling": [
+          {
+            "allocated_words": 808,
+            "checked": 884,
+            "checkpoint_position": 832,
+            "copied_words": 5960,
+            "restores": 0,
+            "reused": 0,
+            "saves": 13
+          },
+          {
+            "allocated_words": 808,
+            "checked": 295,
+            "checkpoint_position": 832,
+            "copied_words": 5960,
+            "restores": 1,
+            "reused": 832,
+            "saves": 13
+          }
+        ],
+        "three_quarters": [
+          {
+            "allocated_words": 758,
+            "checked": 884,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          },
+          {
+            "allocated_words": 758,
+            "checked": 282,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 1,
+            "reused": 845,
+            "saves": 1
+          }
+        ]
+      }
+    },
+    "short_success": {
+      "contract_digest": "3da24aa1a1aa8bca935fb044b65b524b5d2e15e1e5dda1e811ee25a78052be32",
+      "image_sha256": "ed816188597fa0e66f1e19592edc7d22dd95a28f38c86bbf3cc44cbd2dcd9a47",
+      "seed_labels": 3,
+      "statement_hash": "fe4acafcad2cc785aabeeeeb7a42a80febbc96dbf0c82569e07606bb854eb7df",
+      "submitted_ranges": [
+        [
+          0,
+          3,
+          1127
+        ]
+      ],
+      "verdicts": [
+        {
+          "diagnostic": null,
+          "status": "accepted_locally"
+        }
+      ],
+      "work": {
+        "middle": [
+          {
+            "allocated_words": 593,
+            "checked": 1127,
+            "checkpoint_position": 563,
+            "copied_words": 593,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          }
+        ],
+        "off": [
+          {
+            "allocated_words": 0,
+            "checked": 1127,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 0,
+            "saves": 0
+          }
+        ],
+        "rolling": [
+          {
+            "allocated_words": 808,
+            "checked": 1127,
+            "checkpoint_position": 1088,
+            "copied_words": 8200,
+            "restores": 0,
+            "reused": 0,
+            "saves": 17
+          }
+        ],
+        "three_quarters": [
+          {
+            "allocated_words": 758,
+            "checked": 1127,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          }
+        ]
+      }
+    },
+    "short_wide": {
+      "contract_digest": "3da24aa1a1aa8bca935fb044b65b524b5d2e15e1e5dda1e811ee25a78052be32",
+      "image_sha256": "ed816188597fa0e66f1e19592edc7d22dd95a28f38c86bbf3cc44cbd2dcd9a47",
+      "seed_labels": 3,
+      "statement_hash": "fe4acafcad2cc785aabeeeeb7a42a80febbc96dbf0c82569e07606bb854eb7df",
+      "submitted_ranges": [
+        [
+          0,
+          3,
+          1127
+        ],
+        [
+          704,
+          878,
+          174
+        ]
+      ],
+      "verdicts": [
+        {
+          "diagnostic": {
+            "actual": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "R",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "_V",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "_V",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "code": "essential_mismatch",
+            "expected": [
+              "|-",
+              "(",
+              "x",
+              "e.",
+              "_V",
+              "->",
+              "(",
+              "y",
+              "e.",
+              "Pred",
+              "(",
+              "R",
+              ",",
+              "A",
+              ",",
+              "x",
+              ")",
+              "<->",
+              "(",
+              "y",
+              "e.",
+              "A",
+              "/\\",
+              "y",
+              "R",
+              "x",
+              ")",
+              ")",
+              ")"
+            ],
+            "offset": 883,
+            "rule": "ax-mp"
+          },
+          "status": "rejected"
+        },
+        {
+          "diagnostic": null,
+          "status": "accepted_locally"
+        }
+      ],
+      "work": {
+        "middle": [
+          {
+            "allocated_words": 593,
+            "checked": 884,
+            "checkpoint_position": 563,
+            "copied_words": 593,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          },
+          {
+            "allocated_words": 838,
+            "checked": 564,
+            "checkpoint_position": 791,
+            "copied_words": 1431,
+            "restores": 1,
+            "reused": 563,
+            "saves": 2
+          }
+        ],
+        "off": [
+          {
+            "allocated_words": 0,
+            "checked": 884,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 0,
+            "saves": 0
+          },
+          {
+            "allocated_words": 0,
+            "checked": 1127,
+            "checkpoint_position": null,
+            "copied_words": 0,
+            "restores": 0,
+            "reused": 0,
+            "saves": 0
+          }
+        ],
+        "rolling": [
+          {
+            "allocated_words": 808,
+            "checked": 884,
+            "checkpoint_position": 832,
+            "copied_words": 5960,
+            "restores": 0,
+            "reused": 0,
+            "saves": 13
+          },
+          {
+            "allocated_words": 808,
+            "checked": 1127,
+            "checkpoint_position": 832,
+            "copied_words": 7506,
+            "restores": 0,
+            "reused": 0,
+            "saves": 15
+          }
+        ],
+        "three_quarters": [
+          {
+            "allocated_words": 758,
+            "checked": 884,
+            "checkpoint_position": 845,
+            "copied_words": 758,
+            "restores": 0,
+            "reused": 0,
+            "saves": 1
+          },
+          {
+            "allocated_words": 758,
+            "checked": 1127,
+            "checkpoint_position": 834,
+            "copied_words": 1502,
+            "restores": 0,
+            "reused": 0,
+            "saves": 2
+          }
+        ]
+      }
+    }
+  },
+  "short_seed_proof": [
+    "cA",
+    "cR",
+    "wzel.replay-seed"
+  ],
+  "tools_sha256": {
+    "adapter": "0cda63ea9f87c502a9c43c5bcf83af5471dbb926c4aed5de06c389d1819e271d",
+    "extension": "9679603c2f992e6065204762b216d93ea1fc7f7b005e9e95eff418ab891525f1",
+    "knife": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a",
+    "metamath": "475a7ca3b9cc8b5c6e82d4a10f25e9a10b72adc0297391a12e54364e1b173397",
+    "mmverify": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+  },
+  "upstream": {
+    "base": {
+      "c_verify_target": "accepted",
+      "closure_sha256": "d84a2481669fda041394d27cd4e5c3cf2721090efc8f00e79548aa539fd1e8fa",
+      "commit": "24d12333dbe5a48c8c60a63d63e2ba007ee4d642",
+      "normal_labels": 1127,
+      "normal_sha256": "76bc62fbe837327b889a0e8cccbdbda4dc9b10d0b5abb571cb605c2ec7205038",
+      "set_mm_sha256": "1d951bcbff437106ddee2acfbfc0bae0f211bd5c054397dea87641bf16448377"
+    },
+    "failed": {
+      "c_verify_target": "The hypotheses of statement \"ax-mp\" at proof step 223 cannot be unified.",
+      "closure_sha256": "77fb0e36938436f81e3e210665de72704b4ef5a5f5da964561f1b64fb59e965c",
+      "commit": "db092f41a763d0f1122000cc998b19a04825980c",
+      "normal_labels": 1127,
+      "normal_sha256": "b3e2bd17330f5e0a24c882a4dfcdceb7e931b77727bb3175fc1fdf578f8d01bd",
+      "set_mm_sha256": "62b4292641a0d23b604aedf4ed4d85f5d730b500cdd143e7386c1737ceec60d0"
+    },
+    "repair": {
+      "c_verify_target": "accepted",
+      "closure_sha256": "da6e66a9f9b635b6e65bf415961b9da40d4fa0a43abe77d15ca40dece03f5705",
+      "commit": "80906944e4b04e2500f045e8476257b57d828fd2",
+      "normal_labels": 1127,
+      "normal_sha256": "76bc62fbe837327b889a0e8cccbdbda4dc9b10d0b5abb571cb605c2ec7205038",
+      "set_mm_sha256": "68dbfc4c51aaac4a34a269c3f78c28ec343752a834378078eaf530de1d18165d"
+    }
+  },
+  "verification": {
+    "base_compressed": {
+      "bytes": 216300,
+      "knife": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "mmverify": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "sha256": "d84a2481669fda041394d27cd4e5c3cf2721090efc8f00e79548aa539fd1e8fa"
+    },
+    "failure_with_seed_alias": {
+      "bytes": 223501,
+      "knife": {
+        "failed_target": "wzel",
+        "returncode": 1
+      },
+      "mmverify": {
+        "failed_target": "wzel",
+        "returncode": 1
+      },
+      "sha256": "8af40c7f14c5d13d1879d185a66177b26ae806091a9bb0b1246a433dcdbd5373"
+    },
+    "historical_failure_on_base": {
+      "bytes": 219451,
+      "knife": {
+        "failed_target": "wzel",
+        "returncode": 1
+      },
+      "mmverify": {
+        "failed_target": "wzel",
+        "returncode": 1
+      },
+      "sha256": "9e4c1365cbaaaf6b22fe3677b6a9e413e46a3dbe92aa026bd17ee93f6980e144"
+    },
+    "historical_repair_on_base": {
+      "bytes": 219451,
+      "knife": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "mmverify": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "sha256": "879f0dd69d5a1f22199aed687c45b5655d669056ee41b1fc5529ca413dc8de99"
+    },
+    "repair_commit_closure": {
+      "bytes": 216320,
+      "knife": {
+        "failed_target": "elpred",
+        "returncode": 1
+      },
+      "mmverify": {
+        "failed_target": "elpred",
+        "returncode": 1
+      },
+      "sha256": "da6e66a9f9b635b6e65bf415961b9da40d4fa0a43abe77d15ca40dece03f5705"
+    },
+    "repair_with_seed_alias": {
+      "bytes": 223501,
+      "knife": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "mmverify": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "sha256": "c27ea8095e02f013c10867c73ad4ed55e26e831be0fcc8906e5816d9c1a2236c"
+    },
+    "short_seed": {
+      "bytes": 219570,
+      "knife": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "mmverify": {
+        "failed_target": null,
+        "returncode": 0
+      },
+      "sha256": "a12d83c7b599c44acee632dc0b1fb98274402e0cae05d9034ba7536254d146d7"
+    }
+  }
+}

@@ -49,3 +49,5 @@ extension="$CARGO_TARGET_DIR/release/libskfd_rpn_experiment.so"
 taskset -c 1 "$PYO3_PYTHON" "$runner" "$SET_MM" "$METAMATH" "$KNIFE" "$adapter" "$extension" > /tmp/wzel-first.json
 taskset -c 1 "$PYO3_PYTHON" "$runner" "$SET_MM" "$METAMATH" "$KNIFE" "$adapter" "$extension" --reverse > /tmp/wzel-repeat.json
 ```
+
+A follow-up compared one later snapshot with rolling snapshots, using the same historical proof bytes, a wider submission and a first-pass success control. [Checkpoint placement and copying costs](checkpoint-placement.md)
