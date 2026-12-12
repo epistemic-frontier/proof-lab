@@ -36,6 +36,75 @@ admission paths. Wall times and executable hashes are host-specific.
 
 [Inputs, exact replies, measurements and verification records](../../../artifacts/task_06/project030-window) · [Pinned replay implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/e05cec07d6648426ef84eafe91591268d9ba7a8a/benchmarks/project030/task06_handoff.py)
 
+## Final proof review on Python 3.15
+
+The release candidate preserves two finite-table theorems about the three-person
+Dining Cryptographers protocol. Comparing the seed to the verified final bytes
+gives the following changes. Both statement hashes and both contract digests
+match the seed.
+
+| Public theorem | Claim verified by the original proof | Change to the final proof (zero-based RPN offset) |
+| --- | --- | --- |
+| `dc_parity_table` | Transcript parity identifies whether a cryptographer paid in all 32 payer/coin cases. | At 54782, `pm3.2i` → `pm3.2i0`. |
+| `dc_payer_bijection_table` | Moving the payer across a shared edge and flipping that coin preserves the public transcript in all 24 rows. | At 53526, `pm3.2i` → `pm3.2i0`. |
+
+In each theorem this is the only RPN token change. Each gains one direct
+helper, `pm3.2i0`. Both still use `pm3.2i` elsewhere. The two verifiers
+accepted the same 993,150 bytes. The cold rebuild and the archived suffix
+control match SHA-256
+`a9c0b63ceae6254cd8a9106617b955d3ff604bc6a5730c8b4f4cf0c6c4d36f65`.
+The final audit matched all 58 axiom frames and six public export frames in
+the control policies. The task ledger records the scope of the finite theorems
+and the separately evaluated computational claims.
+
+[Mathematical claims](../claims/claims.yaml) · [Final verifier and audit record](../../../artifacts/task_06/project030-window/wheel-python315.json)
+
+<details>
+<summary>Agent edit and failure diagnostics</summary>
+
+The two accepted replies occupy 371 and 380 bytes. The corresponding
+pretty-printed packets occupy 40,496 and 52,274 bytes, including their
+import contracts. For the first target, deleting the final rule returned
+`rejected` and `diagnostic.code=final_stack_size` at offset 54782. Sending
+the replacement to the same `check-stream` process returned `accepted_locally`
+after 63 checked steps and 54,720 reused steps. The one-shot `check` also
+rejected the deletion, with a nonzero exit and 14,801 bytes of text on stderr.
+The full expected/actual formulas account for most of the diagnostic.
+
+</details>
+
+<details>
+<summary>Reproduce the installed-wheel result and inspect provenance</summary>
+
+A fresh environment built the pinned seed above using the Lab lock on CPython
+3.12.13. A separate CPython 3.15.2 environment installed the candidate
+ProofScaffold wheel from commit `3f0c499ed868359a80795a9166843708b3c867ef`.
+The wheel used for this run had SHA-256
+`abd1ffab53df27258338a2842398209eb33e31b437228e8123ec735e4cf02083`.
+The two environments each passed `uv pip check`. The current Lab lock and
+`metamath-logic==0.0.6` both require `proof-scaffold==0.0.9`.
+
+For the worker provenance, join each packet's `proof_window` to the archived
+response's `replace_steps`. The assignment in `handoff.json` binds the packet
+and response digests. Its `verification_sha256` binds the verifier record.
+
+To replay from the checked-out suffix control, set `CONTROL` to its seed,
+task and policies, `REC` to the archived window evidence, and `RUN` to a
+fresh directory. Set `WHEEL` and `KNIFE` to absolute paths.
+
+```sh
+uv venv --python 3.15 "$RUN/env"
+uv pip install --python "$RUN/env/bin/python" "$WHEEL"
+uv pip check --python "$RUN/env/bin/python"
+"$RUN/env/bin/python" -I -m skfd.proof.agent_handoff integrate "$CONTROL/task.json" \
+  "$REC/responses/dc_parity_table.json" "$REC/responses/dc_payer_bijection_table.json" \
+  --knife "$KNIFE" --out "$RUN/final"
+```
+
+[Installed-wheel verification record](../../../artifacts/task_06/project030-window/wheel-python315.json) · [Worker responses and original receipt](../../../artifacts/task_06/project030-window) · [ProofScaffold wheel gate](https://github.com/epistemic-frontier/proof-scaffold/pull/97)
+
+</details>
+
 ## Middle edit control
 
 With the same seed and verifier versions, pass `--position middle` to the

@@ -4,6 +4,8 @@
 具体验证了什么；其中哪些结论已经进入 Metamath 内核，哪些仍然依赖 Python
 有限模型计算。
 
+要审阅 Project 030 的两处证明修改，可直接查看[最终陈述、引理变化和双验证回执](reports/project030-window.md#final-proof-review-on-python-315)。
+
 ## 1. 历史背景
 
 David Chaum 在 1988 年的论文《The Dining Cryptographers Problem: Unconditional Sender and
