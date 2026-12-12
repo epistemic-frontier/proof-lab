@@ -1,0 +1,2017 @@
+{
+  "machine": {
+    "affinity": [
+      1
+    ],
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]"
+  },
+  "schema": "proof-lab.prefix-corpus.v1",
+  "targets": {
+    "elpred": {
+      "cases": {
+        "full_submission": {
+          "contract_digest": "715f1976f8df191d2487cebabab8b9950d64e236a4d01137fae0aa2b6440786c",
+          "image_sha256": "fc8d3bee550d479f32914291e06364d73471301bf318dd794638e111367a1513",
+          "seed_labels": 6,
+          "statement_hash": "edcd9a1cf7bfe58cf1b11b76a8214f49e06119b297ea7db44be766b54dd2c3d2",
+          "submitted_ranges": [
+            [
+              0,
+              6,
+              230
+            ],
+            [
+              0,
+              230,
+              230
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": {
+                "actual": [
+                  "|-",
+                  "(",
+                  "X",
+                  "e.",
+                  "R",
+                  "->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "Pred",
+                  "(",
+                  "D",
+                  ",",
+                  "A",
+                  ",",
+                  "X",
+                  ")",
+                  "<->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "A",
+                  "/\\",
+                  "Y",
+                  "D",
+                  "X",
+                  ")",
+                  ")",
+                  ")"
+                ],
+                "code": "conclusion_mismatch",
+                "expected": [
+                  "|-",
+                  "(",
+                  "X",
+                  "e.",
+                  "D",
+                  "->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "Pred",
+                  "(",
+                  "R",
+                  ",",
+                  "A",
+                  ",",
+                  "X",
+                  ")",
+                  "<->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "A",
+                  "/\\",
+                  "Y",
+                  "R",
+                  "X",
+                  ")",
+                  ")",
+                  ")"
+                ],
+                "offset": 230,
+                "rule": "elpred"
+              },
+              "status": "rejected"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 583,
+                "restores": 0,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 1166,
+                "restores": 0,
+                "reused": 0,
+                "saves": 6
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 583,
+                "restores": 0,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 1166,
+                "restores": 0,
+                "reused": 0,
+                "saves": 6
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 253,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 506,
+                "restores": 0,
+                "reused": 0,
+                "saves": 2
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 253,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 506,
+                "restores": 0,
+                "reused": 0,
+                "saves": 2
+              }
+            ]
+          }
+        },
+        "minimal_span": {
+          "contract_digest": "715f1976f8df191d2487cebabab8b9950d64e236a4d01137fae0aa2b6440786c",
+          "image_sha256": "fc8d3bee550d479f32914291e06364d73471301bf318dd794638e111367a1513",
+          "seed_labels": 6,
+          "statement_hash": "edcd9a1cf7bfe58cf1b11b76a8214f49e06119b297ea7db44be766b54dd2c3d2",
+          "submitted_ranges": [
+            [
+              0,
+              6,
+              230
+            ],
+            [
+              1,
+              223,
+              222
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": {
+                "actual": [
+                  "|-",
+                  "(",
+                  "X",
+                  "e.",
+                  "R",
+                  "->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "Pred",
+                  "(",
+                  "D",
+                  ",",
+                  "A",
+                  ",",
+                  "X",
+                  ")",
+                  "<->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "A",
+                  "/\\",
+                  "Y",
+                  "D",
+                  "X",
+                  ")",
+                  ")",
+                  ")"
+                ],
+                "code": "conclusion_mismatch",
+                "expected": [
+                  "|-",
+                  "(",
+                  "X",
+                  "e.",
+                  "D",
+                  "->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "Pred",
+                  "(",
+                  "R",
+                  ",",
+                  "A",
+                  ",",
+                  "X",
+                  ")",
+                  "<->",
+                  "(",
+                  "Y",
+                  "e.",
+                  "A",
+                  "/\\",
+                  "Y",
+                  "R",
+                  "X",
+                  ")",
+                  ")",
+                  ")"
+                ],
+                "offset": 230,
+                "rule": "elpred"
+              },
+              "status": "rejected"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 583,
+                "restores": 0,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 309,
+                "checked": 230,
+                "checkpoint_position": 193,
+                "copied_words": 1167,
+                "restores": 0,
+                "reused": 0,
+                "saves": 6
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 306,
+                "checked": 230,
+                "checkpoint_position": 192,
+                "copied_words": 583,
+                "restores": 0,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 309,
+                "checked": 230,
+                "checkpoint_position": 193,
+                "copied_words": 1167,
+                "restores": 0,
+                "reused": 0,
+                "saves": 6
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 253,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 167,
+                "copied_words": 494,
+                "restores": 0,
+                "reused": 0,
+                "saves": 2
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 172,
+                "copied_words": 253,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 253,
+                "checked": 230,
+                "checkpoint_position": 167,
+                "copied_words": 494,
+                "restores": 0,
+                "reused": 0,
+                "saves": 2
+              }
+            ]
+          }
+        }
+      },
+      "changed_offsets": [
+        1,
+        8,
+        17,
+        22,
+        31,
+        35,
+        45,
+        53,
+        63,
+        71,
+        78,
+        87,
+        93,
+        101,
+        109,
+        120,
+        125,
+        131,
+        135,
+        140,
+        147,
+        155,
+        161,
+        168,
+        177,
+        182,
+        184,
+        188,
+        194,
+        199,
+        203,
+        211,
+        215,
+        220,
+        222
+      ],
+      "receipts": {
+        "normal_repair": {
+          "bytes": 165334,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "2fe05eb0a93bd22f7194bf555fb5a51d8369941b2ee45d3e44b3f38a32f82cf0"
+        },
+        "short_failure": {
+          "bytes": 166311,
+          "knife": {
+            "failed_target": "elpred",
+            "returncode": 1
+          },
+          "mmverify": {
+            "failed_target": "elpred",
+            "returncode": 1
+          },
+          "sha256": "59f79db064f4714d7be74fad97572ec4f3ac0a8ee1b288d300d72202896ff6f3"
+        },
+        "short_repair": {
+          "bytes": 166311,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "739a37211552757ae5a6ce8ce17930e0243ea0b61f249a9b5c8eb74600f787f4"
+        },
+        "short_seed": {
+          "bytes": 165465,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "d4b9a933dca7858e4d904fd05a22d86f5f578f4f296659073880920ca58d5928"
+        },
+        "upstream_failure": {
+          "bytes": 164767,
+          "knife": {
+            "failed_target": "elpred",
+            "returncode": 1
+          },
+          "mmverify": {
+            "failed_target": "elpred",
+            "returncode": 1
+          },
+          "sha256": "f08beccd05e9cc32546994bd134bc31e5ebaa99afa592e7ac6391dfb52acb5ab"
+        },
+        "upstream_repair": {
+          "bytes": 164767,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "18a627c275e59ea0e315b99629369745bca1f5a3bf4cc61a90ef04c308ffe969"
+        }
+      },
+      "sources": [
+        {
+          "c_verify_target": "The result of the proof (step 109) does not match the statement being proved.",
+          "closure_sha256": "f08beccd05e9cc32546994bd134bc31e5ebaa99afa592e7ac6391dfb52acb5ab",
+          "commit": "8183e72a970ddf9317be49122d86c45ff80b2b5d",
+          "normal_labels": 230,
+          "normal_sha256": "c9b31bd5f2f63f838c6ee6467e175d1f7ff7ee697a24fcbf56049f6040dfe810",
+          "set_mm_sha256": "2c3b6a680ebd4c1f966e4ee84453fe4b93b7a02697c6e33485acc5d8e80f5a65"
+        },
+        {
+          "c_verify_target": "accepted",
+          "closure_sha256": "18a627c275e59ea0e315b99629369745bca1f5a3bf4cc61a90ef04c308ffe969",
+          "commit": "24d12333dbe5a48c8c60a63d63e2ba007ee4d642",
+          "normal_labels": 230,
+          "normal_sha256": "22ee9e824c6ea6222acdfdc46e2d052b6ea051396793fb6953ca44f016234d6e",
+          "set_mm_sha256": "1d951bcbff437106ddee2acfbfc0bae0f211bd5c054397dea87641bf16448377"
+        }
+      ]
+    },
+    "mercolem6": {
+      "candidate_receipts": [
+        {
+          "bytes": 985956,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044"
+        }
+      ],
+      "cases": {
+        "recorded": {
+          "contract_digest": "dcb0783fd4fb7b024811bcfaabefe04780ad8c6a21e62a70dd8f12af29a9383f",
+          "image_sha256": "87a7b22399d3fb2beb785b2cb524c074c2f46b08c4cc7cbe3be4ff57b5607ccf",
+          "seed_labels": 2097,
+          "statement_hash": "5b80b1c1260ccdfbe3f6a8630c85816d64485d8be1fcbb3c1e9d0a54981baf2e",
+          "submitted_ranges": [
+            [
+              0,
+              2097,
+              96
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 155,
+                "checked": 96,
+                "checkpoint_position": 64,
+                "copied_words": 155,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 155,
+                "checked": 96,
+                "checkpoint_position": 64,
+                "copied_words": 155,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 183,
+                "checked": 96,
+                "checkpoint_position": 72,
+                "copied_words": 183,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 183,
+                "checked": 96,
+                "checkpoint_position": 72,
+                "copied_words": 183,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              }
+            ]
+          }
+        }
+      },
+      "release_receipt": {
+        "artifact_bytes": 985956,
+        "artifact_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+          "export_frames": 8,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+        "committed_edits_sha256": "6c1a939e219f1f1e53a4bc184fadd98fa0cb4ca581b4cf9dd94303af3a17f641",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "seed_receipt": {
+        "artifact_bytes": 996874,
+        "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+          "export_frames": 8,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "trace": "merco-author.jsonl",
+      "trace_sha256": "db66d48081f3fdb9d94edf401e92e69b247eec3945b4d20166740d2ba8e268b9"
+    },
+    "minimp-syllsimp": {
+      "candidate_receipts": [
+        {
+          "bytes": 993194,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "3f1c60238818beb88a5dc8e92613eb3073263f8af207eed5eb895be833f75574"
+        },
+        {
+          "bytes": 993380,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "ee6ad16528fdb3d87645cd2f34bdeb5b4790404ee07ffc3864a8af664428eee5"
+        },
+        {
+          "bytes": 993811,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "00ee8098a02262378c57b0dc2ece42e7c8fe0bba654617bd4cadcb211249d212"
+        },
+        {
+          "bytes": 994221,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "d83b99053d093b68435f47c9d19e5245453224b7dbaaac7f31b53a01d6c22754"
+        },
+        {
+          "bytes": 994611,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "13732560bc692e472529e129e274d2492db37c4506f0eeabc428a1301f4f1e09"
+        },
+        {
+          "bytes": 995610,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "97f2df96d15ad45c6342c780f004604f4d651c30101904e0337f2d708f6aa0fd"
+        },
+        {
+          "bytes": 996427,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd"
+        }
+      ],
+      "cases": {
+        "full_submission": {
+          "contract_digest": "01efd8d0db8e19ace0fae329800de45be55eae821e602061f3be856b6d5418d3",
+          "image_sha256": "e71fb19035319c42e6ca53d3a411de58c0c7f2dd80d89c22756f5f6b75858389",
+          "seed_labels": 5117,
+          "statement_hash": "812453a4ad91f9ac4c799658ce9861cc1c5036965daba3bc602160efe38437be",
+          "submitted_ranges": [
+            [
+              0,
+              5117,
+              5129
+            ],
+            [
+              0,
+              5129,
+              5181
+            ],
+            [
+              0,
+              5181,
+              5303
+            ],
+            [
+              0,
+              5303,
+              5419
+            ],
+            [
+              0,
+              5419,
+              5529
+            ],
+            [
+              0,
+              5529,
+              5813
+            ],
+            [
+              0,
+              5813,
+              6045
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 4372,
+                "checked": 5129,
+                "checkpoint_position": 5120,
+                "copied_words": 157893,
+                "restores": 0,
+                "reused": 0,
+                "saves": 80
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5181,
+                "checkpoint_position": 5120,
+                "copied_words": 312615,
+                "restores": 0,
+                "reused": 0,
+                "saves": 160
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5303,
+                "checkpoint_position": 5248,
+                "copied_words": 464929,
+                "restores": 0,
+                "reused": 0,
+                "saves": 242
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5419,
+                "checkpoint_position": 5376,
+                "copied_words": 616765,
+                "restores": 0,
+                "reused": 0,
+                "saves": 326
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5529,
+                "checkpoint_position": 5504,
+                "copied_words": 771416,
+                "restores": 0,
+                "reused": 0,
+                "saves": 412
+              },
+              {
+                "allocated_words": 4708,
+                "checked": 5813,
+                "checkpoint_position": 5760,
+                "copied_words": 941904,
+                "restores": 0,
+                "reused": 0,
+                "saves": 502
+              },
+              {
+                "allocated_words": 4756,
+                "checked": 6045,
+                "checkpoint_position": 6016,
+                "copied_words": 1125324,
+                "restores": 0,
+                "reused": 0,
+                "saves": 596
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 4372,
+                "checked": 5129,
+                "checkpoint_position": 5120,
+                "copied_words": 157893,
+                "restores": 0,
+                "reused": 0,
+                "saves": 80
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5181,
+                "checkpoint_position": 5120,
+                "copied_words": 312615,
+                "restores": 0,
+                "reused": 0,
+                "saves": 160
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5303,
+                "checkpoint_position": 5248,
+                "copied_words": 464929,
+                "restores": 0,
+                "reused": 0,
+                "saves": 242
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5419,
+                "checkpoint_position": 5376,
+                "copied_words": 616765,
+                "restores": 0,
+                "reused": 0,
+                "saves": 326
+              },
+              {
+                "allocated_words": 4372,
+                "checked": 5529,
+                "checkpoint_position": 5504,
+                "copied_words": 771416,
+                "restores": 0,
+                "reused": 0,
+                "saves": 412
+              },
+              {
+                "allocated_words": 4708,
+                "checked": 5813,
+                "checkpoint_position": 5760,
+                "copied_words": 941904,
+                "restores": 0,
+                "reused": 0,
+                "saves": 502
+              },
+              {
+                "allocated_words": 4756,
+                "checked": 6045,
+                "checkpoint_position": 6016,
+                "copied_words": 1125324,
+                "restores": 0,
+                "reused": 0,
+                "saves": 596
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 2830,
+                "checked": 5129,
+                "checkpoint_position": 3846,
+                "copied_words": 2830,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5181,
+                "checkpoint_position": 3885,
+                "copied_words": 6094,
+                "restores": 0,
+                "reused": 0,
+                "saves": 2
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5303,
+                "checkpoint_position": 3977,
+                "copied_words": 9084,
+                "restores": 0,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5419,
+                "checkpoint_position": 4064,
+                "copied_words": 11662,
+                "restores": 0,
+                "reused": 0,
+                "saves": 4
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5529,
+                "checkpoint_position": 4146,
+                "copied_words": 14761,
+                "restores": 0,
+                "reused": 0,
+                "saves": 5
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5813,
+                "checkpoint_position": 4359,
+                "copied_words": 17969,
+                "restores": 0,
+                "reused": 0,
+                "saves": 6
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 6045,
+                "checkpoint_position": 4533,
+                "copied_words": 21063,
+                "restores": 0,
+                "reused": 0,
+                "saves": 7
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 2830,
+                "checked": 5129,
+                "checkpoint_position": 3846,
+                "copied_words": 2830,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 1335,
+                "checkpoint_position": 3885,
+                "copied_words": 6094,
+                "restores": 1,
+                "reused": 3846,
+                "saves": 2
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5303,
+                "checkpoint_position": 3977,
+                "copied_words": 9084,
+                "restores": 1,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5419,
+                "checkpoint_position": 4064,
+                "copied_words": 11662,
+                "restores": 1,
+                "reused": 0,
+                "saves": 4
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 1465,
+                "checkpoint_position": 4146,
+                "copied_words": 14761,
+                "restores": 2,
+                "reused": 4064,
+                "saves": 5
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 5813,
+                "checkpoint_position": 4359,
+                "copied_words": 17969,
+                "restores": 2,
+                "reused": 0,
+                "saves": 6
+              },
+              {
+                "allocated_words": 3264,
+                "checked": 6045,
+                "checkpoint_position": 4533,
+                "copied_words": 21063,
+                "restores": 2,
+                "reused": 0,
+                "saves": 7
+              }
+            ]
+          }
+        },
+        "recorded": {
+          "contract_digest": "01efd8d0db8e19ace0fae329800de45be55eae821e602061f3be856b6d5418d3",
+          "image_sha256": "e71fb19035319c42e6ca53d3a411de58c0c7f2dd80d89c22756f5f6b75858389",
+          "seed_labels": 5117,
+          "statement_hash": "812453a4ad91f9ac4c799658ce9861cc1c5036965daba3bc602160efe38437be",
+          "submitted_ranges": [
+            [
+              6,
+              5117,
+              5123
+            ],
+            [
+              4462,
+              5128,
+              718
+            ],
+            [
+              2673,
+              4453,
+              1902
+            ],
+            [
+              80,
+              2639,
+              2675
+            ],
+            [
+              4980,
+              5417,
+              547
+            ],
+            [
+              3244,
+              4690,
+              1730
+            ],
+            [
+              1537,
+              2754,
+              1449
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 4384,
+                "checked": 5129,
+                "checkpoint_position": 5126,
+                "copied_words": 158982,
+                "restores": 0,
+                "reused": 0,
+                "saves": 80
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5181,
+                "checkpoint_position": 5166,
+                "copied_words": 166712,
+                "restores": 0,
+                "reused": 0,
+                "saves": 91
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5303,
+                "checkpoint_position": 4529,
+                "copied_words": 228486,
+                "restores": 0,
+                "reused": 0,
+                "saves": 120
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5419,
+                "checkpoint_position": 2704,
+                "copied_words": 307672,
+                "restores": 0,
+                "reused": 0,
+                "saves": 161
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 2825,
+                "checkpoint_position": 5492,
+                "copied_words": 315449,
+                "restores": 1,
+                "reused": 2704,
+                "saves": 169
+              },
+              {
+                "allocated_words": 5121,
+                "checked": 5813,
+                "checkpoint_position": 4972,
+                "copied_words": 393642,
+                "restores": 1,
+                "reused": 0,
+                "saves": 196
+              },
+              {
+                "allocated_words": 5121,
+                "checked": 6045,
+                "checkpoint_position": 2945,
+                "copied_words": 446594,
+                "restores": 1,
+                "reused": 0,
+                "saves": 218
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 4384,
+                "checked": 5129,
+                "checkpoint_position": 5126,
+                "copied_words": 158982,
+                "restores": 0,
+                "reused": 0,
+                "saves": 80
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5181,
+                "checkpoint_position": 5166,
+                "copied_words": 166712,
+                "restores": 0,
+                "reused": 0,
+                "saves": 91
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5303,
+                "checkpoint_position": 4529,
+                "copied_words": 228486,
+                "restores": 0,
+                "reused": 0,
+                "saves": 120
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 5419,
+                "checkpoint_position": 2704,
+                "copied_words": 307672,
+                "restores": 0,
+                "reused": 0,
+                "saves": 161
+              },
+              {
+                "allocated_words": 4384,
+                "checked": 2825,
+                "checkpoint_position": 5492,
+                "copied_words": 315449,
+                "restores": 1,
+                "reused": 2704,
+                "saves": 169
+              },
+              {
+                "allocated_words": 5121,
+                "checked": 5813,
+                "checkpoint_position": 4972,
+                "copied_words": 393642,
+                "restores": 1,
+                "reused": 0,
+                "saves": 196
+              },
+              {
+                "allocated_words": 5121,
+                "checked": 6045,
+                "checkpoint_position": 2945,
+                "copied_words": 446594,
+                "restores": 1,
+                "reused": 0,
+                "saves": 218
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 2836,
+                "checked": 5129,
+                "checkpoint_position": 3848,
+                "copied_words": 2836,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 2836,
+                "checked": 1333,
+                "checkpoint_position": 5000,
+                "copied_words": 3697,
+                "restores": 1,
+                "reused": 3848,
+                "saves": 2
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 5303,
+                "checkpoint_position": 4099,
+                "copied_words": 6974,
+                "restores": 1,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 5419,
+                "checkpoint_position": 2086,
+                "copied_words": 8873,
+                "restores": 1,
+                "reused": 0,
+                "saves": 4
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 3443,
+                "checkpoint_position": 5390,
+                "copied_words": 10170,
+                "restores": 2,
+                "reused": 2086,
+                "saves": 5
+              },
+              {
+                "allocated_words": 3931,
+                "checked": 5813,
+                "checkpoint_position": 4541,
+                "copied_words": 14101,
+                "restores": 2,
+                "reused": 0,
+                "saves": 6
+              },
+              {
+                "allocated_words": 3931,
+                "checked": 6045,
+                "checkpoint_position": 2623,
+                "copied_words": 17429,
+                "restores": 2,
+                "reused": 0,
+                "saves": 7
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 2836,
+                "checked": 5129,
+                "checkpoint_position": 3848,
+                "copied_words": 2836,
+                "restores": 0,
+                "reused": 0,
+                "saves": 1
+              },
+              {
+                "allocated_words": 2836,
+                "checked": 1333,
+                "checkpoint_position": 5000,
+                "copied_words": 3697,
+                "restores": 1,
+                "reused": 3848,
+                "saves": 2
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 5303,
+                "checkpoint_position": 4099,
+                "copied_words": 6974,
+                "restores": 1,
+                "reused": 0,
+                "saves": 3
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 5419,
+                "checkpoint_position": 2086,
+                "copied_words": 8873,
+                "restores": 1,
+                "reused": 0,
+                "saves": 4
+              },
+              {
+                "allocated_words": 3277,
+                "checked": 3443,
+                "checkpoint_position": 5390,
+                "copied_words": 10170,
+                "restores": 2,
+                "reused": 2086,
+                "saves": 5
+              },
+              {
+                "allocated_words": 3931,
+                "checked": 5813,
+                "checkpoint_position": 4541,
+                "copied_words": 14101,
+                "restores": 2,
+                "reused": 0,
+                "saves": 6
+              },
+              {
+                "allocated_words": 3931,
+                "checked": 6045,
+                "checkpoint_position": 2623,
+                "copied_words": 17429,
+                "restores": 2,
+                "reused": 0,
+                "saves": 7
+              }
+            ]
+          }
+        }
+      },
+      "release_receipt": {
+        "artifact_bytes": 996427,
+        "artifact_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+          "export_frames": 8,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "50273875d88cf5d839493d77d0e162f7fcd71107626d286184400bfdd59c66fd",
+        "committed_edits_sha256": "06fd335eefb1d6f3166d6fdcd4d8c04087f709978c0ee6af74e1e5a63ad89d03",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "seed_receipt": {
+        "artifact_bytes": 996874,
+        "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+          "export_frames": 8,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "trace": "author-minimp.jsonl",
+      "trace_sha256": "86220462bc956a9a8ff993b1da94885df8b56ed98a0a31bf49538b62522ffbe5"
+    },
+    "syl5com": {
+      "candidate_receipts": [
+        {
+          "bytes": 993260,
+          "knife": {
+            "failed_target": "syl5com",
+            "returncode": 1
+          },
+          "mmverify": {
+            "failed_target": "syl5com",
+            "returncode": 1
+          },
+          "sha256": "905705441539ca0b37f31ce69e2d321648de1953360b13445ce3253ade654b9b"
+        },
+        {
+          "bytes": 993148,
+          "knife": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "mmverify": {
+            "failed_target": null,
+            "returncode": 0
+          },
+          "sha256": "2a9b65695ae8dbfa6b5a22d4b2230405a19f0063e9426e70568abba67baa1e6e"
+        }
+      ],
+      "cases": {
+        "recorded": {
+          "contract_digest": "834674876e50cc34c27f05760001eb4dda7001dd694342b609d3d3c0314475c2",
+          "image_sha256": "ccf201bf0e6f182570e2f5ee40edc7c34537720f0282bbbd100e6366b2b6318a",
+          "seed_labels": 11,
+          "statement_hash": "a50922f509617c0bd757878a723b310bb7e81053a3bd509a3d63fe61bec07256",
+          "submitted_ranges": [
+            [
+              0,
+              11,
+              41
+            ],
+            [
+              0,
+              41,
+              11
+            ]
+          ],
+          "verdicts": [
+            {
+              "diagnostic": {
+                "actual": [
+                  "|-",
+                  "(",
+                  "ch",
+                  "->",
+                  "(",
+                  "ph",
+                  "->",
+                  "(",
+                  "ps",
+                  "->",
+                  "th",
+                  ")",
+                  ")",
+                  ")"
+                ],
+                "code": "essential_mismatch",
+                "expected": [
+                  "|-",
+                  "(",
+                  "ph",
+                  "->",
+                  "(",
+                  "ps",
+                  "->",
+                  "th",
+                  ")",
+                  ")"
+                ],
+                "offset": 39,
+                "rule": "ax-mp"
+              },
+              "status": "rejected"
+            },
+            {
+              "diagnostic": null,
+              "status": "accepted_locally"
+            }
+          ],
+          "work": {
+            "rolling": [
+              {
+                "allocated_words": 0,
+                "checked": 40,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              },
+              {
+                "allocated_words": 0,
+                "checked": 11,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              }
+            ],
+            "rolling_exact": [
+              {
+                "allocated_words": 0,
+                "checked": 40,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              },
+              {
+                "allocated_words": 0,
+                "checked": 11,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              }
+            ],
+            "three_quarters": [
+              {
+                "allocated_words": 0,
+                "checked": 40,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              },
+              {
+                "allocated_words": 0,
+                "checked": 11,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              }
+            ],
+            "three_quarters_exact": [
+              {
+                "allocated_words": 0,
+                "checked": 40,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              },
+              {
+                "allocated_words": 0,
+                "checked": 11,
+                "checkpoint_position": null,
+                "copied_words": 0,
+                "restores": 0,
+                "reused": 0,
+                "saves": 0
+              }
+            ]
+          }
+        }
+      },
+      "release_receipt": {
+        "artifact_bytes": 993148,
+        "artifact_sha256": "2a9b65695ae8dbfa6b5a22d4b2230405a19f0063e9426e70568abba67baa1e6e",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "16147fc19e27fdb1b638bff2e2f860c3177fad54e341805206aac456afd3ace2",
+          "export_frames": 9,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "2a9b65695ae8dbfa6b5a22d4b2230405a19f0063e9426e70568abba67baa1e6e",
+        "committed_edits_sha256": "bdf021a5e53cc3f92be4c156d61808acd3d8631f4ce8129ae6c3b83c0470ae0d",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "seed_receipt": {
+        "artifact_bytes": 996874,
+        "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "audit": {
+          "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+          "axiom_frames": 58,
+          "expected_exports_sha256": "16147fc19e27fdb1b638bff2e2f860c3177fad54e341805206aac456afd3ace2",
+          "export_frames": 9,
+          "forbidden_dependencies": {
+            "five_hat_conclusion": [
+              "ax-10",
+              "ax-11",
+              "ax-12",
+              "ax-13",
+              "ax-4",
+              "ax-5",
+              "ax-6",
+              "ax-7",
+              "ax-8",
+              "ax-9",
+              "ax-gen",
+              "cv0",
+              "df-3an",
+              "df-3or",
+              "df-an",
+              "df-bi",
+              "df-cad",
+              "df-eu",
+              "df-ex",
+              "df-fal",
+              "df-had",
+              "df-ifp",
+              "df-mo",
+              "df-nan",
+              "df-nf",
+              "df-nor",
+              "df-or",
+              "df-sb",
+              "df-tru",
+              "df-xor",
+              "w3a",
+              "w3o",
+              "wa",
+              "wal",
+              "wb",
+              "wcad",
+              "wcel",
+              "wceq",
+              "weq",
+              "weu",
+              "wex",
+              "wfal",
+              "whad",
+              "wif",
+              "wmo",
+              "wnan",
+              "wnf",
+              "wnor",
+              "wo",
+              "wsb",
+              "wtru",
+              "wxo"
+            ]
+          }
+        },
+        "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+        "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "encoding": "normal",
+        "python_version": "3.12.13",
+        "schema": "proof-scaffold.workspace-verification.v1",
+        "verifiers": {
+          "knife": {
+            "returncode": 0,
+            "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+          },
+          "mmverify": {
+            "returncode": 0,
+            "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+          }
+        }
+      },
+      "trace": "syl5com-repair.jsonl",
+      "trace_sha256": "8acf6660791095e258d97da68494a708f5b85136f1a227383433527cfd69ef45"
+    }
+  },
+  "tools_sha256": {
+    "adapter": "2c950045622cea35783eb6f38cefc5075d525f2c5a3ecbb43cee32d9a678d79c",
+    "extension": "79f29518aef0996bfccf5d4ada6a74f5302558d0f2e38264d3e12f6095125618",
+    "knife": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a",
+    "metamath": "475a7ca3b9cc8b5c6e82d4a10f25e9a10b72adc0297391a12e54364e1b173397",
+    "mmverify": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+  }
+}

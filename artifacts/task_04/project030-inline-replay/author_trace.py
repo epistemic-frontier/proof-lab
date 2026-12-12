@@ -211,6 +211,20 @@ def replay(args: argparse.Namespace, task: Path, root: Path) -> dict[str, Any]:
     }
 
 
+def prepare_target(args: argparse.Namespace, root: Path) -> Path:
+    task, _ = prepare(args, root)
+    if args.target != TARGET:
+        manifest = json.loads(task.read_bytes())
+        if args.target == SYL:
+            manifest["targets"][SYL] = ["wi", "ax-1", "ax-2", "ax-mp", "syl", "syl5", "com12"]
+            with Path(manifest["expected_exports"]).open("ab") as out:
+                out.write(Path(__file__).with_name("syl5com-export.policy").read_bytes())
+        else:
+            manifest["targets"][MERCO] = sorted(MERCO_RULES)
+        task.write_bytes(encode(manifest))
+    return task
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -226,16 +240,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
         root = Path(directory)
-        task, _ = prepare(args, root)
-        if args.target != TARGET:
-            manifest = json.loads(task.read_bytes())
-            if args.target == SYL:
-                manifest["targets"][SYL] = ["wi", "ax-1", "ax-2", "ax-mp", "syl", "syl5", "com12"]
-                with Path(manifest["expected_exports"]).open("ab") as out:
-                    out.write(Path(__file__).with_name("syl5com-export.policy").read_bytes())
-            else:
-                manifest["targets"][MERCO] = sorted(MERCO_RULES)
-            task.write_bytes(encode(manifest))
+        task = prepare_target(args, root)
         if args.action == "record":
             record(Handoff.load(task).workspace.session(args.target), args.trace)
         else:

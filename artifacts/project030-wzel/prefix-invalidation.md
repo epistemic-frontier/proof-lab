@@ -34,3 +34,5 @@ taskset -c 1 "$PYO3_PYTHON" "$runner" "$SET_MM" "$METAMATH" "$KNIFE" "$adapter" 
 jq -S 'del(.sessions[].rounds)' /tmp/invalidation-first.json > /tmp/invalidation-evidence.json
 jq -S 'del(.sessions[].rounds)' /tmp/invalidation-repeat.json | diff - /tmp/invalidation-evidence.json
 ```
+
+The next comparison used the same checker on three recorded Task 04 trajectories and a second historical set.mm repair. [Exact-prefix reuse on other targets](../project030-prefix-corpus/README.md)
