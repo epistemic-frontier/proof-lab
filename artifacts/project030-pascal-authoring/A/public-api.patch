@@ -1,0 +1,42 @@
+--- a/temp/extract.py
++++ b/temp/extract.py
+@@ -2,3 +2,3 @@
+ import pickle,sys
+-from skfd.proof.slice import TheoremSlice
++from skfd.proof import TheoremSlice
+ s=Path('../input/seed.mm').read_bytes()
+@@ -6,9 +6,9 @@
+ names='cc cr cfv wcel c2 c3 c1 cmdat cmpo cc0 cmulr cneg wtru cfz cmap remulcli resubcli eqtr3i eqtr4i oveqi mulcli addlidi addridi cnf cA cB cC cD cE cF cG cH cI pascalbrlem9 pascalbrmdet eqid oveqi oveq3i oveq123i 3eqtri eqtr4i eqtr3i 3eqtr4i subdii subdiri mul12i add32i add4i addcomi addsub4i subadd4 subadd4d pnpcan pnpcand mp3an mp4an addsubi subidi subid1i subid0i sub0i 0cn negsubi 0re addridi addassri subcli mulcli addcli recni w3a syl ax-mp 3pm3.2i wa wi eqcomi a1i mptru weq wceq wcel cvv cmulr crefld eqeltri sylbir adddii adddiri oveq2i oveq1i oveq12i mulcomi mulassi mul32i eqtri remulr mul02i subid1i subid1 recnd cA cB cC cD cE cF cG cH cI cJ cK cL cM cN cO cP cQ cR cS cT cU cV cW cX cY cZ vi vj vk cmpo cmdat'.split()
+-# Capture provider frame data as parsed by the validator for authoring.
+-from skfd.proof.slice import Contract
+-cache={}
+-env=next(TheoremSlice._scan(s,{'cramertripp'},'c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff',norm,cache,None))
+-want=set(norm)|set(names)
+-frames={k:c for k,c in cache.items() if k in want}
+-print('missing',sorted(set(names)-frames.keys()-env.hypotheses.keys()),flush=True)
++# The agent also probed these four labels, which are absent from the pinned seed.
++refs = (set(names) - {"addassri", "oveq3i", "sub0i", "subid0i"}) | set(norm)
++env = TheoremSlice.for_authoring(
++    s, "cramertripp", verified_sha256="c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
++    references=refs,
++)
++frames = dict(env.imports)
+ with open('temp/base.pickle','wb') as f:pickle.dump((env.digest,env.conclusion,env.constants,env.variables,env.disjoint,dict(env.hypotheses),frames),f)
+--- a/temp/core.py
++++ b/temp/core.py
+@@ -5,3 +5,4 @@
+ from skfd.proof.slice import TheoremSlice, Hypothesis, Contract
+-from skfd.proof.session import _advance, ProofSession, Hole
++from skfd.proof import apply_rule
++from skfd.proof.session import ProofSession, Hole
+ D,C,constants,vs,dvs,hs,fs=pickle.load(open('temp/base.pickle','rb'))
+@@ -19,7 +20,4 @@
+ def node(label,*ch):
+- st=[c.form for c in ch]
+- bad=_advance(env,label,st,0)
+- if bad:raise ValueError(label,bad)
+- assert len(st)==1
+- n=N(label,ch,st[0]);index.setdefault(n.form,n)
++ form = apply_rule(env, label, [c.form for c in ch])
++ n=N(label,ch,form);index.setdefault(n.form,n)
+  return n
