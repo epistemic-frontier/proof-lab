@@ -1,0 +1,73 @@
+[
+  {
+    "source": "exchange/assignments-w1.md",
+    "sha256": "9994c42147d135a9eab7103ce2c7ecfd884c4b83032e73bcc9ccb50b93c6c90c",
+    "bytes": 1928
+  },
+  {
+    "source": "exchange/w2-patterns.md",
+    "sha256": "824a4350a0d3aabdfe8c6aba7c505b1c4a31e5eab670097566b2fd1573918122",
+    "bytes": 1564
+  },
+  {
+    "source": "exchange/w3-rules.md",
+    "sha256": "3b467f9986f642a9ee5d8ca5a288c7d32e2a79f45d7e971d3f729ff35ae57e6e",
+    "bytes": 1605
+  },
+  {
+    "source": "exchange/w4-cyclic.md",
+    "sha256": "7dd4eea1f0af55425aef237a43bb6770ff2c90986531a9c60ad699621077088b",
+    "bytes": 720
+  },
+  {
+    "source": "exchange/w5-final.md",
+    "sha256": "561f9de4868ad6c85aafb6b07b4714eaaa91b49667433a371cac6037c4a6706d",
+    "bytes": 1153
+  },
+  {
+    "source": "w2/cyclic.py",
+    "sha256": "044d3ae5d4bbcf37372e5a3c4ae655f5b5cec0cf1119b0389aef8f4d7ba1ab4c",
+    "bytes": 1297,
+    "archived_as": "integration/w2-cyclic.py.txt"
+  },
+  {
+    "source": "w3/check.py",
+    "sha256": "30fb5a2f55177be97df43dba5074e2aaf1cf46c37697df016b4148c12320c108",
+    "bytes": 2328,
+    "archived_as": "integration/w3-check.py.txt"
+  },
+  {
+    "source": "w3/step134.rpn",
+    "sha256": "99c6ad06973022c54e7a6445e762f57e255925070f7000a40b2f82af32ebd008",
+    "bytes": 11468
+  },
+  {
+    "source": "w4/helper-check.json",
+    "sha256": "56b70448b9310a54edc058b5830aaacc2d83193a526a1851f294816c85d17b93",
+    "bytes": 92
+  },
+  {
+    "source": "w4/patch.py",
+    "sha256": "2d8fcb1f13088e91adcff75ee8f07ef903d8fe42a6ef60c2a5fd36457d1f89cc",
+    "bytes": 743,
+    "archived_as": "integration/w4-patch.py.txt"
+  },
+  {
+    "source": "w5/patch.py",
+    "sha256": "68d09f1f8246353426ed9db087961d82b9afb026392ec2001b6e7f8742a607d9",
+    "bytes": 4124,
+    "archived_as": "integration/w5-patch.py.txt"
+  },
+  {
+    "source": "w1/integrate.py",
+    "sha256": "ab55acac250cbe4c08791bc03583d59198aa24f2a01cd75f1ec74ca893270681",
+    "bytes": 2642,
+    "archived_as": "integration/w1-integrate.py.txt"
+  },
+  {
+    "source": "w1/compress.py",
+    "sha256": "5df1f89d8aa621d3f1002f0d9018b09ccf6a018a1d002edb7c6b9fa1da79685f",
+    "bytes": 4079,
+    "archived_as": "integration/w1-compress.py.txt"
+  }
+]

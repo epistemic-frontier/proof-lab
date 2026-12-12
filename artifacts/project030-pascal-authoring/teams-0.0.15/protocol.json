@@ -1,0 +1,26 @@
+{
+  "schema": "proof-lab.pascal-scaling-protocol.v1",
+  "target": "cramertripp",
+  "group_order": [
+    2,
+    3,
+    1,
+    5
+  ],
+  "group_budget_s": 900,
+  "one_run_per_group": true,
+  "max_concurrent_authors": 3,
+  "five_worker_policy": "five distinct authors with at most three active; include queue/coordination in the group clock",
+  "clock": "release to first judge-accepted result within budget",
+  "quality": "less than 1769 displayed steps, target plus every introduced helper, public frame preserved, full Metamath C and knife",
+  "other_measurements": [
+    "each worker first start and finish",
+    "within-team sends, receipts and integration",
+    "native backend actually used",
+    "independent quality and axiom audit after timing"
+  ],
+  "timing_denominator": "separately measured one-author group under the same setup",
+  "secondary_comparison": "whether the first qualified result also cuts the total step count at least in half (<=884); this does not change the stopping rule",
+  "clock_units": "Unix nanoseconds from a shared host clock; report elapsed seconds",
+  "affinity_cpus": 2
+}

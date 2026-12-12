@@ -1,0 +1,89 @@
+"""Write standard Metamath compressed proofs, retaining shared subderivations."""
+from collections import Counter
+from integrate import *
+from functools import cache
+def encode_int(i):
+    final=chr(ord('A')+(i-1)%20)
+    q=(i-1)//20
+    while q:
+        final=chr(ord('U')+(q-1)%5)+final
+        q=(q-1)//5
+    return final
+def compress(rpn,env):
+    cs=env.imports; heads=[];edges=[];intern={}; stack=[]
+    for t in rpn:
+        a=len(cs[t].hypotheses) if t in cs else 0
+        children=tuple(stack[-a:]) if a else ()
+        if a:del stack[-a:]
+        k=t,children
+        if k not in intern:
+            intern[k]=len(heads)
+            heads.append(t);edges.append(children)
+        stack.append(intern[k])
+    assert len(stack)==1
+    usage=Counter(c for edge in edges for c in edge)
+    vs=env.variables.intersection(env.conclusion)
+    for h in env.hypotheses.values():
+        if h.kind=='$e':vs=vs.union(env.variables.intersection(h.formula))
+    hyp=[h.label for h in env.hypotheses.values() if h.kind=='$e' or h.formula[1] in vs]
+    labels=[t for t,c in Counter(heads).most_common() if t not in hyp]
+    table=hyp+labels
+    nums={t:i+1 for i,t in enumerate(table)}
+    stash={};ops=[]
+    def emit(n):
+        if n in stash:
+            ops.append(len(table)+stash[n]);return
+        for c in edges[n]:emit(c)
+        ops.append(nums[heads[n]])
+        if usage[n]>1 and heads[n] in cs:
+            stash[n]=len(stash)+1;ops.append(0)
+    emit(stack[0])
+    proofcode=''.join(encode_int(v) if v else 'Z' for v in ops)
+    # Decode output independently into the original target projection.
+    ix=0;astack=[];saved=[]
+    for ch in proofcode:
+        if 'U'<=ch<='Y':
+            ix=ix*5+ord(ch)-ord('U')+1
+        elif ch=='Z':
+            assert ix==0;saved.append(astack[-1])
+        else:
+            i=ix*20+ord(ch)-ord('A')+1;ix=0
+            if i>len(table):astack.append(saved[i-len(table)-1]);continue
+            l=table[i-1];a=len(cs[l].hypotheses) if l in cs else 0
+            arg=tuple(astack[-a:]) if a else ()
+            if a:del astack[-a:]
+            astack.append((l,arg))
+    assert len(astack)==1
+    def expand(t):
+        l,c=t
+        for x in c:yield from expand(x)
+        yield l
+    assert tuple(expand(astack[0]))==rpn
+    lbs=textwrap.wrap('( '+' '.join(labels)+' )',width=82,break_long_words=False,break_on_hyphens=False)
+    return '\n'.join(lbs+[proofcode[i:i+76] for i in range(0,len(proofcode),76)])+'\n'
+def main():
+    f=TEAM/'final'
+    workers=[imp(4),imp(5)]
+    original='\n'.join([m.HELPERS for m in workers]+[(W/'baccab.mm').read_text()]).encode()
+    seed=(IN/'seed.mm').read_bytes();block=seed.rindex(b'\n  ${',0,seed.index(b'    cramertripp $p '))+1
+    data=seed[:block]+original+b'\n'+seed[block:]
+    helper=original
+    names=['cramertrippcyc','cramertripp-mul3eq',main_algebra.LABEL]
+    for label in names:
+        pos=helper.index((' '+label+' $p ').encode());i=helper.index(b'$=',pos)+2;j=helper.index(b'$.',i)
+        rpn=tuple(helper[i:j].decode().split())
+        env=TheoremSlice.for_authoring(data,label,verified_sha256=hash_(data),references=set(rpn))
+        body=compress(rpn,env)
+        helper=helper[:i]+b'\n'+body.encode()+helper[j:]
+    # Use the archived flat proof body if rerunning after an encoding change.
+    prev=next(d for d in (f/'submissions').iterdir() if (d/'result.json').exists() and (d/'candidate.proof').read_bytes().lstrip()[:1]!=b'(')
+    rpn=tuple((prev/'candidate.proof').read_text().split())
+    env=envload(rpn,helper.decode())
+    body=compress(rpn,env)
+    rec=receipt(env,rpn)
+    rec.update(seed_sha256=SHA,proof_format='Metamath compressed, checked after round-trip to identical normal RPN',candidate_proof_sha256=hash_(body.encode()),helper_bytes_sha256=hash_(helper),provisional_imports=names)
+    (f/'candidate.proof').write_text(body)
+    (f/'helpers.mm').write_bytes(helper)
+    (f/'native-check.json').write_text(json.dumps(rec,indent=2)+'\n')
+    print('compressed',len(body),len(helper),rec['status'],rec['last_check_backend'])
+if __name__=='__main__':main()

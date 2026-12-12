@@ -1,0 +1,62 @@
+"""Submit candidate.proof and optional helpers.mm from the current worker directory."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+import uuid
+
+ROOT = Path(__file__).resolve().parent
+exe = "/home/ubuntu/MetaMath/metamath-exe/metamath"
+knife = "/home/ubuntu/MetaMath/metamath-knife/target/release/metamath-knife"
+start = time.time_ns()
+seed = (ROOT / "seed.mm").read_bytes()
+assert hashlib.sha256(seed).hexdigest() == "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff"
+proof = Path("candidate.proof").read_bytes().strip()
+helpers = Path("helpers.mm").read_bytes() if Path("helpers.mm").exists() else b""
+run = Path("submissions") / uuid.uuid4().hex
+run.mkdir(parents=True)
+record = {"started_ns": start, "accepted": False}
+
+try:
+    if not proof or any(t.startswith(b"$") or t == b"?" for t in proof.split()):
+        raise ValueError("supply only the complete proof body after $= and before $.")
+    helper_tokens = re.sub(rb"\$\(\s.*?\s\$\)", b" ", helpers, flags=re.S).split()
+    if any(t in {b"$a", b"$c", b"$[", b"$]", b"?"} for t in helper_tokens):
+        raise ValueError("only proved local helpers may be added")
+    pos = seed.index(b"    cramertripp $p ")
+    lhs = seed.index(b"$=", pos) + 2
+    rhs = seed.index(b"$.", lhs)
+    block = seed.rindex(b"\n  ${", 0, pos) + 1
+    data = seed[:block] + (helpers + b"\n" if helpers else b"") + seed[block:lhs] + b"\n" + proof + b"\n" + seed[rhs:]
+    artifact = run / "candidate.mm"
+    artifact.write_bytes(data)
+    (run / "candidate.proof").write_bytes(proof)
+    (run / "helpers.mm").write_bytes(helpers)
+    labels = [x.decode() for x in re.findall(rb"([a-zA-Z0-9_.-]+)\s+\$p\s", b" ".join(helper_tokens))]
+    commands = ["set scroll continuous", "set width 9999", "read candidate.mm", "verify proof *",
+                *[f"show proof {t} /lemmon /renumber /no_repeated_steps" for t in (labels+["cramertripp"])]]
+    res = subprocess.run([exe, *commands, "exit"], cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+    (run / "display.txt").write_bytes(res.stdout)
+    if res.returncode or b"All proofs in the database were verified" not in res.stdout or b"?Error" in res.stdout:
+        raise ValueError("metamath verification failed; see display.txt")
+    counts = []
+    for section in res.stdout.split(b"MM> show proof ")[1:]:
+        counts.append(sum(bool(re.match(rb"^\s*\d+ .+ \$[aep] ", line)) for line in section.split(b"MM>",1)[0].splitlines()))
+    k = subprocess.run([knife, "--verify", "--jobs", "1", "candidate.mm"], cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=180)
+    (run/"knife.log").write_bytes(k.stdout)
+    if k.returncode or b"0 diagnostics issued." not in k.stdout:
+        raise ValueError("knife verification failed; see knife.log")
+    record.update(steps=dict(zip(labels+["cramertripp"],counts)),total_steps=sum(counts),
+                  artifact_sha256=hashlib.sha256(data).hexdigest(),proof_bytes=len(proof),helper_bytes=len(helpers))
+    if not counts or min(counts)<1 or sum(counts)>=1769:
+        raise ValueError("candidate must reduce total displayed steps including new helpers")
+    record["accepted"]=True
+except (ValueError,OSError,subprocess.SubprocessError) as exc:
+    record["error"]=str(exc)
+finally:
+    record["finished_ns"]=time.time_ns()
+    (run/"result.json").write_text(json.dumps(record,indent=2)+"\n")
+    print(json.dumps(record))
+raise SystemExit(0 if record["accepted"] else 1)

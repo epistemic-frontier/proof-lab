@@ -1,0 +1,30 @@
+"""Check the cyclic determinant lemma and count its reachable proof steps."""
+import re
+from pathlib import Path
+from functools import cache
+
+directory = Path(__file__).resolve().parent
+steps = {}
+for line in (directory / '../../input/cramertripp-steps.txt').read_text().splitlines():
+    match = re.fullmatch(r'\s*(\d+)\s+(?:([0-9,]+)\s+)?(\S+)\s+\$[pae] (.*)', line)
+    if match:
+        number, operands, label, formula = match.groups()
+        steps[int(number)] = (tuple(map(int, operands.split(','))) if operands else (), formula)
+
+def cone(number, stops):
+    @cache
+    def go(n):
+        if n in stops:
+            return frozenset()
+        return frozenset({n}).union(*(go(child) for child in steps[n][0]))
+    return go(number)
+
+letters = 'KLMNOPQRS'
+cc = {n for n, (_, f) in steps.items() if f in {'|- '+v+' e. CC' for v in letters}}
+substitution = dict(zip(letters, 'QRSKLMNOP'))
+lhs, rhs = ' '.join(substitution.get(x, x) for x in steps[1763][1].split()[1:]).split(' = ')
+assert '|- '+rhs+' = '+lhs == steps[1451][1]
+print('Membership leaves', {steps[n][1].split()[1]:n for n in sorted(cc)})
+print('Remaining target using two calls', len(cone(1769, {1451,1763})))
+for root in (1763,1451):
+    print('Helper',root,'steps below memberships + memberships',len(cone(root,cc))+len(cc))

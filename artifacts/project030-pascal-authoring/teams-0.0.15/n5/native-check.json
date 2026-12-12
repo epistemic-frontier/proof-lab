@@ -1,0 +1,24 @@
+{
+  "target": "cramertripp",
+  "last_check_backend": "native",
+  "status": "accepted_locally",
+  "checked_rpn_steps": 61501,
+  "reused_rpn_steps": 0,
+  "total_rpn_steps": 61501,
+  "rpn_sha256": "0475f9d4615df42ebe9faa9e7006ad99fc10fc6f583b35cbd32ec0c1269f3314",
+  "environment_sha256": "c996c5288f863b5abb2d0620957688a257c6d2713348fb0b54d63f6835ace80f",
+  "statement_hash": "d7b883c5c2363de2cb9165f9e05a4d994af66f0cbdfdef2e14d69c93bc005a3d",
+  "contract_digest": "fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a",
+  "base_version": 0,
+  "revision": 1,
+  "snapshot_digest": "c996c5288f863b5abb2d0620957688a257c6d2713348fb0b54d63f6835ace80f",
+  "seed_sha256": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+  "proof_format": "Metamath compressed, checked after round-trip to identical normal RPN",
+  "candidate_proof_sha256": "c03f194d46119255cc379258ad11d37b2a1a1e41bfd919f34b548df38e37bb58",
+  "helper_bytes_sha256": "fd1b2cfd3d608619f1356d259e1694b19b545c1d0a6c3ef5deee8443f7923c15",
+  "provisional_imports": [
+    "cramertrippcyc",
+    "cramertripp-mul3eq",
+    "cramertripp-baccab"
+  ]
+}

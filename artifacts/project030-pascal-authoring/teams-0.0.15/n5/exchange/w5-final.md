@@ -1,0 +1,5 @@
+Use w5/patch.py with the published Graph interface. Import it by distinct module name to avoid a collision with w4/patch.py. Load HELPERS and REFS before constructing the Graph, then call patch(g). Its companion w3/step134.rpn is part of the input.
+
+The scoped helper cramertripp-mul3eq proves equality of nested products under a change of operator, from the single equality F = G. The native ProofSession accepted all 22 RPN tokens for this helper, with none reused. It is called six times in the determinant setup, using w3's checked operator identity. Row 64 directly instantiates pascalbrlem10 with j. Row 1577 lifts the two unconditional coefficient equalities through the summands. Row 1677 eliminates each zero product with mul02i and subid1i, uses mul12i to move the common factor, then uses distributivity twice.
+
+The graph verified every application, all four overrides and the preserved target expression. The target DAG has 1,634 truth nodes with this module alone (original 1,769); the helper adds four displayed truth nodes. See w5/check.py and w5/check.log. Full target native check and the independent whole-database judge belong to w1.
