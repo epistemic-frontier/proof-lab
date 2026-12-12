@@ -1,0 +1,553 @@
+{
+  "schema": "proof-lab.author-replay.v1",
+  "trace_sha256": "db66d48081f3fdb9d94edf401e92e69b247eec3945b4d20166740d2ba8e268b9",
+  "image_sha256": "87a7b22399d3fb2beb785b2cb524c074c2f46b08c4cc7cbe3be4ff57b5607ccf",
+  "adapter_sha256": "1d69927be297e57a3f4f9902c43ec8ae4634c1f9a6886d11063c728a47caf149",
+  "extension_sha256": "d8e0d095e5b7a27757142c704ccccab7739b1a71ebfc998d67130f9b4cbe9950",
+  "reverse": false,
+  "seed_verification": {
+    "artifact_bytes": 996874,
+    "artifact_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "audit": {
+      "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+      "axiom_frames": 58,
+      "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+      "export_frames": 8,
+      "forbidden_dependencies": {
+        "five_hat_conclusion": [
+          "ax-10",
+          "ax-11",
+          "ax-12",
+          "ax-13",
+          "ax-4",
+          "ax-5",
+          "ax-6",
+          "ax-7",
+          "ax-8",
+          "ax-9",
+          "ax-gen",
+          "cv0",
+          "df-3an",
+          "df-3or",
+          "df-an",
+          "df-bi",
+          "df-cad",
+          "df-eu",
+          "df-ex",
+          "df-fal",
+          "df-had",
+          "df-ifp",
+          "df-mo",
+          "df-nan",
+          "df-nf",
+          "df-nor",
+          "df-or",
+          "df-sb",
+          "df-tru",
+          "df-xor",
+          "w3a",
+          "w3o",
+          "wa",
+          "wal",
+          "wb",
+          "wcad",
+          "wcel",
+          "wceq",
+          "weq",
+          "weu",
+          "wex",
+          "wfal",
+          "whad",
+          "wif",
+          "wmo",
+          "wnan",
+          "wnf",
+          "wnor",
+          "wo",
+          "wsb",
+          "wtru",
+          "wxo"
+        ]
+      }
+    },
+    "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "cold_rebuild_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+    "committed_edits_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "encoding": "normal",
+    "python_version": "3.12.13",
+    "schema": "proof-scaffold.workspace-verification.v1",
+    "verifiers": {
+      "knife": {
+        "returncode": 0,
+        "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+      },
+      "mmverify": {
+        "returncode": 0,
+        "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+      }
+    }
+  },
+  "checked_reused": {
+    "off": [
+      [
+        96,
+        0
+      ]
+    ],
+    "last": [
+      [
+        96,
+        0
+      ]
+    ],
+    "middle": [
+      [
+        96,
+        0
+      ]
+    ]
+  },
+  "checkpoint_position_words_restores": {
+    "off": [],
+    "last": [
+      [
+        95,
+        99,
+        0
+      ]
+    ],
+    "middle": [
+      [
+        48,
+        121,
+        0
+      ]
+    ]
+  },
+  "verification": {
+    "off": {
+      "artifact_bytes": 985956,
+      "artifact_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "committed_edits_sha256": "6c1a939e219f1f1e53a4bc184fadd98fa0cb4ca581b4cf9dd94303af3a17f641",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "last": {
+      "artifact_bytes": 985956,
+      "artifact_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "committed_edits_sha256": "6c1a939e219f1f1e53a4bc184fadd98fa0cb4ca581b4cf9dd94303af3a17f641",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    },
+    "middle": {
+      "artifact_bytes": 985956,
+      "artifact_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "audit": {
+        "approved_axioms_sha256": "b88340f4bd99c8233a7c835273946ba392b63320550905ad05ab3f38693dd8d4",
+        "axiom_frames": 58,
+        "expected_exports_sha256": "98c624cab6861b2deaddbd5d42d883de0abc9a2a7c4c707f45868118fbeea5dd",
+        "export_frames": 8,
+        "forbidden_dependencies": {
+          "five_hat_conclusion": [
+            "ax-10",
+            "ax-11",
+            "ax-12",
+            "ax-13",
+            "ax-4",
+            "ax-5",
+            "ax-6",
+            "ax-7",
+            "ax-8",
+            "ax-9",
+            "ax-gen",
+            "cv0",
+            "df-3an",
+            "df-3or",
+            "df-an",
+            "df-bi",
+            "df-cad",
+            "df-eu",
+            "df-ex",
+            "df-fal",
+            "df-had",
+            "df-ifp",
+            "df-mo",
+            "df-nan",
+            "df-nf",
+            "df-nor",
+            "df-or",
+            "df-sb",
+            "df-tru",
+            "df-xor",
+            "w3a",
+            "w3o",
+            "wa",
+            "wal",
+            "wb",
+            "wcad",
+            "wcel",
+            "wceq",
+            "weq",
+            "weu",
+            "wex",
+            "wfal",
+            "whad",
+            "wif",
+            "wmo",
+            "wnan",
+            "wnf",
+            "wnor",
+            "wo",
+            "wsb",
+            "wtru",
+            "wxo"
+          ]
+        }
+      },
+      "base_sha256": "c9b13c9a44c1b15219d3f79cccd949906652960363d72d0a420d69dd7b211756",
+      "cold_rebuild_sha256": "2b821f89e8d0bd1aabdf9d64946f0d7822c16045df2c34d96eeb267f36804044",
+      "committed_edits_sha256": "6c1a939e219f1f1e53a4bc184fadd98fa0cb4ca581b4cf9dd94303af3a17f641",
+      "encoding": "normal",
+      "python_version": "3.12.13",
+      "schema": "proof-scaffold.workspace-verification.v1",
+      "verifiers": {
+        "knife": {
+          "returncode": 0,
+          "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+        },
+        "mmverify": {
+          "returncode": 0,
+          "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "order": [
+        "off",
+        "last",
+        "middle_repeat",
+        "middle"
+      ],
+      "rtt_ns": {
+        "off": [
+          330777
+        ],
+        "last": [
+          423757
+        ],
+        "middle_repeat": [
+          432808
+        ],
+        "middle": [
+          418327
+        ]
+      }
+    },
+    {
+      "order": [
+        "last",
+        "middle",
+        "off",
+        "middle_repeat"
+      ],
+      "rtt_ns": {
+        "last": [
+          659420
+        ],
+        "middle": [
+          398319
+        ],
+        "off": [
+          522892
+        ],
+        "middle_repeat": [
+          499993
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle",
+        "middle_repeat",
+        "last",
+        "off"
+      ],
+      "rtt_ns": {
+        "middle": [
+          397420
+        ],
+        "middle_repeat": [
+          396304
+        ],
+        "last": [
+          399849
+        ],
+        "off": [
+          364932
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle_repeat",
+        "off",
+        "middle",
+        "last"
+      ],
+      "rtt_ns": {
+        "middle_repeat": [
+          685630
+        ],
+        "off": [
+          348996
+        ],
+        "middle": [
+          361666
+        ],
+        "last": [
+          372352
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle_repeat",
+        "off",
+        "middle",
+        "last"
+      ],
+      "rtt_ns": {
+        "middle_repeat": [
+          2285375
+        ],
+        "off": [
+          379780
+        ],
+        "middle": [
+          410303
+        ],
+        "last": [
+          396050
+        ]
+      }
+    },
+    {
+      "order": [
+        "middle",
+        "middle_repeat",
+        "last",
+        "off"
+      ],
+      "rtt_ns": {
+        "middle": [
+          426893
+        ],
+        "middle_repeat": [
+          414925
+        ],
+        "last": [
+          464790
+        ],
+        "off": [
+          427337
+        ]
+      }
+    },
+    {
+      "order": [
+        "last",
+        "middle",
+        "off",
+        "middle_repeat"
+      ],
+      "rtt_ns": {
+        "last": [
+          390596
+        ],
+        "middle": [
+          392402
+        ],
+        "off": [
+          445674
+        ],
+        "middle_repeat": [
+          389503
+        ]
+      }
+    },
+    {
+      "order": [
+        "off",
+        "last",
+        "middle_repeat",
+        "middle"
+      ],
+      "rtt_ns": {
+        "off": [
+          383811
+        ],
+        "last": [
+          370537
+        ],
+        "middle_repeat": [
+          505725
+        ],
+        "middle": [
+          438248
+        ]
+      }
+    }
+  ]
+}

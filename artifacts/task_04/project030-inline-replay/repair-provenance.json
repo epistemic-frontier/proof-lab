@@ -1,0 +1,34 @@
+{
+  "schema": "proof-lab.proof-trace-origins.v1",
+  "merco-author.jsonl": {
+    "trace_sha256": "db66d48081f3fdb9d94edf401e92e69b247eec3945b4d20166740d2ba8e268b9",
+    "revisions": [
+      "live_authored_submission"
+    ]
+  },
+  "syl5com-repair.jsonl": {
+    "trace_sha256": "8acf6660791095e258d97da68494a708f5b85136f1a227383433527cfd69ef45",
+    "revisions": [
+      "reconstruction_of_failed_source_inference",
+      "live_authored_repair"
+    ],
+    "upstream": {
+      "project": "epistemic-frontier/metamath-logic",
+      "commit": "18eb9fd0b91cc5617443566868921c5af1b05bf4",
+      "path": "src/logic/propositional/hilbert/implication.py",
+      "source_sha256": "d55c40b02f3bd0ee6cd4465e42e1f3fdc6b76db1a412c5cb3fb4373e71c7ac6c",
+      "packages": {
+        "metamath-logic": "0.0.3",
+        "metamath-prelude": "0.0.3",
+        "proof-scaffold": "0.0.7"
+      },
+      "observed_error": {
+        "type": "PreludeShapeError",
+        "message": "mp: antecedent mismatch (token-level)",
+        "line": 471,
+        "call": "s4 = lb.mp(\"s4\", s2, s3, \"MP s2, s3\")"
+      }
+    },
+    "projection": "The historical builder stopped at s4. The normal RPN reconstruction derives the formula written at s2 using syl on hyp2 and A1 before applying the historical s4 modus ponens. The historical source named syl5 at s2."
+  }
+}

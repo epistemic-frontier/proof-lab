@@ -16,11 +16,16 @@ from placement import MODES, measure
 from distinct_stream import digest, encode
 from revision_replay import Edit, replay_options, verdict
 from skfd.proof.agent_handoff import Handoff
+from skfd.proof.integration import rebuild_committed
 from skfd.proof.session import ProofSession
 from skfd.proof.workspace import ProofWorkspace
+from skfd.verifier.aggregate import run_all
 
 TARGET = "minimp-syllsimp"
 REMOVE = {"mp2", "mp2b"}
+SYL = "syl5com"
+MERCO = "mercolem6"
+MERCO_RULES = {"wi", "ax-1", "ax-2", "ax-mp", "pm2.04", "pm2.43", "syl"}
 
 
 def binding(session: ProofSession) -> dict[str, object]:
@@ -101,9 +106,53 @@ def cold_reference(
             expected.append(feedback)
     if not edits or expected[-1]["status"] != "accepted_locally":
         raise ValueError("trace has no accepted final revision")
-    if set(proof) != set(session.proof_tokens) - REMOVE:
+    if session.environment.target == MERCO:
+        allowed = MERCO_RULES | {"wph", "wps", "wch"}
+        if len(proof) >= len(session.proof_tokens) or set(proof) - allowed:
+            raise ValueError("expected a shorter proof using the admitted implication rules")
+    elif session.environment.target == SYL:
+        if proof == session.proof_tokens:
+            raise ValueError("expected a new derivation of the pinned statement")
+    elif set(proof) != set(session.proof_tokens) - REMOVE:
         raise ValueError("final proof did not remove exactly the two designated rule labels")
     return edits, expected, proof
+
+
+def rejected_artifacts(
+    seed: bytes,
+    session: ProofSession,
+    edits: list[Edit],
+    expected: list[dict[str, object]],
+    knife: Path,
+    root: Path,
+) -> list[dict[str, object]]:
+    proof = session.proof_tokens
+    target = session.environment.target
+    records = []
+    for (start, stop, steps), feedback in zip(edits, expected, strict=True):
+        proof = proof[:start] + steps + proof[stop:]
+        if feedback["status"] != "rejected":
+            continue
+        artifact = rebuild_committed(seed, session.environment.digest, {target: proof})
+        path = root / "candidate.mm"
+        path.write_bytes(artifact)
+        codes = {}
+        commands = {
+            "mmverify": [sys.executable, "-m", "skfd.verifier.mmverify"],
+            "knife": [str(knife), "--verify"],
+        }
+        for result in run_all(path, commands.items()):
+            if not result.completed or result.returncode != 1 or target not in result.output:
+                raise ValueError(f"{result.name} did not reject the named theorem")
+            codes[result.name] = result.returncode
+        records.append(
+            {
+                "revision": feedback["revision"],
+                "artifact_sha256": digest(artifact),
+                "verifiers": codes,
+            }
+        )
+    return records
 
 
 def replay(args: argparse.Namespace, task: Path, root: Path) -> dict[str, Any]:
@@ -115,17 +164,22 @@ def replay(args: argparse.Namespace, task: Path, root: Path) -> dict[str, Any]:
     seed_record = root / "seed-verification.json"
     if base.verify(args.knife, seed_record, final=True) != args.seed.read_bytes():
         raise ValueError("unexpected verified seed")
-    session = base.workspace.session(TARGET)
+    session = base.workspace.session(args.target)
     edits, expected, proof = cold_reference(args.trace, session)
+    rejected = rejected_artifacts(
+        args.seed.read_bytes(), session, edits, expected, args.knife, root
+    )
     work = {}
     traces = {}
     receipts = {}
     with adapter.checkpoint_image(session) as image:
         for arm, mode in MODES.items():
             handoff = Handoff.load(task)
-            s = handoff.workspace.session(TARGET)
+            s = handoff.workspace.session(args.target)
             trace: list[list[int | None]] = []
-            with adapter.shared_replay(args.extension, {TARGET: image}, **replay_options(mode)):
+            with adapter.shared_replay(
+                args.extension, {args.target: image}, **replay_options(mode)
+            ):
                 work[arm] = integrate(s, edits, expected, proof, None if arm == "off" else trace)
             traces[arm] = trace
             record_path = root / f"{arm}-verification.json"
@@ -134,15 +188,16 @@ def replay(args: argparse.Namespace, task: Path, root: Path) -> dict[str, Any]:
             sha = digest(artifact)
             if sha != receipt["artifact_sha256"] or sha != receipt["cold_rebuild_sha256"]:
                 raise ValueError(f"{arm}: final artifact digest mismatch")
-            reopened = ProofWorkspace(artifact, verified_sha256=sha, helpers={TARGET: set()})
-            if reopened.session(TARGET).proof_tokens != proof:
+            reopened = ProofWorkspace(artifact, verified_sha256=sha, helpers={args.target: set()})
+            if reopened.session(args.target).proof_tokens != proof:
                 raise ValueError(f"{arm}: emitted proof differs from the last submission")
             receipts[arm] = receipt
             if receipts[arm] != receipts["off"]:
                 raise ValueError("checkpoint placements produced different release evidence")
-        rounds = measure(args, task, TARGET, image, edits, expected, s.proof_hash, work)
+        rounds = measure(args, task, args.target, image, edits, expected, s.proof_hash, work)
     return {
         "schema": "proof-lab.author-replay.v1",
+        **({"rejected_artifacts": rejected} if rejected else {}),
         "trace_sha256": digest(args.trace.read_bytes()),
         "image_sha256": image[1],
         "adapter_sha256": digest(args.adapter.read_bytes()),
@@ -163,6 +218,7 @@ if __name__ == "__main__":
         cmd = sub.add_parser(action)
         cmd.add_argument("seed", type=Path)
         cmd.add_argument("trace", type=Path)
+        cmd.add_argument("--target", choices=(TARGET, MERCO, SYL), default=TARGET)
         if action == "replay":
             for field in ("adapter", "extension", "knife"):
                 cmd.add_argument(field, type=Path)
@@ -171,7 +227,16 @@ if __name__ == "__main__":
     with TemporaryDirectory() as directory:
         root = Path(directory)
         task, _ = prepare(args, root)
+        if args.target != TARGET:
+            manifest = json.loads(task.read_bytes())
+            if args.target == SYL:
+                manifest["targets"][SYL] = ["wi", "ax-1", "ax-2", "ax-mp", "syl", "syl5", "com12"]
+                with Path(manifest["expected_exports"]).open("ab") as out:
+                    out.write(Path(__file__).with_name("syl5com-export.policy").read_bytes())
+            else:
+                manifest["targets"][MERCO] = sorted(MERCO_RULES)
+            task.write_bytes(encode(manifest))
         if args.action == "record":
-            record(Handoff.load(task).workspace.session(TARGET), args.trace)
+            record(Handoff.load(task).workspace.session(args.target), args.trace)
         else:
             print(json.dumps(replay(args, task, root), indent=2))

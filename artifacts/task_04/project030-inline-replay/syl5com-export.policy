@@ -1,0 +1,4 @@
+
+${ sc.first $e |- ( ph -> ps ) $.
+   sc.second $e |- ( ch -> ( ps -> th ) ) $.
+   syl5com $a |- ( ph -> ( ch -> th ) ) $. $}
