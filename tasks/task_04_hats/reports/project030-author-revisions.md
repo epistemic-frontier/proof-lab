@@ -52,3 +52,5 @@ PYTHONHASHSEED=7 "$SCAFFOLD/.venv/bin/python" "$D/author_trace.py" replay \
 ```
 
 To capture another attempt on this target, use `record "$SEED" "$NEW_TRACE"` and send one JSON array `[start, stop, labels]` per line on standard input. Read each verdict from standard output before choosing the next edit. The recorder exclusively creates the trace file, flushes each checked revision and releases the local attempt at EOF. Replay cold-checks the hash chain, compares each diagnostic, and enforces the two-rule refactor goal before release.
+
+A follow-up reproduces a historical antecedent mismatch, records where the author restarted, and retains an independent 96-step first-pass rewrite. [Diagnostic and repair traces](project030-diagnostic-repair.md)
