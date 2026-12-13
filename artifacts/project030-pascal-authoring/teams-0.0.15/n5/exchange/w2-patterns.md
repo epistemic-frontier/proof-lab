@@ -1,0 +1,7 @@
+## Cyclic expansion of the determinant
+
+Use displayed 1763 as the entire assertion of a scoped helper on K,L,M,N,O,P,Q,R,S. Supply nine hypotheses in that order for complex membership. For the seed helper proof extract the RPN subproof rooted at display 1763 and replace the full membership subtrees by fresh helper hypotheses. Their roots, in KLMNOPQRS order, are 135,138,152,139,136,146,151,147,144. Every essential leaf of the extracted proof is one of these; no vector or real hypotheses are needed.
+
+Call this helper at 1763 with KLMNOPQRS (identity). Call it again with QRSKLMNOP and apply eqcomi to obtain 1451. This permutation was checked token by token against both displayed equalities. The two roots of the original DAG can both be cut. The remaining reachable target has 1532 displayed steps; helper including its nine hypothesis steps has 183. Three new calls yield an estimated 1718 combined steps, a reduction of 51. This estimate is prior to any other team changes. The script w2/cyclic.py reproduces the equality and dependency counts.
+
+Optional bigger extraction if constructing a generalized helper from algebraic rules: 728,834,965 are three exact instances of distribution of a scalar times the difference of two three-term linear forms times a scalar. Positive monomials have order (((a*b)*x)*n), negatives order -(((a*b)*k)*y). The two final scalars x,y alias different internal variables in each caller. Naive textual substitution of the 728 subproof fails to separate those aliases. A direct cyclic helper at 1763 avoids this obligation.

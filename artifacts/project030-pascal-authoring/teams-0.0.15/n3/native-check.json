@@ -1,0 +1,30 @@
+{
+  "seed_sha256": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+  "target": "cramertripp",
+  "statement_hash": "d7b883c5c2363de2cb9165f9e05a4d994af66f0cbdfdef2e14d69c93bc005a3d",
+  "contract_digest": "fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a",
+  "environment_hash": "4256ce17f62833263f8a666ac755dd4cd3da73667aec362d427053a4fd8fbc06",
+  "candidate_sha256": "154718b9462ec5c12b2d4e3245a9adc5a0e6361df8f15d3ea1189836f29b923d",
+  "rpn_sha256": "df0c38e13514c8e2835a41866662fc23656ba415e2b10520ce0c71cd87122195",
+  "proof_hash": "56d19dd7dc2e975ebd91c7089ef405be4688bd96a41c6ffc559a1aa7ac867b2d",
+  "status": "accepted_locally",
+  "last_check_backend": "native",
+  "checked_rpn_steps": 71513,
+  "reused_rpn_steps": 0,
+  "total_rpn_steps": 71513,
+  "snapshot_digest": "5a4d4ed54ff10ac759677cf28d70ffb9036ac09cb4aeac668fee4ea0dacc8ad6",
+  "diagnostic": null,
+  "proof_body_sha256": "3ed284516f1ad7f124d2a857639fb56f7cdba989148cb8f0406b74291b731dce",
+  "augmented_seed_sha256": "5a4d4ed54ff10ac759677cf28d70ffb9036ac09cb4aeac668fee4ea0dacc8ad6",
+  "helpers_file_sha256": "0a35510c43d4a0696323bad1b96fb65a0935d50de044f9f8a56c9ab661b28b7d",
+  "helper_native_check": {
+    "label": "cofac2minor",
+    "status": "accepted_locally",
+    "diagnostic": "None",
+    "backend": "native",
+    "rpn_length": 31474
+  },
+  "helper_contract": "cofac2minor requires K,L,M,N,O,P,Q,R,S real. Three cyclic instances prove the complementary minors. It is scoped and proved before cramertripp.",
+  "previous_check_backend": "python",
+  "native_input": "Re-expanded from final/candidate.proof using its actual compressed label table; RPN digest matched the authored tree."
+}

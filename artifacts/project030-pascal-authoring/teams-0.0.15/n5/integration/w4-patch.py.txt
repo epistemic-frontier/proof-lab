@@ -1,0 +1,20 @@
+"""Use cyclic invariance for both scalar triple product reorderings."""
+from pathlib import Path
+
+HELPERS = Path(__file__).with_name("helper.mm").read_text()
+REFS = ["cramertrippcyc", "eqcomi"]
+MEMBERS = (135, 138, 152, 139, 136, 146, 151, 147, 144)
+
+
+def patch(g):
+    variables = "KLMNOPQRS"
+    members = dict(zip(variables, (g.step[i] for i in MEMBERS), strict=True))
+
+    def cyclic(order):
+        return g.calc("cramertrippcyc", *(members[v] for v in order),
+                      sub={original: g.node("c" + new)
+                           for original, new in zip(variables, order, strict=True)})
+
+    g.use(1763, cyclic(variables))
+    rotated = cyclic("QRSKLMNOP")
+    g.use(1451, g.calc("eqcomi", rotated, goal=g.step[1451].expr))

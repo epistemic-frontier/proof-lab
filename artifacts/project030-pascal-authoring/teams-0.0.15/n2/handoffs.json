@@ -1,0 +1,19 @@
+[
+  {
+    "source": "w2/helpers.mm",
+    "sha256": "82092958702ad56df7cb7aaba5f6773b953125549e997fc4ca7f04af9a81e5c7",
+    "bytes": 2584,
+    "verbatim_in_final_helpers": true
+  },
+  {
+    "source": "w2/replacements.json",
+    "sha256": "5a13bbedd7c0a963c3a661e889e5ddfa9b0f52478708c30da86e0b42b83b2247",
+    "bytes": 43825
+  },
+  {
+    "source": "w1/deliver.py",
+    "sha256": "f0ffa2958eac9e0b4dcdf17112a57d58656ec34a6e0412b7b6fb0c2c9a4c2b48",
+    "bytes": 1337,
+    "archived_as": "integration/w1-deliver.py.txt"
+  }
+]

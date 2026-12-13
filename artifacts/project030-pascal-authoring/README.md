@@ -68,3 +68,7 @@ A/replay-public-api.sh /tmp/pascal-5535-seed.mm "$METAMATH" /tmp/pascal-public-a
 ```
 
 这次兼容性重放得到同一个全库 SHA-256 `a9396a6db827a350859e0b5cd053719fb2ee12b41f846bbbb075a13e029b355e`。Metamath C、metamath-knife 和 mmverify 均通过。显示步数为主定理 249 步，加上两个引理的 97 步和 80 步，共 426 步。上表的创作耗时取自首次独立试验。
+
+## 多作者协作实验
+
+同一条 `cramertripp` 也用于测量 1、2、3、5 名作者合作重构一份证明的用时。新实验固定使用 ProofScaffold 0.0.15、原生包和发布的 skill，保留了各组的最终证明、全库验证与作者交接计时。[实验报告与重放方法](teams-0.0.15/README.md)

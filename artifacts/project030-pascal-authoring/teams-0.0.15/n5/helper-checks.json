@@ -1,0 +1,47 @@
+[
+  {
+    "target": "cramertrippcyc",
+    "last_check_backend": "native",
+    "status": "accepted_locally",
+    "checked_rpn_steps": 9539,
+    "reused_rpn_steps": 0,
+    "total_rpn_steps": 9539,
+    "rpn_sha256": "c7ad67933e8f3e49e277528c5814673e5682b2bafc521f73ed66f0cce7fdccc9",
+    "environment_sha256": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de",
+    "statement_hash": "1812e792906b72c60e5b247aee756f18c290ecf58738f0e640a8ed3173e66e4a",
+    "contract_digest": "04e2831ea2866d82c23909c35a77e6dc72c284e922c8e09cbeaef69f42ac315c",
+    "base_version": 0,
+    "revision": 1,
+    "snapshot_digest": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de"
+  },
+  {
+    "target": "cramertripp-mul3eq",
+    "last_check_backend": "native",
+    "status": "accepted_locally",
+    "checked_rpn_steps": 22,
+    "reused_rpn_steps": 0,
+    "total_rpn_steps": 22,
+    "rpn_sha256": "3fe37cf1895f303a262494a9c2fc55e3cf0bb067dfe881d7b8478e7d13f26a91",
+    "environment_sha256": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de",
+    "statement_hash": "eb640f460a91b17bc3da3ec5880b1b0becd697b4f3f9ff3ec2b9c1f9ef18b48f",
+    "contract_digest": "84d1ab65619413c862782b86bc4ea334724d0bf849d1b35aa694c14536c8e147",
+    "base_version": 0,
+    "revision": 1,
+    "snapshot_digest": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de"
+  },
+  {
+    "target": "cramertripp-baccab",
+    "last_check_backend": "native",
+    "status": "accepted_locally",
+    "checked_rpn_steps": 7138,
+    "reused_rpn_steps": 0,
+    "total_rpn_steps": 7138,
+    "rpn_sha256": "359e9c701a26eda4f4682af78170a069ea0e7cb322539c592827d795ec050992",
+    "environment_sha256": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de",
+    "statement_hash": "0f19aa2f1a9bd79651c5a2a383dc3f1388bd55b2cf8e6c920313a25e34ee9bd3",
+    "contract_digest": "e83518cb9b65c7eef8dbda4fc6238fc0b87b0155f77b2faf3114d25519ad49db",
+    "base_version": 0,
+    "revision": 1,
+    "snapshot_digest": "d898e4b5bfc7000a68f391b55c85892a7bc1d2a2cc56cba0bf7fd1341cbd11de"
+  }
+]

@@ -1,0 +1,305 @@
+{
+  "group": "n5",
+  "author_count": 5,
+  "release_ns": 1797071342719590547,
+  "deadline_ns": 1797072242719590547,
+  "workers": {
+    "w1": {
+      "first_command_ns": 1797071356825905846,
+      "slot_available_ns": 1797071342719590547,
+      "completion_event_ns": 1797072004135757578,
+      "host_launch_request_ns": 1797071342719590547,
+      "release_to_start_s": 14.106315299,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 14.106315299,
+      "host_author": "/root/scale5_w1"
+    },
+    "w2": {
+      "first_command_ns": 1797071364089129062,
+      "slot_available_ns": 1797071342719590547,
+      "completion_event_ns": 1797071493502837943,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 21.369538515,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 21.369538515,
+      "host_author": "/root/scale5_w2"
+    },
+    "w3": {
+      "first_command_ns": 1797071370824191528,
+      "slot_available_ns": 1797071342719590547,
+      "completion_event_ns": 1797071471529554366,
+      "host_launch_request_ns": null,
+      "release_to_start_s": 28.104600981,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 28.104600981,
+      "host_author": "/root/scale5_w3"
+    },
+    "w4": {
+      "first_command_ns": 1797071492775667033,
+      "slot_available_ns": 1797071471529554366,
+      "completion_event_ns": 1797071603925872448,
+      "host_launch_request_ns": 1797071481510659962,
+      "release_to_start_s": 150.056076486,
+      "capacity_queue_s": 128.809963819,
+      "slot_to_start_s": 21.246112667,
+      "host_author": "/root/scale5_w4",
+      "slot_freed_by": "w3"
+    },
+    "w5": {
+      "first_command_ns": 1797071512674316392,
+      "slot_available_ns": 1797071493502837943,
+      "completion_event_ns": 1797071690761873567,
+      "host_launch_request_ns": 1797071499785496267,
+      "release_to_start_s": 169.954725845,
+      "capacity_queue_s": 150.783247396,
+      "slot_to_start_s": 19.171478449,
+      "host_author": "/root/scale5_w5",
+      "slot_freed_by": "w2"
+    }
+  },
+  "events": [
+    {
+      "time_ns": 1797071356825905846,
+      "worker": "w1",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071364089129062,
+      "worker": "w2",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071370824191528,
+      "worker": "w3",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071375475681467,
+      "worker": "w3",
+      "kind": "contract",
+      "detail": "w3rules identify seed rewrite rules for early steps"
+    },
+    {
+      "time_ns": 1797071375712868126,
+      "worker": "w2",
+      "kind": "contract",
+      "detail": "patterns algebraic helper roots for w4"
+    },
+    {
+      "time_ns": 1797071396976258092,
+      "worker": "w1",
+      "kind": "contract",
+      "detail": "dagapi original display-number keyed typed proof DAG; w2/w4 late algebra, w3/w5 early RRfld; w1 integration and shortening"
+    },
+    {
+      "time_ns": 1797071397035506520,
+      "worker": "w1",
+      "kind": "send",
+      "detail": "dagapi assignments and node interfaces in exchange/assignments-w1.md"
+    },
+    {
+      "time_ns": 1797071459051936475,
+      "worker": "w3",
+      "kind": "send",
+      "detail": "w3rules exact 64 specialization and tested 134 replacement in w3/step134.rpn, w5 extraction brief in exchange/w3-rules.md"
+    },
+    {
+      "time_ns": 1797071471529554366,
+      "worker": "w3",
+      "kind": "done",
+      "detail": "w3rules delivered tested subproof and helper interface"
+    },
+    {
+      "time_ns": 1797071472991899037,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "w3rules checked direct binder and RRfld replacement passed to w5"
+    },
+    {
+      "time_ns": 1797071481559460522,
+      "worker": "w2",
+      "kind": "send",
+      "detail": "cycdet exchange/w2-patterns.md to w1 and w4; root1763 CC contract, both call sites checked"
+    },
+    {
+      "time_ns": 1797071492775667033,
+      "worker": "w4",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071493502837943,
+      "worker": "w2",
+      "kind": "done",
+      "detail": "cycdet checked contract and projection delivered to lead for successor"
+    },
+    {
+      "time_ns": 1797071500904614173,
+      "worker": "w4",
+      "kind": "receive",
+      "detail": "cycdet checked cyclic determinant refactoring from w2"
+    },
+    {
+      "time_ns": 1797071512674316392,
+      "worker": "w5",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071514749291114,
+      "worker": "w4",
+      "kind": "contract",
+      "detail": "cychelper cramertrippcyc: nine CC hypotheses, ordered KLMNOPQRS; conclusion displayed 1763; used at 1763 and 1451 via eqcomi"
+    },
+    {
+      "time_ns": 1797071519532857426,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "cycdet validated row-cycle substitutions and display analysis for w4"
+    },
+    {
+      "time_ns": 1797071522959988222,
+      "worker": "w5",
+      "kind": "receive",
+      "detail": "dagapi consuming proof graph interface from w1 assignment"
+    },
+    {
+      "time_ns": 1797071522999781535,
+      "worker": "w5",
+      "kind": "receive",
+      "detail": "w3rules consuming tested binder instantiation and product-congruence inputs"
+    },
+    {
+      "time_ns": 1797071528226452412,
+      "worker": "w4",
+      "kind": "receive",
+      "detail": "dagapi read shared w1/dag.py to instantiate and test helper"
+    },
+    {
+      "time_ns": 1797071559083103978,
+      "worker": "w5",
+      "kind": "contract",
+      "detail": "mul3eq class A B C F G; from F=G prove ((A F B) F C)=((A G B) G C), no disjoints; w5 target step 134 six uses"
+    },
+    {
+      "time_ns": 1797071603887801062,
+      "worker": "w4",
+      "kind": "send",
+      "detail": "w4cyclic tested patch.py plus native-verified helper.mm; shared graph changes 1451/1763 and 1535 remaining target steps"
+    },
+    {
+      "time_ns": 1797071603925872448,
+      "worker": "w4",
+      "kind": "done",
+      "detail": "w4cyclic delivered reusable checked algebra helper and both checked substitutions"
+    },
+    {
+      "time_ns": 1797071623524685259,
+      "worker": "w5",
+      "kind": "send",
+      "detail": "w5early w5/patch.py tested replacements 64 and 134 with cramertripp-mul3eq; 64 to 40 nodes and 70 to 18 respectively; final factoring in progress"
+    },
+    {
+      "time_ns": 1797071678004773991,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "w4cyclic reviewed cyclic helper, native receipt and checked calls"
+    },
+    {
+      "time_ns": 1797071690689094175,
+      "worker": "w5",
+      "kind": "integrate",
+      "detail": "w3rules checked binder at 64 and compressed six triple products at 134 in shared Graph"
+    },
+    {
+      "time_ns": 1797071690727187739,
+      "worker": "w5",
+      "kind": "send",
+      "detail": "w5patch tested w5/patch.py, check.log and exchange/w5-final.md, four target overrides and a native-checked 22-step helper"
+    },
+    {
+      "time_ns": 1797071690761873567,
+      "worker": "w5",
+      "kind": "done",
+      "detail": "w5patch handed off complete replacements for 64,134,1577,1677; target 1634 DAG nodes alone plus four helper display nodes"
+    },
+    {
+      "time_ns": 1797071723961844029,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "w5early binder instantiation and nested RRfld operator replacement DAG counts"
+    },
+    {
+      "time_ns": 1797071723996302643,
+      "worker": "w1",
+      "kind": "receive",
+      "detail": "w5patch checked four region patch and triple congruence helper; accepted 22 native helper steps"
+    },
+    {
+      "time_ns": 1797071831445837526,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "w4cyclic integrated both cyclic calls and used a repeated-row substitution to prove the zero contraction"
+    },
+    {
+      "time_ns": 1797071831492554051,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "w5patch composed w3-derived binder and field conversion with w5 zero/factoring patches and w1 scalar BAC-CAB"
+    },
+    {
+      "time_ns": 1797072004135757578,
+      "worker": "w1",
+      "kind": "done",
+      "detail": "accepted 780 total at 638.556 s; final review, target native receipt, both whole-database verifications recorded"
+    }
+  ],
+  "submissions": [
+    {
+      "started_ns": 1797071844321125477,
+      "accepted": false,
+      "steps": {
+        "cramertrippcyc": 460,
+        "cramertripp-mul3eq": 4,
+        "cramertripp-baccab": 345,
+        "cramertripp": 2567
+      },
+      "total_steps": 3376,
+      "artifact_sha256": "d847dbc18ae1c902f7518e2d8be63440afa83f37e5f7ba52837e39c339b3c38a",
+      "proof_bytes": 251487,
+      "helper_bytes": 83009,
+      "error": "candidate must reduce total displayed steps including new helpers",
+      "finished_ns": 1797071857717472756
+    },
+    {
+      "started_ns": 1797071928072215688,
+      "accepted": false,
+      "error": "metamath verification failed; see display.txt",
+      "finished_ns": 1797071939466379784
+    },
+    {
+      "started_ns": 1797071967861944156,
+      "accepted": true,
+      "steps": {
+        "cramertrippcyc": 183,
+        "cramertripp-mul3eq": 4,
+        "cramertripp-baccab": 196,
+        "cramertripp": 397
+      },
+      "total_steps": 780,
+      "artifact_sha256": "26df13b01ff7f86106fbb7defacbaaa379848817bb2c05ae5b33e3f05324f174",
+      "proof_bytes": 7206,
+      "helper_bytes": 6732,
+      "finished_ns": 1797071981275483181
+    }
+  ],
+  "qualified": true,
+  "seconds_to_first_qualified": 638.555892634,
+  "seconds_to_first_submission": 501.60153493,
+  "final_verification_s": 13.413539025,
+  "native_receipt_mtime_ns": 1797071967774388872,
+  "seconds_to_persisted_native_and_judge": 638.555892634
+}

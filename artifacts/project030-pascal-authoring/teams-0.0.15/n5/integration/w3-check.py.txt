@@ -1,0 +1,44 @@
+from pathlib import Path
+from skfd.proof import TheoremSlice, apply_rule
+
+base=Path(__file__).resolve().parents[2]/'input'
+e=TheoremSlice.for_authoring((base/'seed.mm').read_bytes(),'cramertripp', verified_sha256='c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff', references='pascalbrlem10 oveqi oveq123i remulr eqcomi eqid negeqi oveq12i co cfv cmulr cmul crefld caddc cneg cmin ctripp'.split())
+steps={int(s.split()[0]):tuple(s[s.index('|-'):].split()) for s in (base/'cramertripp-steps.txt').read_text().splitlines() if '|-' in s}
+keys=(24,25,26,33,38,41,46,50,53,56,59,62)
+args={k:('class',)+steps[i][1:-2] for k,i in zip('ABCDEFGHI',keys[3:])}
+args.update({k:('class',k) for k in 'XYZ'})
+args['k']=('setvar','j')
+c=e.imports['pascalbrlem10']
+result=apply_rule(e,'pascalbrlem10',[args[h.formula[1]] for h in c.hypotheses if h.kind=='$f']+[steps[i] for i in keys])
+assert result==steps[64]
+
+def term(label,*operands):
+    return (apply_rule(e,label,[t[0] for t in operands]),tuple(x for t in operands for x in t[1])+(label,))
+def var(x):return term('c'+x)
+def ov(l,o,r):return term('co',l,r,o)
+def fv(f,x):return term('cfv',x,f)
+def save(name,t):Path(name).write_text(' '.join(t[1])+'\n')
+f=fv(term('cmulr'),term('crefld'))
+m=term('cmul')
+add=term('caddc')
+def neg(t):return term('cneg',t)
+op_eq=term('eqcomi',m,f,term('remulr'))
+def prod3(a,b,c):
+    left=ov(a,f,b)
+    right=ov(a,m,b)
+    inner=term('oveqi',f,m,a,b,op_eq)
+    return (ov(left,f,c),ov(right,m,c),term('oveq123i',left,c,right,c,f,m,inner,term('eqid',c),op_eq))
+D={key:ov(ov(var(a),m,var(b)),term('cmin'),ov(var(c),m,var(d))) for key,(a,b,c,d) in zip('ABCDEFGHI',('OSPR','PQNS','NROQ','RMSL','SKQM','QLRK','LPMO','MNKP','KOLN'))}
+parts=[prod3(*(D[k] for k in seq)) for seq in ('AEI','DBI','GEC','AHF','DHC','GBF')]
+left,right,proof=parts[0]
+for index,(l,r,p) in enumerate(parts[1:],1):
+    if index<=3:
+        p=term('negeqi',l,r,p)
+        l,r=neg(l),neg(r)
+    proof=term('oveq12i',left,right,l,r,add,proof,p)
+    left,right=ov(left,add,l),ov(right,add,r)
+tr=ov(var('Y'),fv(term('ctripp'),var('X')),var('Z'))
+p=term('oveq123i',left,tr,right,tr,f,m,proof,term('eqid',tr),op_eq)
+assert p[0]==steps[134]
+save('step134.rpn',p)
+print('Verified the formula of each application and exact display rows 64 and 134.',len(p[1]),'RPN steps for 134.')

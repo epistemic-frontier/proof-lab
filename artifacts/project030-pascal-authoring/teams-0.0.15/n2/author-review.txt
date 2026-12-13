@@ -1,0 +1,22 @@
+# Cramer-coordinate covariance of the scalar triple product
+
+The first submission passed both whole-database verifiers. Metamath C counted 262 displayed steps in `cramertripp`, 82 in `cramercofcyc`, and 139 in `crossp3coord`. Together they use 483 steps, down from 1,769. The public variables, hypotheses, disjointness conditions and conclusion of Jiamin Zhao's theorem are preserved.
+
+## Mathematical argument
+
+Write a, b, c for the three input coordinate rows. The matrix of the Cramer-coordinate map has rows b × c, c × a and a × b. The existing transformation theorem `pascalbrlem10` multiplies a scalar triple product by the determinant of that map. Instantiating its bound index directly with j gives the mapping terms in the public statement.
+
+The two library determinant expansions `pascalbrlem9` and `pascalbrmdet` describe the same real matrix. Together they replace the six signed terms with an expansion grouped by the first row. The remaining computation is the scalar identity
+
+    (b × c) · ((c × a) × (a × b)) = D²,    D = (a × b) · c.
+
+The helper `crossp3coord` proves the first component of the vector triple-product identity x × (y × z) = (x · z)y − (x · y)z over complex coordinate scalars. Three instantiations by cyclic coordinate rotation evaluate the inner cross product.
+
+The helper `cramercofcyc` proves cyclic invariance of (a × b) · c over complex coordinate scalars. It distributes the three cofactor products, collects positive and negative terms with `addsub4i`, and rotates the three-factor monomials using `mulrot3i`. In the main proof, cyclic invariance identifies (c × a) · b with D, and puts the repeated row in (c × a) · a into the factor a × a. Each component of a × a is zero by commutativity and subtraction of equals. Distributing the remaining scalar D and applying cyclic invariance once more gives D². The calculation uses multiplication, addition and subtraction throughout, including at D = 0.
+
+## Authorship and verification
+
+- Worker 1 built the ProofScaffold proof graph from the pinned normal RPN with `TheoremSlice.for_authoring` and `apply_rule`. Worker 1 proved the cyclic helper, derived the repeated-row and scalar-factoring steps, instantiated the original covariance lemma directly, integrated the determinant bridge, compressed the result and submitted the complete target. See [algebra.py](../w1/algebra.py), [solve.py](../w1/solve.py) and [deliver.py](../w1/deliver.py).
+- Worker 2 proved `crossp3coord`, combined the two determinant expansions and supplied its three component applications as a reusable RPN fragment. The handoff used `@N` for original displayed closure proofs and supplied the equality from the raw real-field expansion to the right side of original step 1270. See [bridge.py](../w2/bridge.py), [the RPN handoff](../w2/replacements.json) and [the helper check](../w2/helper.log).
+- Each helper has nine scoped complex-membership hypotheses. Their provisional contracts during authoring are fully discharged by the two proofs in [helpers.mm](helpers.mm). The target supplies each real-to-complex closure proof on application.
+- The closed target's native ProofScaffold check accepted all 27,301 expanded RPN steps with zero reused. Its artifact SHA-256 matches the independent judge's artifact SHA-256. See [native-check.json](native-check.json), [the submitted target](candidate.proof), [the judge result](submissions/834d2581b9684efcb1dcabc2e796cef6/result.json), [the displayed proofs](submissions/834d2581b9684efcb1dcabc2e796cef6/display.txt) and [the Knife log](submissions/834d2581b9684efcb1dcabc2e796cef6/knife.log).

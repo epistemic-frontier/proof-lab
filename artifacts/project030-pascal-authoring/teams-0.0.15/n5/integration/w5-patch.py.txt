@@ -1,0 +1,110 @@
+"""Proof replacements for the determinant setup and final factoring step."""
+from pathlib import Path
+
+W = Path(__file__).resolve().parent
+TRIPLE = "cramertripp-mul3eq"
+REFS = [TRIPLE, "oveqi", "oveq123i", "eqid", "negeqi", "oveq12i", "eqcomi", "remulr"]
+
+# Changing a single operation on both levels of a triple product.
+HELPERS = """  ${
+    cramertripp-mul3eq.1 $e |- F = G $.
+    cramertripp-mul3eq $p |- ( ( A F B ) F C ) = ( ( A G B ) G C ) $=
+      cA cB cF co cC cA cB cG co cC cF cG
+      cF cG cA cB cramertripp-mul3eq.1 oveqi
+      cC eqid cramertripp-mul3eq.1 oveq123i $.
+  $}
+"""
+
+def patch(g):
+    args = list(g.step[63].ch)
+    args[4] = g.node("vj")
+    g.use(64, g.node("pascalbrlem10", *args))
+
+    # Consume the tested w3 proof. Replace its six repeated binary
+    # congruences with calls to the proved two-level congruence.
+    product_count = 0
+    def shorten(n):
+        nonlocal product_count
+        if n.label == "oveq123i" and n.ch[6].label == "oveqi":
+            ab, c, _, _, f, h, _, _, eq = n.ch
+            a, b, _ = ab.ch
+            replacement = g.node(TRIPLE, a, b, c, f, h, eq)
+            assert replacement.expr == n.expr
+            product_count += 1
+            return replacement
+        if n.expr[0] != "|-":
+            return n
+        return g.node(n.label, *(shorten(ch) for ch in n.ch))
+    converted = g.rpn((W.parent / "w3" / "step134.rpn").read_text().split())
+    g.use(134, shorten(converted))
+    assert product_count == 6
+
+    factor(g)
+
+REFS += ["mul12i", "subid1i", "adddii", "eqtr4i"]
+
+def factor(g):
+    """Drop three zero terms, move the common factor out of the sum."""
+    add, mul, minus, zero = (g.node(tag) for tag in ("caddc", "cmul", "cmin", "cc0"))
+    def ov(a, op, b):
+        return g.node("co", a, b, op)
+    def cc(a):
+        return g.form[("|-",) + a.expr[1:] + ("e.", "CC")]
+    def join(p, q):
+        a,b,n = p
+        b2,c,m = q
+        assert b is b2
+        return a,c,g.node("eqtri", a,b,c,n,m)
+    def lift2(a, op, p):
+        b,c,n = p
+        return ov(a,op,b),ov(a,op,c),g.node("oveq2i",b,c,a,op,n)
+    def together(p,q):
+        a,b,n = p
+        c,d,m = q
+        return ov(a,add,c),ov(b,add,d),g.node("oveq12i",a,b,c,d,add,n,m)
+    def reverse(p):
+        a,b,n = p
+        return b,a,g.node("eqcomi",a,b,n)
+    def distribute(f,t,u):
+        src = ov(f,mul,ov(t,add,u))
+        dest = ov(ov(f,mul,t),add,ov(f,mul,u))
+        return src,dest,g.node("adddii",f,t,u,cc(f),cc(t),cc(u))
+
+    lhs,_,rhs = g.step[1677].ch[:3]
+    ab,c,_ = lhs.ch
+    a,b,_ = ab.ch
+    f,scalar,_ = rhs.ch
+    partial,last,_ = scalar.ch
+    t,u,_ = partial.ch
+    def move(term):
+        coeff,minus_term,_ = term.ch
+        fk,zd,_ = minus_term.ch
+        _,k,_ = fk.ch
+        _,d,_ = zd.ch
+        vanished = (zd,zero,g.node("mul02i",d,cc(d)))
+        subzero = lift2(fk,minus,vanished)
+        nozero = join(subzero,(ov(fk,minus,zero),fk,g.node("subid1i",fk,cc(fk))))
+        swapped = (ov(coeff,mul,fk),ov(f,mul,ov(coeff,mul,k)),
+                   g.node("mul12i",coeff,f,k,cc(coeff),cc(f),cc(k)))
+        return join(lift2(coeff,mul,nozero),swapped)
+    simplified = together(together(move(a),move(b)),move(c))
+    first = reverse(distribute(f,t,u))
+    # Recombine the first two summands underneath addition.
+    left, right, p = first
+    third = ov(f,mul,last)
+    first = (ov(left,add,third),ov(right,add,third),
+             g.node("oveq1i",left,right,third,add,p))
+    if ("|-",) + partial.expr[1:] + ("e.", "CC") not in g.form:
+        g.node("addcli",t,u,cc(t),cc(u))
+    done = join(join(simplified, first),reverse(distribute(f,partial,last)))
+    g.use(1677,done[2])
+
+    # Change both coefficients directly through the three summands.
+    # Reuse the previously proved unconditional equalities at 1451 and 1562.
+    def uncondition(n):
+        if n.label == "a1i":
+            return n.ch[-1]
+        assert n.label in ("oveq1d","oveq2d","oveq12d")
+        return g.node(n.label[:-1] + "i", *(uncondition(t) if t.expr[0]=="|-" else t
+                                           for t in n.ch[1:]))
+    g.use(1577,uncondition(g.step[1576]))

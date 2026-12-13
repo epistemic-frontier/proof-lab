@@ -1,0 +1,488 @@
+SHOW PROOF cramercofcyc /lemmon /renumber /no_repeated_steps
+ 1 cramercofcyc.5  $e |- O e. CC
+ 2 cramercofcyc.9  $e |- S e. CC
+ 3 1,2 mulcli    $p |- ( O x. S ) e. CC
+ 4 cramercofcyc.6  $e |- P e. CC
+ 5 cramercofcyc.8  $e |- R e. CC
+ 6 4,5 mulcli    $p |- ( P x. R ) e. CC
+ 7 cramercofcyc.1  $e |- K e. CC
+ 8 3,6,7 subdiri  $p |- ( ( ( O x. S ) - ( P x. R ) ) x. K ) = ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) )
+ 9 cramercofcyc.7  $e |- Q e. CC
+10 4,9 mulcli    $p |- ( P x. Q ) e. CC
+11 cramercofcyc.4  $e |- N e. CC
+12 11,2 mulcli   $p |- ( N x. S ) e. CC
+13 cramercofcyc.2  $e |- L e. CC
+14 10,12,13 subdiri  $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. L ) = ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) )
+15 8,14 oveq12i  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) = ( ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) ) + ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) ) )
+16 11,5 mulcli   $p |- ( N x. R ) e. CC
+17 1,9 mulcli    $p |- ( O x. Q ) e. CC
+18 cramercofcyc.3  $e |- M e. CC
+19 16,17,18 subdiri  $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. M ) = ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) )
+20 15,19 oveq12i  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) = ( ( ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) ) + ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) ) ) + ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) ) )
+21 3,7 mulcli    $p |- ( ( O x. S ) x. K ) e. CC
+22 10,13 mulcli  $p |- ( ( P x. Q ) x. L ) e. CC
+23 6,7 mulcli    $p |- ( ( P x. R ) x. K ) e. CC
+24 12,13 mulcli  $p |- ( ( N x. S ) x. L ) e. CC
+25 21,22,23,24 addsub4i  $p |- ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) - ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) ) = ( ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) ) + ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) ) )
+26 25 eqcomi     $p |- ( ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) ) + ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) ) ) = ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) - ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) )
+27 26 oveq1i     $p |- ( ( ( ( ( O x. S ) x. K ) - ( ( P x. R ) x. K ) ) + ( ( ( P x. Q ) x. L ) - ( ( N x. S ) x. L ) ) ) + ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) ) ) = ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) - ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) ) + ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) ) )
+28 21,22 addcli  $p |- ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) e. CC
+29 16,18 mulcli  $p |- ( ( N x. R ) x. M ) e. CC
+30 23,24 addcli  $p |- ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) e. CC
+31 17,18 mulcli  $p |- ( ( O x. Q ) x. M ) e. CC
+32 28,29,30,31 addsub4i  $p |- ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) - ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) ) = ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) - ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) ) + ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) ) )
+33 32 eqcomi     $p |- ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) - ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) ) + ( ( ( N x. R ) x. M ) - ( ( O x. Q ) x. M ) ) ) = ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) - ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) )
+34 20,27,33 3eqtri  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) = ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) - ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) )
+35 1,2,7 mulrot3i  $p |- ( ( O x. S ) x. K ) = ( ( K x. O ) x. S )
+36 4,9,13 mulrot3i  $p |- ( ( P x. Q ) x. L ) = ( ( L x. P ) x. Q )
+37 35,36 oveq12i  $p |- ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) = ( ( ( K x. O ) x. S ) + ( ( L x. P ) x. Q ) )
+38 11,5,18 mulrot3i  $p |- ( ( N x. R ) x. M ) = ( ( M x. N ) x. R )
+39 37,38 oveq12i  $p |- ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) = ( ( ( ( K x. O ) x. S ) + ( ( L x. P ) x. Q ) ) + ( ( M x. N ) x. R ) )
+40 7,1 mulcli    $p |- ( K x. O ) e. CC
+41 40,2 mulcli   $p |- ( ( K x. O ) x. S ) e. CC
+42 13,4 mulcli   $p |- ( L x. P ) e. CC
+43 42,9 mulcli   $p |- ( ( L x. P ) x. Q ) e. CC
+44 41,43 addcomi  $p |- ( ( ( K x. O ) x. S ) + ( ( L x. P ) x. Q ) ) = ( ( ( L x. P ) x. Q ) + ( ( K x. O ) x. S ) )
+45 44 oveq1i     $p |- ( ( ( ( K x. O ) x. S ) + ( ( L x. P ) x. Q ) ) + ( ( M x. N ) x. R ) ) = ( ( ( ( L x. P ) x. Q ) + ( ( K x. O ) x. S ) ) + ( ( M x. N ) x. R ) )
+46 18,11 mulcli  $p |- ( M x. N ) e. CC
+47 46,5 mulcli   $p |- ( ( M x. N ) x. R ) e. CC
+48 43,41,47 add32i  $p |- ( ( ( ( L x. P ) x. Q ) + ( ( K x. O ) x. S ) ) + ( ( M x. N ) x. R ) ) = ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) )
+49 45,48 eqtri   $p |- ( ( ( ( K x. O ) x. S ) + ( ( L x. P ) x. Q ) ) + ( ( M x. N ) x. R ) ) = ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) )
+50 39,49 eqtri   $p |- ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) = ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) )
+51 4,5,7 mulrot3i  $p |- ( ( P x. R ) x. K ) = ( ( K x. P ) x. R )
+52 11,2,13 mulrot3i  $p |- ( ( N x. S ) x. L ) = ( ( L x. N ) x. S )
+53 51,52 oveq12i  $p |- ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) = ( ( ( K x. P ) x. R ) + ( ( L x. N ) x. S ) )
+54 1,9,18 mulrot3i  $p |- ( ( O x. Q ) x. M ) = ( ( M x. O ) x. Q )
+55 53,54 oveq12i  $p |- ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) = ( ( ( ( K x. P ) x. R ) + ( ( L x. N ) x. S ) ) + ( ( M x. O ) x. Q ) )
+56 7,4 mulcli    $p |- ( K x. P ) e. CC
+57 56,5 mulcli   $p |- ( ( K x. P ) x. R ) e. CC
+58 13,11 mulcli  $p |- ( L x. N ) e. CC
+59 58,2 mulcli   $p |- ( ( L x. N ) x. S ) e. CC
+60 18,1 mulcli   $p |- ( M x. O ) e. CC
+61 60,9 mulcli   $p |- ( ( M x. O ) x. Q ) e. CC
+62 57,59,61 add32i  $p |- ( ( ( ( K x. P ) x. R ) + ( ( L x. N ) x. S ) ) + ( ( M x. O ) x. Q ) ) = ( ( ( ( K x. P ) x. R ) + ( ( M x. O ) x. Q ) ) + ( ( L x. N ) x. S ) )
+63 57,61 addcomi  $p |- ( ( ( K x. P ) x. R ) + ( ( M x. O ) x. Q ) ) = ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) )
+64 63 oveq1i     $p |- ( ( ( ( K x. P ) x. R ) + ( ( M x. O ) x. Q ) ) + ( ( L x. N ) x. S ) ) = ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) )
+65 62,64 eqtri   $p |- ( ( ( ( K x. P ) x. R ) + ( ( L x. N ) x. S ) ) + ( ( M x. O ) x. Q ) ) = ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) )
+66 55,65 eqtri   $p |- ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) = ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) )
+67 50,66 oveq12i  $p |- ( ( ( ( ( O x. S ) x. K ) + ( ( P x. Q ) x. L ) ) + ( ( N x. R ) x. M ) ) - ( ( ( ( P x. R ) x. K ) + ( ( N x. S ) x. L ) ) + ( ( O x. Q ) x. M ) ) ) = ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) ) - ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) ) )
+68 42,60,9 subdiri  $p |- ( ( ( L x. P ) - ( M x. O ) ) x. Q ) = ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) )
+69 46,56,5 subdiri  $p |- ( ( ( M x. N ) - ( K x. P ) ) x. R ) = ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) )
+70 68,69 oveq12i  $p |- ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) = ( ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) ) + ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) ) )
+71 40,58,2 subdiri  $p |- ( ( ( K x. O ) - ( L x. N ) ) x. S ) = ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) )
+72 70,71 oveq12i  $p |- ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) = ( ( ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) ) + ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) ) ) + ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) ) )
+73 43,47,61,57 addsub4i  $p |- ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) - ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) ) = ( ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) ) + ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) ) )
+74 73 eqcomi     $p |- ( ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) ) + ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) ) ) = ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) - ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) )
+75 74 oveq1i     $p |- ( ( ( ( ( L x. P ) x. Q ) - ( ( M x. O ) x. Q ) ) + ( ( ( M x. N ) x. R ) - ( ( K x. P ) x. R ) ) ) + ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) ) ) = ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) - ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) ) + ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) ) )
+76 43,47 addcli  $p |- ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) e. CC
+77 61,57 addcli  $p |- ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) e. CC
+78 76,41,77,59 addsub4i  $p |- ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) ) - ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) ) ) = ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) - ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) ) + ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) ) )
+79 78 eqcomi     $p |- ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) - ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) ) + ( ( ( K x. O ) x. S ) - ( ( L x. N ) x. S ) ) ) = ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) ) - ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) ) )
+80 72,75,79 3eqtri  $p |- ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) = ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) ) - ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) ) )
+81 80 eqcomi     $p |- ( ( ( ( ( L x. P ) x. Q ) + ( ( M x. N ) x. R ) ) + ( ( K x. O ) x. S ) ) - ( ( ( ( M x. O ) x. Q ) + ( ( K x. P ) x. R ) ) + ( ( L x. N ) x. S ) ) ) = ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) )
+82 34,67,81 3eqtri  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) = ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) )
+
+SHOW PROOF crossp3coord /lemmon /renumber /no_repeated_steps
+  1 crossp3coord.d  $e |- D e. CC
+  2 crossp3coord.h  $e |- H e. CC
+  3 1,2 mulcli   $p |- ( D x. H ) e. CC
+  4 crossp3coord.e  $e |- E e. CC
+  5 crossp3coord.g  $e |- G e. CC
+  6 4,5 mulcli   $p |- ( E x. G ) e. CC
+  7 3,6 negsubi  $p |- ( ( D x. H ) + -u ( E x. G ) ) = ( ( D x. H ) - ( E x. G ) )
+  8 7 eqcomi     $p |- ( ( D x. H ) - ( E x. G ) ) = ( ( D x. H ) + -u ( E x. G ) )
+  9 8 oveq2i     $p |- ( B x. ( ( D x. H ) - ( E x. G ) ) ) = ( B x. ( ( D x. H ) + -u ( E x. G ) ) )
+ 10 crossp3coord.b  $e |- B e. CC
+ 11 6 negcli     $p |- -u ( E x. G ) e. CC
+ 12 10,3,11 adddii  $p |- ( B x. ( ( D x. H ) + -u ( E x. G ) ) ) = ( ( B x. ( D x. H ) ) + ( B x. -u ( E x. G ) ) )
+ 13 10,6 mulneg2i  $p |- ( B x. -u ( E x. G ) ) = -u ( B x. ( E x. G ) )
+ 14 13 oveq2i    $p |- ( ( B x. ( D x. H ) ) + ( B x. -u ( E x. G ) ) ) = ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) )
+ 15 12,14 eqtri  $p |- ( B x. ( ( D x. H ) + -u ( E x. G ) ) ) = ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) )
+ 16 9,15 eqtri   $p |- ( B x. ( ( D x. H ) - ( E x. G ) ) ) = ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) )
+ 17 crossp3coord.f  $e |- F e. CC
+ 18 17,5 mulcli  $p |- ( F x. G ) e. CC
+ 19 crossp3coord.i  $e |- I e. CC
+ 20 1,19 mulcli  $p |- ( D x. I ) e. CC
+ 21 18,20 negsubi  $p |- ( ( F x. G ) + -u ( D x. I ) ) = ( ( F x. G ) - ( D x. I ) )
+ 22 21 eqcomi    $p |- ( ( F x. G ) - ( D x. I ) ) = ( ( F x. G ) + -u ( D x. I ) )
+ 23 20 negcli    $p |- -u ( D x. I ) e. CC
+ 24 18,23 addcomi  $p |- ( ( F x. G ) + -u ( D x. I ) ) = ( -u ( D x. I ) + ( F x. G ) )
+ 25 22,24 eqtri  $p |- ( ( F x. G ) - ( D x. I ) ) = ( -u ( D x. I ) + ( F x. G ) )
+ 26 25 oveq2i    $p |- ( C x. ( ( F x. G ) - ( D x. I ) ) ) = ( C x. ( -u ( D x. I ) + ( F x. G ) ) )
+ 27 crossp3coord.c  $e |- C e. CC
+ 28 27,23,18 adddii  $p |- ( C x. ( -u ( D x. I ) + ( F x. G ) ) ) = ( ( C x. -u ( D x. I ) ) + ( C x. ( F x. G ) ) )
+ 29 27,20 mulneg2i  $p |- ( C x. -u ( D x. I ) ) = -u ( C x. ( D x. I ) )
+ 30 29 oveq1i    $p |- ( ( C x. -u ( D x. I ) ) + ( C x. ( F x. G ) ) ) = ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) )
+ 31 28,30 eqtri  $p |- ( C x. ( -u ( D x. I ) + ( F x. G ) ) ) = ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) )
+ 32 26,31 eqtri  $p |- ( C x. ( ( F x. G ) - ( D x. I ) ) ) = ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) )
+ 33 16,32 oveq12i  $p |- ( ( B x. ( ( D x. H ) - ( E x. G ) ) ) - ( C x. ( ( F x. G ) - ( D x. I ) ) ) ) = ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) - ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) )
+ 34 10,3 mulcli  $p |- ( B x. ( D x. H ) ) e. CC
+ 35 10,6 mulcli  $p |- ( B x. ( E x. G ) ) e. CC
+ 36 35 negcli    $p |- -u ( B x. ( E x. G ) ) e. CC
+ 37 34,36 addcli  $p |- ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) e. CC
+ 38 27,20 mulcli  $p |- ( C x. ( D x. I ) ) e. CC
+ 39 38 negcli    $p |- -u ( C x. ( D x. I ) ) e. CC
+ 40 27,18 mulcli  $p |- ( C x. ( F x. G ) ) e. CC
+ 41 39,40 addcli  $p |- ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) e. CC
+ 42 37,41 negsubi  $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + -u ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) ) = ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) - ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) )
+ 43 42 eqcomi    $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) - ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) ) = ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + -u ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) )
+ 44 39,40 negdii  $p |- -u ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) = ( -u -u ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) )
+ 45 38 negnegi   $p |- -u -u ( C x. ( D x. I ) ) = ( C x. ( D x. I ) )
+ 46 45 oveq1i    $p |- ( -u -u ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) = ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) )
+ 47 44,46 eqtri  $p |- -u ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) = ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) )
+ 48 47 oveq2i    $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + -u ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) ) = ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) )
+ 49 43,48 eqtri  $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) - ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) ) = ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) )
+ 50 40 negcli    $p |- -u ( C x. ( F x. G ) ) e. CC
+ 51 38,50 addcli  $p |- ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) e. CC
+ 52 34,36,51 addassi  $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+ 53 49,52 eqtri  $p |- ( ( ( B x. ( D x. H ) ) + -u ( B x. ( E x. G ) ) ) - ( -u ( C x. ( D x. I ) ) + ( C x. ( F x. G ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+ 54 33,53 eqtri  $p |- ( ( B x. ( ( D x. H ) - ( E x. G ) ) ) - ( C x. ( ( F x. G ) - ( D x. I ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+ 55 crossp3coord.a  $e |- A e. CC
+ 56 55,5 mulcli  $p |- ( A x. G ) e. CC
+ 57 10,2 mulcli  $p |- ( B x. H ) e. CC
+ 58 27,19 mulcli  $p |- ( C x. I ) e. CC
+ 59 56,57,58 addassi  $p |- ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) = ( ( A x. G ) + ( ( B x. H ) + ( C x. I ) ) )
+ 60 59 oveq1i    $p |- ( ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) x. D ) = ( ( ( A x. G ) + ( ( B x. H ) + ( C x. I ) ) ) x. D )
+ 61 57,58 addcli  $p |- ( ( B x. H ) + ( C x. I ) ) e. CC
+ 62 56,61,1 adddiri  $p |- ( ( ( A x. G ) + ( ( B x. H ) + ( C x. I ) ) ) x. D ) = ( ( ( A x. G ) x. D ) + ( ( ( B x. H ) + ( C x. I ) ) x. D ) )
+ 63 55,5,1 mulassi  $p |- ( ( A x. G ) x. D ) = ( A x. ( G x. D ) )
+ 64 5,1 mulcomi  $p |- ( G x. D ) = ( D x. G )
+ 65 64 oveq2i    $p |- ( A x. ( G x. D ) ) = ( A x. ( D x. G ) )
+ 66 63,65 eqtri  $p |- ( ( A x. G ) x. D ) = ( A x. ( D x. G ) )
+ 67 57,58,1 adddiri  $p |- ( ( ( B x. H ) + ( C x. I ) ) x. D ) = ( ( ( B x. H ) x. D ) + ( ( C x. I ) x. D ) )
+ 68 10,2,1 mulassi  $p |- ( ( B x. H ) x. D ) = ( B x. ( H x. D ) )
+ 69 2,1 mulcomi  $p |- ( H x. D ) = ( D x. H )
+ 70 69 oveq2i    $p |- ( B x. ( H x. D ) ) = ( B x. ( D x. H ) )
+ 71 68,70 eqtri  $p |- ( ( B x. H ) x. D ) = ( B x. ( D x. H ) )
+ 72 27,19,1 mulassi  $p |- ( ( C x. I ) x. D ) = ( C x. ( I x. D ) )
+ 73 19,1 mulcomi  $p |- ( I x. D ) = ( D x. I )
+ 74 73 oveq2i    $p |- ( C x. ( I x. D ) ) = ( C x. ( D x. I ) )
+ 75 72,74 eqtri  $p |- ( ( C x. I ) x. D ) = ( C x. ( D x. I ) )
+ 76 71,75 oveq12i  $p |- ( ( ( B x. H ) x. D ) + ( ( C x. I ) x. D ) ) = ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) )
+ 77 67,76 eqtri  $p |- ( ( ( B x. H ) + ( C x. I ) ) x. D ) = ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) )
+ 78 66,77 oveq12i  $p |- ( ( ( A x. G ) x. D ) + ( ( ( B x. H ) + ( C x. I ) ) x. D ) ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) )
+ 79 62,78 eqtri  $p |- ( ( ( A x. G ) + ( ( B x. H ) + ( C x. I ) ) ) x. D ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) )
+ 80 60,79 eqtri  $p |- ( ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) x. D ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) )
+ 81 55,1 mulcli  $p |- ( A x. D ) e. CC
+ 82 10,4 mulcli  $p |- ( B x. E ) e. CC
+ 83 27,17 mulcli  $p |- ( C x. F ) e. CC
+ 84 81,82,83 addassi  $p |- ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) = ( ( A x. D ) + ( ( B x. E ) + ( C x. F ) ) )
+ 85 84 oveq1i    $p |- ( ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) x. G ) = ( ( ( A x. D ) + ( ( B x. E ) + ( C x. F ) ) ) x. G )
+ 86 82,83 addcli  $p |- ( ( B x. E ) + ( C x. F ) ) e. CC
+ 87 81,86,5 adddiri  $p |- ( ( ( A x. D ) + ( ( B x. E ) + ( C x. F ) ) ) x. G ) = ( ( ( A x. D ) x. G ) + ( ( ( B x. E ) + ( C x. F ) ) x. G ) )
+ 88 55,1,5 mulassi  $p |- ( ( A x. D ) x. G ) = ( A x. ( D x. G ) )
+ 89 82,83,5 adddiri  $p |- ( ( ( B x. E ) + ( C x. F ) ) x. G ) = ( ( ( B x. E ) x. G ) + ( ( C x. F ) x. G ) )
+ 90 10,4,5 mulassi  $p |- ( ( B x. E ) x. G ) = ( B x. ( E x. G ) )
+ 91 27,17,5 mulassi  $p |- ( ( C x. F ) x. G ) = ( C x. ( F x. G ) )
+ 92 90,91 oveq12i  $p |- ( ( ( B x. E ) x. G ) + ( ( C x. F ) x. G ) ) = ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) )
+ 93 89,92 eqtri  $p |- ( ( ( B x. E ) + ( C x. F ) ) x. G ) = ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) )
+ 94 88,93 oveq12i  $p |- ( ( ( A x. D ) x. G ) + ( ( ( B x. E ) + ( C x. F ) ) x. G ) ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) )
+ 95 87,94 eqtri  $p |- ( ( ( A x. D ) + ( ( B x. E ) + ( C x. F ) ) ) x. G ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) )
+ 96 85,95 eqtri  $p |- ( ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) x. G ) = ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) )
+ 97 80,96 oveq12i  $p |- ( ( ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) x. D ) - ( ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) x. G ) ) = ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) - ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) )
+ 98 1,5 mulcli   $p |- ( D x. G ) e. CC
+ 99 55,98 mulcli  $p |- ( A x. ( D x. G ) ) e. CC
+100 34,38 addcli  $p |- ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) e. CC
+101 99,100 addcli  $p |- ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) e. CC
+102 35,40 addcli  $p |- ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) e. CC
+103 99,102 addcli  $p |- ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) e. CC
+104 101,103 negsubi  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + -u ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) ) = ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) - ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) )
+105 104 eqcomi   $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) - ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) ) = ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + -u ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) )
+106 99,102 negdii  $p |- -u ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) = ( -u ( A x. ( D x. G ) ) + -u ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) )
+107 35,40 negdii  $p |- -u ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) = ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) )
+108 107 oveq2i   $p |- ( -u ( A x. ( D x. G ) ) + -u ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) )
+109 106,108 eqtri  $p |- -u ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) )
+110 109 oveq2i   $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + -u ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) ) = ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) )
+111 105,110 eqtri  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) - ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) ) = ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) )
+112 99 negcli    $p |- -u ( A x. ( D x. G ) ) e. CC
+113 36,50 addcli  $p |- ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) e. CC
+114 112,113 addcli  $p |- ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) e. CC
+115 99,100,114 addassi  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( ( A x. ( D x. G ) ) + ( ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+116 34,38,114 addassi  $p |- ( ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( ( C x. ( D x. I ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+117 38,112,113 add12i  $p |- ( ( C x. ( D x. I ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( ( C x. ( D x. I ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) )
+118 38,36,50 add12i  $p |- ( ( C x. ( D x. I ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) = ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) )
+119 118 oveq2i   $p |- ( -u ( A x. ( D x. G ) ) + ( ( C x. ( D x. I ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+120 117,119 eqtri  $p |- ( ( C x. ( D x. I ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+121 120 oveq2i   $p |- ( ( B x. ( D x. H ) ) + ( ( C x. ( D x. I ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+122 116,121 eqtri  $p |- ( ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+123 36,51 addcli  $p |- ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) e. CC
+124 34,112,123 add12i  $p |- ( ( B x. ( D x. H ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+125 122,124 eqtri  $p |- ( ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+126 125 oveq2i   $p |- ( ( A x. ( D x. G ) ) + ( ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) )
+127 115,126 eqtri  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) )
+128 34,123 addcli  $p |- ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) e. CC
+129 99,112,128 addassi  $p |- ( ( ( A x. ( D x. G ) ) + -u ( A x. ( D x. G ) ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) )
+130 129 eqcomi   $p |- ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) ) = ( ( ( A x. ( D x. G ) ) + -u ( A x. ( D x. G ) ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+131 99 negidi    $p |- ( ( A x. ( D x. G ) ) + -u ( A x. ( D x. G ) ) ) = 0
+132 131 oveq1i   $p |- ( ( ( A x. ( D x. G ) ) + -u ( A x. ( D x. G ) ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( 0 + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+133 130,132 eqtri  $p |- ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) ) = ( 0 + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) )
+134 128 addlidi  $p |- ( 0 + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+135 133,134 eqtri  $p |- ( ( A x. ( D x. G ) ) + ( -u ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+136 127,135 eqtri  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) + ( -u ( A x. ( D x. G ) ) + ( -u ( B x. ( E x. G ) ) + -u ( C x. ( F x. G ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+137 111,136 eqtri  $p |- ( ( ( A x. ( D x. G ) ) + ( ( B x. ( D x. H ) ) + ( C x. ( D x. I ) ) ) ) - ( ( A x. ( D x. G ) ) + ( ( B x. ( E x. G ) ) + ( C x. ( F x. G ) ) ) ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+138 97,137 eqtri  $p |- ( ( ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) x. D ) - ( ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) x. G ) ) = ( ( B x. ( D x. H ) ) + ( -u ( B x. ( E x. G ) ) + ( ( C x. ( D x. I ) ) + -u ( C x. ( F x. G ) ) ) ) )
+139 54,138 eqtr4i  $p |- ( ( B x. ( ( D x. H ) - ( E x. G ) ) ) - ( C x. ( ( F x. G ) - ( D x. I ) ) ) ) = ( ( ( ( ( A x. G ) + ( B x. H ) ) + ( C x. I ) ) x. D ) - ( ( ( ( A x. D ) + ( B x. E ) ) + ( C x. F ) ) x. G ) )
+
+SHOW PROOF cramertripp /lemmon /renumber /no_repeated_steps
+  1 cramertripp.10  $e |- X e. ( RR ^m ( 1 ... 3 ) )
+  2 cramertripp.11  $e |- Y e. ( RR ^m ( 1 ... 3 ) )
+  3 cramertripp.12  $e |- Z e. ( RR ^m ( 1 ... 3 ) )
+  4 cramertripp.5  $e |- O e. RR
+  5 cramertripp.9  $e |- S e. RR
+  6 4,5 remulcli  $p |- ( O x. S ) e. RR
+  7 cramertripp.6  $e |- P e. RR
+  8 cramertripp.8  $e |- R e. RR
+  9 7,8 remulcli  $p |- ( P x. R ) e. RR
+ 10 6,9 resubcli  $p |- ( ( O x. S ) - ( P x. R ) ) e. RR
+ 11 cramertripp.7  $e |- Q e. RR
+ 12 7,11 remulcli  $p |- ( P x. Q ) e. RR
+ 13 cramertripp.4  $e |- N e. RR
+ 14 13,5 remulcli  $p |- ( N x. S ) e. RR
+ 15 12,14 resubcli  $p |- ( ( P x. Q ) - ( N x. S ) ) e. RR
+ 16 13,8 remulcli  $p |- ( N x. R ) e. RR
+ 17 4,11 remulcli  $p |- ( O x. Q ) e. RR
+ 18 16,17 resubcli  $p |- ( ( N x. R ) - ( O x. Q ) ) e. RR
+ 19 cramertripp.3  $e |- M e. RR
+ 20 8,19 remulcli  $p |- ( R x. M ) e. RR
+ 21 cramertripp.2  $e |- L e. RR
+ 22 5,21 remulcli  $p |- ( S x. L ) e. RR
+ 23 20,22 resubcli  $p |- ( ( R x. M ) - ( S x. L ) ) e. RR
+ 24 cramertripp.1  $e |- K e. RR
+ 25 5,24 remulcli  $p |- ( S x. K ) e. RR
+ 26 11,19 remulcli  $p |- ( Q x. M ) e. RR
+ 27 25,26 resubcli  $p |- ( ( S x. K ) - ( Q x. M ) ) e. RR
+ 28 11,21 remulcli  $p |- ( Q x. L ) e. RR
+ 29 8,24 remulcli  $p |- ( R x. K ) e. RR
+ 30 28,29 resubcli  $p |- ( ( Q x. L ) - ( R x. K ) ) e. RR
+ 31 21,7 remulcli  $p |- ( L x. P ) e. RR
+ 32 19,4 remulcli  $p |- ( M x. O ) e. RR
+ 33 31,32 resubcli  $p |- ( ( L x. P ) - ( M x. O ) ) e. RR
+ 34 19,13 remulcli  $p |- ( M x. N ) e. RR
+ 35 24,7 remulcli  $p |- ( K x. P ) e. RR
+ 36 34,35 resubcli  $p |- ( ( M x. N ) - ( K x. P ) ) e. RR
+ 37 24,4 remulcli  $p |- ( K x. O ) e. RR
+ 38 21,13 remulcli  $p |- ( L x. N ) e. RR
+ 39 37,38 resubcli  $p |- ( ( K x. O ) - ( L x. N ) ) e. RR
+ 40 1,2,3,10,15,18,23,27,30,33,36,39 pascalbrlem10  $p |- ( ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( Y ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( Y ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( Y ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( Y ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( Y ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( Y ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( Y ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( Y ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( Y ` 3 ) ) ) ) ) ) ) ( tripp ` ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( X ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( X ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( X ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( X ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( X ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( X ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( X ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( X ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( X ` 3 ) ) ) ) ) ) ) ) ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( Z ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( Z ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( Z ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( Z ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( Z ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( Z ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( Z ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( Z ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( Z ` 3 ) ) ) ) ) ) ) ) = ( ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) ( .r ` RRfld ) ( Y ( tripp ` X ) Z ) )
+ 41 10 a1i       $p |- ( T. -> ( ( O x. S ) - ( P x. R ) ) e. RR )
+ 42 15 a1i       $p |- ( T. -> ( ( P x. Q ) - ( N x. S ) ) e. RR )
+ 43 18 a1i       $p |- ( T. -> ( ( N x. R ) - ( O x. Q ) ) e. RR )
+ 44 23 a1i       $p |- ( T. -> ( ( R x. M ) - ( S x. L ) ) e. RR )
+ 45 27 a1i       $p |- ( T. -> ( ( S x. K ) - ( Q x. M ) ) e. RR )
+ 46 30 a1i       $p |- ( T. -> ( ( Q x. L ) - ( R x. K ) ) e. RR )
+ 47 33 a1i       $p |- ( T. -> ( ( L x. P ) - ( M x. O ) ) e. RR )
+ 48 36 a1i       $p |- ( T. -> ( ( M x. N ) - ( K x. P ) ) e. RR )
+ 49 39 a1i       $p |- ( T. -> ( ( K x. O ) - ( L x. N ) ) e. RR )
+ 50 41,42,43,44,45,46,47,48,49 pascalbrlem9  $p |- ( ( ( 1 ... 3 ) maDet RRfld ) ` ( k e. ( 1 ... 3 ) , j e. ( 1 ... 3 ) |-> if ( k = 1 , if ( j = 1 , ( ( O x. S ) - ( P x. R ) ) , if ( j = 2 , ( ( P x. Q ) - ( N x. S ) ) , ( ( N x. R ) - ( O x. Q ) ) ) ) , if ( k = 2 , if ( j = 1 , ( ( R x. M ) - ( S x. L ) ) , if ( j = 2 , ( ( S x. K ) - ( Q x. M ) ) , ( ( Q x. L ) - ( R x. K ) ) ) ) , if ( j = 1 , ( ( L x. P ) - ( M x. O ) ) , if ( j = 2 , ( ( M x. N ) - ( K x. P ) ) , ( ( K x. O ) - ( L x. N ) ) ) ) ) ) ) ) = ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) )
+ 51 41,42,43,44,45,46,47,48,49 pascalbrmdet  $p |- ( ( ( 1 ... 3 ) maDet RRfld ) ` ( k e. ( 1 ... 3 ) , j e. ( 1 ... 3 ) |-> if ( k = 1 , if ( j = 1 , ( ( O x. S ) - ( P x. R ) ) , if ( j = 2 , ( ( P x. Q ) - ( N x. S ) ) , ( ( N x. R ) - ( O x. Q ) ) ) ) , if ( k = 2 , if ( j = 1 , ( ( R x. M ) - ( S x. L ) ) , if ( j = 2 , ( ( S x. K ) - ( Q x. M ) ) , ( ( Q x. L ) - ( R x. K ) ) ) ) , if ( j = 1 , ( ( L x. P ) - ( M x. O ) ) , if ( j = 2 , ( ( M x. N ) - ( K x. P ) ) , ( ( K x. O ) - ( L x. N ) ) ) ) ) ) ) ) = ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) + ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) + ( ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+ 52 50,51 eqtr3i  $p |- ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) = ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) + ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) + ( ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+ 53 4 recni      $p |- O e. CC
+ 54 5 recni      $p |- S e. CC
+ 55 53,54 mulcli  $p |- ( O x. S ) e. CC
+ 56 7 recni      $p |- P e. CC
+ 57 8 recni      $p |- R e. CC
+ 58 56,57 mulcli  $p |- ( P x. R ) e. CC
+ 59 55,58 subcli  $p |- ( ( O x. S ) - ( P x. R ) ) e. CC
+ 60 24 recni     $p |- K e. CC
+ 61 54,60 mulcli  $p |- ( S x. K ) e. CC
+ 62 11 recni     $p |- Q e. CC
+ 63 19 recni     $p |- M e. CC
+ 64 62,63 mulcli  $p |- ( Q x. M ) e. CC
+ 65 61,64 subcli  $p |- ( ( S x. K ) - ( Q x. M ) ) e. CC
+ 66 60,53 mulcli  $p |- ( K x. O ) e. CC
+ 67 21 recni     $p |- L e. CC
+ 68 13 recni     $p |- N e. CC
+ 69 67,68 mulcli  $p |- ( L x. N ) e. CC
+ 70 66,69 subcli  $p |- ( ( K x. O ) - ( L x. N ) ) e. CC
+ 71 59,65,70 mulassi  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) )
+ 72 62,67 mulcli  $p |- ( Q x. L ) e. CC
+ 73 57,60 mulcli  $p |- ( R x. K ) e. CC
+ 74 72,73 subcli  $p |- ( ( Q x. L ) - ( R x. K ) ) e. CC
+ 75 63,68 mulcli  $p |- ( M x. N ) e. CC
+ 76 60,56 mulcli  $p |- ( K x. P ) e. CC
+ 77 75,76 subcli  $p |- ( ( M x. N ) - ( K x. P ) ) e. CC
+ 78 59,74,77 mulassi  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) )
+ 79 71,78 oveq12i  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) = ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) - ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) )
+ 80 65,70 mulcli  $p |- ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) e. CC
+ 81 74,77 mulcli  $p |- ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) e. CC
+ 82 59,80,81 subdii  $p |- ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) = ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) - ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) )
+ 83 82 eqcomi    $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) - ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) )
+ 84 79,83 eqtri  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) )
+ 85 56,62 mulcli  $p |- ( P x. Q ) e. CC
+ 86 68,54 mulcli  $p |- ( N x. S ) e. CC
+ 87 85,86 subcli  $p |- ( ( P x. Q ) - ( N x. S ) ) e. CC
+ 88 67,56 mulcli  $p |- ( L x. P ) e. CC
+ 89 63,53 mulcli  $p |- ( M x. O ) e. CC
+ 90 88,89 subcli  $p |- ( ( L x. P ) - ( M x. O ) ) e. CC
+ 91 87,74,90 mulassi  $p |- ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) )
+ 92 57,63 mulcli  $p |- ( R x. M ) e. CC
+ 93 54,67 mulcli  $p |- ( S x. L ) e. CC
+ 94 92,93 subcli  $p |- ( ( R x. M ) - ( S x. L ) ) e. CC
+ 95 87,94,70 mulassi  $p |- ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) )
+ 96 91,95 oveq12i  $p |- ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) = ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) - ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) )
+ 97 74,90 mulcli  $p |- ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) e. CC
+ 98 94,70 mulcli  $p |- ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) e. CC
+ 99 87,97,98 subdii  $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) = ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) - ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) )
+100 99 eqcomi    $p |- ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) - ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) )
+101 96,100 eqtri  $p |- ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) )
+102 84,101 oveq12i  $p |- ( ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) + ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) = ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) )
+103 68,57 mulcli  $p |- ( N x. R ) e. CC
+104 53,62 mulcli  $p |- ( O x. Q ) e. CC
+105 103,104 subcli  $p |- ( ( N x. R ) - ( O x. Q ) ) e. CC
+106 105,94,77 mulassi  $p |- ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) )
+107 105,65,90 mulassi  $p |- ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) )
+108 106,107 oveq12i  $p |- ( ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) = ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) - ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+109 94,77 mulcli  $p |- ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) e. CC
+110 65,90 mulcli  $p |- ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) e. CC
+111 105,109,110 subdii  $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) = ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) - ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+112 111 eqcomi   $p |- ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) - ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+113 108,112 eqtri  $p |- ( ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) )
+114 102,113 oveq12i  $p |- ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) + ( ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( Q x. L ) - ( R x. K ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) + ( ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( R x. M ) - ( S x. L ) ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( S x. K ) - ( Q x. M ) ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) = ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) )
+115 52,114 eqtri  $p |- ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) = ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) )
+116 94,65,74,60,67,63,68,53,56 crossp3coord  $p |- ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) = ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) )
+117 116 oveq2i   $p |- ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) )
+118 65,74,94,67,63,60,53,56,68 crossp3coord  $p |- ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) = ( ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) x. L ) - ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) x. O ) )
+119 65,53 mulcli  $p |- ( ( ( S x. K ) - ( Q x. M ) ) x. O ) e. CC
+120 74,56 mulcli  $p |- ( ( ( Q x. L ) - ( R x. K ) ) x. P ) e. CC
+121 119,120 addcomi  $p |- ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) )
+122 121 oveq1i   $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) )
+123 94,68 mulcli  $p |- ( ( ( R x. M ) - ( S x. L ) ) x. N ) e. CC
+124 120,119,123 addassi  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) )
+125 119,123 addcomi  $p |- ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) )
+126 125 oveq2i   $p |- ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+127 124,126 eqtri  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+128 122,127 eqtri  $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+129 123,119,120 addassi  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) )
+130 121 oveq2i   $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+131 129,130 eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+132 123,120,119 add12i  $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+133 131,132 eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+134 128,133 eqtr4i  $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) )
+135 134 oveq1i   $p |- ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) x. L ) = ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L )
+136 65,67 mulcli  $p |- ( ( ( S x. K ) - ( Q x. M ) ) x. L ) e. CC
+137 74,63 mulcli  $p |- ( ( ( Q x. L ) - ( R x. K ) ) x. M ) e. CC
+138 136,137 addcomi  $p |- ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) )
+139 138 oveq1i   $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) )
+140 94,60 mulcli  $p |- ( ( ( R x. M ) - ( S x. L ) ) x. K ) e. CC
+141 137,136,140 addassi  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) )
+142 136,140 addcomi  $p |- ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) )
+143 142 oveq2i   $p |- ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+144 141,143 eqtri  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+145 139,144 eqtri  $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+146 140,136,137 addassi  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) )
+147 138 oveq2i   $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+148 146,147 eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+149 140,137,136 add12i  $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+150 148,149 eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+151 145,150 eqtr4i  $p |- ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) )
+152 151 oveq1i   $p |- ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) x. O ) = ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O )
+153 135,152 oveq12i  $p |- ( ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. O ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) x. L ) - ( ( ( ( ( ( S x. K ) - ( Q x. M ) ) x. L ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) x. O ) ) = ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) )
+154 118,153 eqtri  $p |- ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) = ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) )
+155 154 oveq2i   $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) )
+156 117,155 oveq12i  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) ) = ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) )
+157 74,94,65,63,60,67,56,68,53 crossp3coord  $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) = ( ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) x. M ) - ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) x. P ) )
+158 120,123,119 addassi  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) )
+159 158,133 eqtr4i  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) )
+160 159 oveq1i   $p |- ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) x. M ) = ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M )
+161 137,140,136 addassi  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) = ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) )
+162 161,150 eqtr4i  $p |- ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) )
+163 162 oveq1i   $p |- ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) x. P ) = ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P )
+164 160,163 oveq12i  $p |- ( ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. P ) + ( ( ( R x. M ) - ( S x. L ) ) x. N ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) x. M ) - ( ( ( ( ( ( Q x. L ) - ( R x. K ) ) x. M ) + ( ( ( R x. M ) - ( S x. L ) ) x. K ) ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) x. P ) ) = ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) )
+165 157,164 eqtri  $p |- ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) = ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) )
+166 165 oveq2i   $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) )
+167 156,166 oveq12i  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( K x. O ) - ( L x. N ) ) ) - ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( M x. N ) - ( K x. P ) ) ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( Q x. L ) - ( R x. K ) ) x. ( ( L x. P ) - ( M x. O ) ) ) - ( ( ( R x. M ) - ( S x. L ) ) x. ( ( K x. O ) - ( L x. N ) ) ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( R x. M ) - ( S x. L ) ) x. ( ( M x. N ) - ( K x. P ) ) ) - ( ( ( S x. K ) - ( Q x. M ) ) x. ( ( L x. P ) - ( M x. O ) ) ) ) ) ) = ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) )
+168 115,167 eqtri  $p |- ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) = ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) )
+169 62,57,54,60,67,63,68,53,56 cramercofcyc  $p |- ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) )
+170 169 eqcomi   $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) = ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) )
+171 170 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K )
+172 62,57,54,60,67,63,60,67,63 cramercofcyc  $p |- ( ( ( ( ( L x. M ) - ( M x. L ) ) x. Q ) + ( ( ( M x. K ) - ( K x. M ) ) x. R ) ) + ( ( ( K x. L ) - ( L x. K ) ) x. S ) ) = ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) )
+173 172 eqcomi   $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( ( ( ( ( L x. M ) - ( M x. L ) ) x. Q ) + ( ( ( M x. K ) - ( K x. M ) ) x. R ) ) + ( ( ( K x. L ) - ( L x. K ) ) x. S ) )
+174 67,63 mulcomi  $p |- ( L x. M ) = ( M x. L )
+175 174 oveq1i   $p |- ( ( L x. M ) - ( M x. L ) ) = ( ( M x. L ) - ( M x. L ) )
+176 63,67 mulcli  $p |- ( M x. L ) e. CC
+177 176 subidi   $p |- ( ( M x. L ) - ( M x. L ) ) = 0
+178 175,177 eqtri  $p |- ( ( L x. M ) - ( M x. L ) ) = 0
+179 178 oveq1i   $p |- ( ( ( L x. M ) - ( M x. L ) ) x. Q ) = ( 0 x. Q )
+180 62 mul02i    $p |- ( 0 x. Q ) = 0
+181 179,180 eqtri  $p |- ( ( ( L x. M ) - ( M x. L ) ) x. Q ) = 0
+182 63,60 mulcomi  $p |- ( M x. K ) = ( K x. M )
+183 182 oveq1i   $p |- ( ( M x. K ) - ( K x. M ) ) = ( ( K x. M ) - ( K x. M ) )
+184 60,63 mulcli  $p |- ( K x. M ) e. CC
+185 184 subidi   $p |- ( ( K x. M ) - ( K x. M ) ) = 0
+186 183,185 eqtri  $p |- ( ( M x. K ) - ( K x. M ) ) = 0
+187 186 oveq1i   $p |- ( ( ( M x. K ) - ( K x. M ) ) x. R ) = ( 0 x. R )
+188 57 mul02i    $p |- ( 0 x. R ) = 0
+189 187,188 eqtri  $p |- ( ( ( M x. K ) - ( K x. M ) ) x. R ) = 0
+190 181,189 oveq12i  $p |- ( ( ( ( L x. M ) - ( M x. L ) ) x. Q ) + ( ( ( M x. K ) - ( K x. M ) ) x. R ) ) = ( 0 + 0 )
+191 60,67 mulcomi  $p |- ( K x. L ) = ( L x. K )
+192 191 oveq1i   $p |- ( ( K x. L ) - ( L x. K ) ) = ( ( L x. K ) - ( L x. K ) )
+193 67,60 mulcli  $p |- ( L x. K ) e. CC
+194 193 subidi   $p |- ( ( L x. K ) - ( L x. K ) ) = 0
+195 192,194 eqtri  $p |- ( ( K x. L ) - ( L x. K ) ) = 0
+196 195 oveq1i   $p |- ( ( ( K x. L ) - ( L x. K ) ) x. S ) = ( 0 x. S )
+197 54 mul02i    $p |- ( 0 x. S ) = 0
+198 196,197 eqtri  $p |- ( ( ( K x. L ) - ( L x. K ) ) x. S ) = 0
+199 190,198 oveq12i  $p |- ( ( ( ( ( L x. M ) - ( M x. L ) ) x. Q ) + ( ( ( M x. K ) - ( K x. M ) ) x. R ) ) + ( ( ( K x. L ) - ( L x. K ) ) x. S ) ) = ( ( 0 + 0 ) + 0 )
+200 0cn          $p |- 0 e. CC
+201 200 addlidi  $p |- ( 0 + 0 ) = 0
+202 201 oveq1i   $p |- ( ( 0 + 0 ) + 0 ) = ( 0 + 0 )
+203 173,199,202 3eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = ( 0 + 0 )
+204 203,201 eqtri  $p |- ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) = 0
+205 204 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) = ( 0 x. N )
+206 68 mul02i    $p |- ( 0 x. N ) = 0
+207 205,206 eqtri  $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) = 0
+208 171,207 oveq12i  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K ) - 0 )
+209 90,62 mulcli  $p |- ( ( ( L x. P ) - ( M x. O ) ) x. Q ) e. CC
+210 77,57 mulcli  $p |- ( ( ( M x. N ) - ( K x. P ) ) x. R ) e. CC
+211 209,210 addcli  $p |- ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) e. CC
+212 70,54 mulcli  $p |- ( ( ( K x. O ) - ( L x. N ) ) x. S ) e. CC
+213 211,212 addcli  $p |- ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) e. CC
+214 213,60 mulcli  $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K ) e. CC
+215 214 subid1i  $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K ) - 0 ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K )
+216 208,215 eqtri  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K )
+217 216 oveq2i   $p |- ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) = ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K ) )
+218 59,213,60 mul12i  $p |- ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. K ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) )
+219 217,218 eqtri  $p |- ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) )
+220 170 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L )
+221 204 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) = ( 0 x. O )
+222 53 mul02i    $p |- ( 0 x. O ) = 0
+223 221,222 eqtri  $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) = 0
+224 220,223 oveq12i  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L ) - 0 )
+225 213,67 mulcli  $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L ) e. CC
+226 225 subid1i  $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L ) - 0 ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L )
+227 224,226 eqtri  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L )
+228 227 oveq2i   $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) = ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L ) )
+229 87,213,67 mul12i  $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. L ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) )
+230 228,229 eqtri  $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) )
+231 219,230 oveq12i  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) )
+232 170 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M )
+233 204 oveq1i   $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) = ( 0 x. P )
+234 56 mul02i    $p |- ( 0 x. P ) = 0
+235 233,234 eqtri  $p |- ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) = 0
+236 232,235 oveq12i  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M ) - 0 )
+237 213,63 mulcli  $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M ) e. CC
+238 237 subid1i  $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M ) - 0 ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M )
+239 236,238 eqtri  $p |- ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M )
+240 239 oveq2i   $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) = ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M ) )
+241 105,213,63 mul12i  $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. M ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) )
+242 240,241 eqtri  $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) )
+243 231,242 oveq12i  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) ) = ( ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) )
+244 59,60 mulcli  $p |- ( ( ( O x. S ) - ( P x. R ) ) x. K ) e. CC
+245 87,67 mulcli  $p |- ( ( ( P x. Q ) - ( N x. S ) ) x. L ) e. CC
+246 213,244,245 adddii  $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) )
+247 246 eqcomi   $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) )
+248 247 oveq1i   $p |- ( ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( O x. S ) - ( P x. R ) ) x. K ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) )
+249 244,245 addcli  $p |- ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) e. CC
+250 105,63 mulcli  $p |- ( ( ( N x. R ) - ( O x. Q ) ) x. M ) e. CC
+251 213,249,250 adddii  $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) )
+252 251 eqcomi   $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) ) + ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) )
+253 243,248,252 3eqtri  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) )
+254 60,67,63,68,53,56,62,57,54 cramercofcyc  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) = ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) )
+255 254 oveq2i   $p |- ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( O x. S ) - ( P x. R ) ) x. K ) + ( ( ( P x. Q ) - ( N x. S ) ) x. L ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. M ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) )
+256 253,255 eqtri  $p |- ( ( ( ( ( O x. S ) - ( P x. R ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. K ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. N ) ) ) + ( ( ( P x. Q ) - ( N x. S ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. L ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. O ) ) ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. N ) + ( ( ( S x. K ) - ( Q x. M ) ) x. O ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. P ) ) x. M ) - ( ( ( ( ( ( R x. M ) - ( S x. L ) ) x. K ) + ( ( ( S x. K ) - ( Q x. M ) ) x. L ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. M ) ) x. P ) ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) )
+257 168,256 eqtri  $p |- ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) = ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) )
+258 257 oveq1i   $p |- ( ( ( ( ( ( ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) + -u ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( K x. O ) - ( L x. N ) ) ) ) + -u ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( S x. K ) - ( Q x. M ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + -u ( ( ( ( O x. S ) - ( P x. R ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) + ( ( ( ( R x. M ) - ( S x. L ) ) ( .r ` RRfld ) ( ( M x. N ) - ( K x. P ) ) ) ( .r ` RRfld ) ( ( N x. R ) - ( O x. Q ) ) ) ) + ( ( ( ( L x. P ) - ( M x. O ) ) ( .r ` RRfld ) ( ( P x. Q ) - ( N x. S ) ) ) ( .r ` RRfld ) ( ( Q x. L ) - ( R x. K ) ) ) ) ( .r ` RRfld ) ( Y ( tripp ` X ) Z ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) ) ( .r ` RRfld ) ( Y ( tripp ` X ) Z ) )
+259 remulr       $p |- x. = ( .r ` RRfld )
+260 259 eqcomi   $p |- ( .r ` RRfld ) = x.
+261 260 oveqi    $p |- ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) ) ( .r ` RRfld ) ( Y ( tripp ` X ) Z ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) ) x. ( Y ( tripp ` X ) Z ) )
+262 40,258,261 3eqtri  $p |- ( ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( Y ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( Y ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( Y ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( Y ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( Y ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( Y ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( Y ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( Y ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( Y ` 3 ) ) ) ) ) ) ) ( tripp ` ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( X ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( X ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( X ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( X ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( X ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( X ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( X ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( X ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( X ` 3 ) ) ) ) ) ) ) ) ( j e. ( 1 ... 3 ) |-> if ( j = 1 , ( ( ( ( O x. S ) - ( P x. R ) ) x. ( Z ` 1 ) ) + ( ( ( ( P x. Q ) - ( N x. S ) ) x. ( Z ` 2 ) ) + ( ( ( N x. R ) - ( O x. Q ) ) x. ( Z ` 3 ) ) ) ) , if ( j = 2 , ( ( ( ( R x. M ) - ( S x. L ) ) x. ( Z ` 1 ) ) + ( ( ( ( S x. K ) - ( Q x. M ) ) x. ( Z ` 2 ) ) + ( ( ( Q x. L ) - ( R x. K ) ) x. ( Z ` 3 ) ) ) ) , ( ( ( ( L x. P ) - ( M x. O ) ) x. ( Z ` 1 ) ) + ( ( ( ( M x. N ) - ( K x. P ) ) x. ( Z ` 2 ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. ( Z ` 3 ) ) ) ) ) ) ) ) = ( ( ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) x. ( ( ( ( ( L x. P ) - ( M x. O ) ) x. Q ) + ( ( ( M x. N ) - ( K x. P ) ) x. R ) ) + ( ( ( K x. O ) - ( L x. N ) ) x. S ) ) ) x. ( Y ( tripp ` X ) Z ) )

@@ -1,0 +1,13 @@
+from pathlib import Path
+import json
+import sys
+from time import time_ns
+team, worker, kind, detail = sys.argv[1:]
+root = Path(__file__).resolve().parents[1]
+assert team in {'n1','n2','n3','n5'} and worker in {f'w{i}' for i in range(1, int(team[1:])+1)}
+assert kind in ('start','contract','send','receive','integrate','done')
+stamp = time_ns()
+record = {'time_ns':stamp, 'worker':worker, 'kind':kind, 'detail':detail}
+with (root/team/'events'/f'{stamp}-{worker}.json').open('x') as f:
+    json.dump(record,f)
+print(stamp)

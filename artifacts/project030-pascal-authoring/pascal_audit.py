@@ -97,7 +97,12 @@ def verify(
 
 
 def audit(
-    seed: bytes, metamath: Path, knife: Path, artifacts: Path | None = None
+    seed: bytes,
+    metamath: Path,
+    knife: Path,
+    artifacts: Path | None = None,
+    *,
+    candidates: Path = HERE,
 ) -> dict[str, object]:
     if sha(seed) != SEED:
         raise ValueError("unexpected set.mm bytes")
@@ -109,7 +114,7 @@ def audit(
     baseline["proof_bytes"] = len(seed[start:stop].strip())
     baseline["used_axiom_frames"] = len(original_axioms)
     outcomes = {}
-    for path in sorted(HERE.glob("*/candidate.proof")):
+    for path in sorted(candidates.glob("*/candidate.proof")):
         proof = path.read_bytes().strip()
         helper_path = path.parent / "helpers.mm.txt"
         helpers = helper_path.read_bytes() if helper_path.exists() else b""
@@ -157,6 +162,9 @@ if __name__ == "__main__":
     parser.add_argument("metamath", type=Path)
     parser.add_argument("knife", type=Path)
     parser.add_argument("--artifacts", type=Path, help="save verified databases as A.mm and B.mm")
+    parser.add_argument(
+        "--candidates", type=Path, default=HERE, help="directory containing route submissions"
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -165,6 +173,7 @@ if __name__ == "__main__":
                 args.metamath.resolve(),
                 args.knife.resolve(),
                 args.artifacts,
+                candidates=args.candidates,
             ),
             indent=2,
         )

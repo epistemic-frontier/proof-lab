@@ -1,0 +1,64 @@
+{
+  "group": "n1",
+  "author_count": 1,
+  "release_ns": 1797070980385567179,
+  "deadline_ns": 1797071880385567179,
+  "workers": {
+    "w1": {
+      "first_command_ns": 1797070992307257500,
+      "slot_available_ns": 1797070980385567179,
+      "completion_event_ns": 1797071349253874766,
+      "host_launch_request_ns": 1797070980385567179,
+      "release_to_start_s": 11.921690321,
+      "capacity_queue_s": 0.0,
+      "slot_to_start_s": 11.921690321
+    }
+  },
+  "events": [
+    {
+      "time_ns": 1797070992307257500,
+      "worker": "w1",
+      "kind": "start",
+      "detail": "ready"
+    },
+    {
+      "time_ns": 1797071275455573268,
+      "worker": "w1",
+      "kind": "contract",
+      "detail": "cofminor complementary cofactor identity over CC for all nine matrix entries, reused across cyclic column permutations"
+    },
+    {
+      "time_ns": 1797071290222071462,
+      "worker": "w1",
+      "kind": "integrate",
+      "detail": "cofminor native checked helper and cyclic applications in complete target"
+    },
+    {
+      "time_ns": 1797071349253874766,
+      "worker": "w1",
+      "kind": "done",
+      "detail": "first submission accepted 906 steps, review and checker evidence complete"
+    }
+  ],
+  "submissions": [
+    {
+      "started_ns": 1797071290266743945,
+      "accepted": true,
+      "steps": {
+        "cramertrippcof": 353,
+        "cramertripp": 553
+      },
+      "total_steps": 906,
+      "artifact_sha256": "c126e7a9e298e9bdd4d6c9cd9bef160e041cb7401a3f2fbcbf9d0f35ea615f5a",
+      "proof_bytes": 10143,
+      "helper_bytes": 6373,
+      "finished_ns": 1797071303902326074
+    }
+  ],
+  "qualified": true,
+  "seconds_to_first_qualified": 323.516758895,
+  "seconds_to_first_submission": 309.881176766,
+  "final_verification_s": 13.635582129,
+  "native_receipt_mtime_ns": 1797071285495258417,
+  "seconds_to_persisted_native_and_judge": 323.516758895
+}
