@@ -1,0 +1,17 @@
+"""Cache the installed skill's contracts from the independently pinned input."""
+from pathlib import Path
+from skfd.proof import TheoremSlice
+from skfd.proof.slice import TheoremSlice as TS
+import pickle
+seed = Path('../input/seed.mm').read_bytes()
+digest = 'c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff'
+extras = set('eqid oveqi oveq12i oveq1i oveq2i 3eqtri 3eqtr4i eqtr4i eqtr3i eqcomi recni mulcomi mulassri mulassi mul32i mul12i adddii adddiri subdii subdiri subsub4i subsub23i subsub2i addsub4i subadd4i pnpcani pnpcan2i mulneg1i subidi sub0i subcld subcli addcli mulcli addassi addcomi add4i a1i mptru negeqi addneg2i add32i subid1i negsubi subeq0i 0cn eqidd oveq1d oveq2d oveq12d oveq123i mpbi ax-mp'.split())
+import re
+extras={r for r in extras if re.search(rb'\s'+r.encode()+rb' \$[ap] ',seed)}
+rpn = set(Path('../input/normal.rpn').read_text().split())
+env=TheoremSlice.for_authoring(seed,'cramertripp',verified_sha256=digest,references=extras|rpn)
+with open('contracts.pkl','wb') as f:
+    pickle.dump((env.digest,env.target,env.conclusion,env.proof,env.constants,env.variables,env.disjoint,dict(env.hypotheses),dict(env.imports)),f)
+for lab in sorted(extras):
+    c=env.imports[lab]
+    print(lab,'|',' '.join(c.conclusion),'|',*[h.formula[1] for h in c.hypotheses if h.kind=='$f'])

@@ -1,0 +1,9 @@
+# Cramer coordinates and the determinant of the cofactor matrix
+
+Write the original rows as a, b, c, their cofactor rows as u = b × c, v = c × a, w = a × b, and D = w · c. The Cramer map has rows u, v, w. Its determinant is w · (u × v). The new scalar lemma `crosscof1i` proves the first coordinate of u × v = D c for nine complex entries. Its expansion cancels a pair of opposite quartic monomials at helper step 282. Cyclic permutation gives the other two coordinates. Thus w · (u × v) = (w · c)D = D², including at D = 0.
+
+In the target's Lemmon display, step 40 applies the existing triple-product transformation `pascalbrlem10` with the target binder j. Step 41 uses `remulr` to translate real-field multiplication. Steps 264, 274, and 291 apply the new lemma with the cyclic coordinate orders. Steps 307 and 311 take D outside the two additions. The public hypotheses, conclusion, and disjoint-variable declarations are those of the seed.
+
+The first submission passed Metamath C and metamath-knife. The displayed count falls from 1,769 to 728, comprising 316 for the target and 412 for the helper. Across both new proofs the number of distinct directly cited pre-existing logical assertions falls from 50 to 31. The two newly cited library assertions are `mul12i` and `oveqi`. The helper accounts for most of the remaining arithmetic work.
+
+To reproduce in the supplied route directory, use the designated Python 3.15 interpreter to run `setup.py` and then `author.py`. The former opens the pinned contracts through `TheoremSlice.for_authoring`. The latter uses public `apply_rule` to construct individual derivations in Python, then `ProofSession` to check the closed normal proofs. Both checks reported `last_check_backend = native`. See `helper-check.json` and `target-check.json` for proof hashes, environment bindings, and checked-step counts. The judge's `result.json`, `display.txt`, and `knife.log` are in `submissions/126dfa37399144ea88c10f08efbe4a5d/`.

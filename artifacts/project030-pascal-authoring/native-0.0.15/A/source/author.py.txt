@@ -1,0 +1,103 @@
+"""Coordinate-wise proof of the adjugate determinant identity, followed by covariance."""
+from algebra import *
+from importlib.metadata import version
+def cross(b,X,Y):
+    return [b.sub(b.mul(X[(i+1)%3],Y[(i+2)%3]), b.mul(X[(i+2)%3],Y[(i+1)%3])) for i in range(3)]
+def dot(b,X,Y):
+    a,c,d=[b.mul(x,y) for x,y in zip(X,Y)]
+    return b.add(b.add(a,c),d)
+def rotate(xs,n):return xs[n:]+xs[:n]
+helper_label='crosscof1i'
+helper_vars='ABCDEFGHI'
+def make_helper():
+    hyps={l:h for l,h in SEED.hypotheses.items() if h.kind=='$f'}
+    es=[Hypothesis('$e',helper_label+'.'+str(i),('|-',s,'e.','CC')) for i,s in enumerate(helper_vars,1)]
+    hyps.update((h.label,h) for h in es)
+    env=replace(SEED,target=helper_label,proof=(),hypotheses=hyps,disjoint=frozenset())
+    b=Builder(env);xs=[b.var(s) for s in helper_vars]
+    for h in es:b.step(h.label)
+    X,Y,Z=xs[:3],xs[3:6],xs[6:]
+    U,V,W=cross(b,Y,Z),cross(b,Z,X),cross(b,X,Y)
+    # (Y x Z) x (Z x X) = det(X,Y,Z) Z, first coordinate.
+    lhs=cross(b,U,V)[0];rhs=b.mul(Z[0],dot(b,W,Z))
+    e=Polynomial(b,xs).prove(lhs,rhs)
+    env=replace(env,conclusion=e.p.form)
+    contract=Contract.from_active(tuple(env.hypotheses.values()),env.conclusion,env.variables,env.disjoint)
+    body=compressed(env,e.p)
+    decl='  ${\n'+''.join('    '+h.label+' $e '+' '.join(h.formula)+' $.\n' for h in es)
+    decl+='    $( First coordinate of the cross product of two cofactor rows.\n       The common row contributes its first coordinate times the determinant.\n       Cyclic permutation gives the other coordinates. $)\n'
+    decl+='    '+helper_label+' $p '+' '.join(env.conclusion)+' $=\n'+body+'    $.\n  $}\n'
+    Path('helpers.mm').write_text(decl)
+    local(env,e.p,body,'helper-check')
+    return contract
+def build_target(helper):
+    env=replace(SEED,imports={**SEED.imports,helper_label:helper})
+    b=Builder(env);old=b.read_old();rows=b.display_rows()
+    original=rows[63];c=env.imports['pascalbrlem10']
+    # The binder k of pascalbrlem10 can be instantiated by the target's j.
+    pres=b.step('pascalbrlem10',*(b.step('vj') if x.label=='vk' and h.kind=='$f' else x
+                              for h,x in zip(c.hypotheses,original.kids)))
+    assert pres.form==rows[64].form
+    X,Y,Z=[[b.var(s) for s in row] for row in ('KLM','NOP','QRS')]
+    U,V,W=cross(b,Y,Z),cross(b,Z,X),cross(b,X,Y)
+    D=dot(b,W,Z);minor=cross(b,U,V)
+    det_six=rows[1766].kids[0]
+    lhs=dot(b,W,minor)
+    group=Polynomial(b,U+V+W).prove(det_six,lhs)
+    ts=[b.mul(x,z) for x,z in zip(W,Z)]
+    scaled=[]
+    for i in range(3):
+        args=rotate(X,i)+rotate(Y,i)+rotate(Z,i)
+        # The global floating-hypothesis order is the database order, not alphabetical.
+        binding=dict(zip(helper_vars,args))
+        proof=b.step(helper_label,*(binding[h.formula[1]] for h in helper.hypotheses if h.kind=='$f'),
+                     *(b.cc(x) for x in args))
+        e=b.eq(proof)
+        if i:
+            t=rotate(ts,i)
+            source=b.add(b.add(t[0],t[1]),t[2])
+            fac=Polynomial(b,ts).prove(source,D)
+            e=e.then(b.lift(b.step('cmul'),b.refl(Z[i]),fac))
+        assert e.a is minor[i] and e.b is b.mul(Z[i],D)
+        e=b.lift(b.step('cmul'),b.refl(W[i]),e)
+        assoc=b.eq(b.alg('mulassi',W[i],Z[i],D)).rev()
+        scaled.append(e.then(assoc))
+    comm=b.lift(b.step('caddc'),b.lift(b.step('caddc'),scaled[0],scaled[1]),scaled[2])
+    a,c,d=ts
+    fac1=b.eq(b.alg('adddiri',a,c,D)).rev()
+    fac2=b.eq(b.alg('adddiri',b.add(a,c),d,D)).rev()
+    algebra=group.then(comm).then(b.lift(b.step('caddc'),fac1,b.refl(b.mul(d,D)))).then(fac2)
+    assert algebra.a is det_six and algebra.b is b.mul(D,D)
+    # Rewrite multiplication of RRfld to ordinary scalar multiplication throughout.
+    special=rows[66].kids[1] if False else rows[66].kids[1]
+    # eqcomi A B requires A=B and proves B=A.
+    old_op=rows[66].kids[1];new_op=b.step('cmul')
+    assert rows[66].form==('|-',*old_op.form[1:],'=',*new_op.form[1:])
+    @cache
+    def ordinary(x):
+        if x.label=='cneg':return b.underneg(ordinary(x.kids[0]))
+        if x.label!='co':return b.refl(x)
+        a,c,o=x.kids
+        if o is old_op:
+            change=b.step('oveqi',old_op,new_op,a,c,rows[66])
+            e=E(b,x,b.mul(a,c),change)
+            return e.then(b.lift(new_op,ordinary(a),ordinary(c)))
+        return b.lift(o,ordinary(a),ordinary(c))
+    ring_term=rows[134].kids[0];convert=ordinary(ring_term)
+    triple=rows[1767].kids[2]
+    lifted=b.lift(new_op,algebra,b.refl(triple))
+    assert convert.b is lifted.a
+    finish=convert.then(lifted)
+    result=b.step('eqtri',old.kids[0],ring_term,finish.b,pres,finish.p)
+    assert result.form==env.conclusion
+    body=compressed(env,result)
+    Path('candidate.proof').write_text(body)
+    local(env,result,body,'target-check')
+    info={}
+    for label,node in [('seed',old),('candidate',result)]:
+        nodes=closure(node);deps=sorted({n.label for n in nodes if n.form[0]=='|-'})
+        info[label]=dict(logical_nodes=len([n for n in nodes if n.form[0]=='|-']),labels=deps)
+    Path('author-counts.json').write_text(json.dumps(info,indent=2)+'\n')
+if __name__=='__main__':
+    helper=make_helper()
+    build_target(helper)

@@ -1,0 +1,116 @@
+{
+  "schema": "proof-lab.pascal-paired-run.v1",
+  "target": "cramertripp",
+  "seed_commit": "3f05d244305e87f93e87341e52b96d51a757f5d7",
+  "budget_seconds": 900,
+  "timing_origin": "each author’s first shell command",
+  "common_input_sha256": {
+    "brief.txt": "6a553004c233fea0889668c9a31613e7eec9cfc1f73f592b0ec69cf9467b9d32",
+    "cramertripp-steps.txt": "2d600417f70161109ae8b80888ae2fee284d3819dd5452d331ebb3a11505541f",
+    "normal.rpn": "57228fb6bd2c56067938649af7dc2bb38a9e196cc60602f71ea21ffba97d43dc",
+    "seed.mm": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+    "submit.py": "dc7334703a82486a354c6b2cddcdd8439cc62bca8c5ff52823742a53a22872d6"
+  },
+  "python": "3.15.2",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+  "tools": {
+    "metamath": {
+      "sha256": "475a7ca3b9cc8b5c6e82d4a10f25e9a10b72adc0297391a12e54364e1b173397"
+    },
+    "knife": {
+      "sha256": "74c4b7dc2fa48ed34640217fab7224fbe9eb9f1239bfbf6609357bf24a67bc3a"
+    },
+    "proof-scaffold": {
+      "version": "0.0.15",
+      "wheel": "proof_scaffold-0.0.15-py3-none-any.whl",
+      "sha256": "e4e3bf4d71adea46d5d5ab6f5c8632bfb277b9c58901064b867e6fd7788cf3bd"
+    },
+    "proof-scaffold-native": {
+      "version": "0.0.15",
+      "wheel": "proof_scaffold_native-0.0.15-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "c5daf33abbfce89b8df94dd322a98dcad257570c4f9debea9b811c15624cce4a"
+    },
+    "installed_skill": {
+      "SKILL.md": "cf65c4063847d04862c3d5d8f9c32434c494b402f3410d4a7a1aa4d14c849009",
+      "references/authoring.md": "973a33fc7275c817c305439e2c9619d114409790ef751c671134c0464753fa33",
+      "references/coordinator.md": "7cbbb91ca086b06b6595893b7dfc4077d6b956eb6cc967359149c309ab0a5297",
+      "references/worker.md": "4c31cfe396b8e8cb156c7923f9872a32eeff0cef2f0c265c702290f6bc24d000"
+    },
+    "mmverify": {
+      "sha256": "6a6512f3c0a043c9507510e13b87e517e431eab4f7c76587ce5efe5b35636911"
+    }
+  },
+  "timing": {
+    "A": {
+      "agent": "pascal_0015_native",
+      "start_ns": 1797069105644212001,
+      "submissions": [
+        {
+          "started_ns": 1797069456586136144,
+          "accepted": true,
+          "steps": {
+            "crosscof1i": 412,
+            "cramertripp": 316
+          },
+          "total_steps": 728,
+          "artifact_sha256": "42fce81b76bab8ecef9c4baeaba3f1e58b3dcfa6fa786feab70300b6c3a5aeaf",
+          "proof_bytes": 5743,
+          "helper_bytes": 6861,
+          "finished_ns": 1797069469981970852
+        }
+      ],
+      "qualified_in_budget": true,
+      "seconds_to_first_submission": 350.941924143,
+      "seconds_to_qualifying_submission": 350.941924143,
+      "seconds_to_qualification": 364.337758851,
+      "final_check_seconds": 13.395834708,
+      "review_written_ns": 1797069496687758678,
+      "seconds_to_authors_review": 391.043546677
+    },
+    "B": {
+      "agent": "pascal_0015_direct",
+      "start_ns": 1797069112866855203,
+      "submissions": [
+        {
+          "started_ns": 1797069550659686804,
+          "accepted": true,
+          "steps": {
+            "cof3minor": 101,
+            "cof3cyc": 73,
+            "cramertripp": 162
+          },
+          "total_steps": 336,
+          "artifact_sha256": "6352d83644fa881d4f074c7fe15878844d0737740e4aa1ae66ceb1910ac1f7d9",
+          "proof_bytes": 3471,
+          "helper_bytes": 4235,
+          "finished_ns": 1797069564125615698
+        }
+      ],
+      "qualified_in_budget": true,
+      "seconds_to_first_submission": 437.792831601,
+      "seconds_to_qualifying_submission": 437.792831601,
+      "seconds_to_qualification": 451.258760495,
+      "final_check_seconds": 13.465928894,
+      "review_written_ns": 1797069584806019462,
+      "seconds_to_authors_review": 471.939164259
+    }
+  },
+  "conditions": {
+    "author_configuration": "two concurrent fresh host agent conversations with the same inherited model and reasoning settings",
+    "isolation": "separate working directories and instructions on a shared filesystem; no access to prior answers, other runs, network, or each other during authoring",
+    "clock": "includes reading, editing, local checks and first successful whole-database submission; excludes environment and input preparation",
+    "A": "published proof-scaffold[native]==0.0.15 plus bundled proofscaffold-prove installed in its own work directory",
+    "B": "direct Metamath, Python standard library, own scripts and common verifiers"
+  },
+  "author_source_replay": {
+    "A": {
+      "candidate.proof": "00094d69f5337ae36cfe9a4d7f9d7818c2e6bfc8ac0fd74b158345fd53731706",
+      "helpers.mm.txt": "d127d7819dbb1fde152c7d938bcfeb3dbf6348abd166a7ab912cc30b7252deb1"
+    },
+    "B": {
+      "candidate.proof": "1ce9f695a4f31029d3e3cae82fcee80438f88b692cf72cf5238ab4fe4783343d",
+      "helpers.mm.txt": "81e1d77da019ee9ba21a53a9a5c3497e74d51dfc436fb4c200bf48efaacf4b7c"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "artifact_sha256": "42fce81b76bab8ecef9c4baeaba3f1e58b3dcfa6fa786feab70300b6c3a5aeaf",
+  "versions": {
+    "proof-scaffold": "0.0.15",
+    "proof-scaffold-native": "0.0.15"
+  },
+  "target": "cramertripp",
+  "normal_rpn_steps": 57448,
+  "normal_rpn_sha256": "d182c94794e6f95f40c49d9470b7162df8333a8c3fbba27e0812d9340a527644",
+  "statement_anchors": {
+    "statement_hash": "d7b883c5c2363de2cb9165f9e05a4d994af66f0cbdfdef2e14d69c93bc005a3d",
+    "contract_digest": "fdfbc7913a3f49d66ab77622bb0e7e23a812436405bc44f8f9f5b6044f64645a"
+  },
+  "accepted": {
+    "status": "accepted_locally",
+    "snapshot_digest": "42fce81b76bab8ecef9c4baeaba3f1e58b3dcfa6fa786feab70300b6c3a5aeaf",
+    "target": "cramertripp",
+    "base_version": 0,
+    "revision": 1,
+    "reused_steps": 0,
+    "checked_steps": 57448,
+    "diagnostic": null
+  },
+  "rejected_control": {
+    "status": "rejected",
+    "snapshot_digest": "42fce81b76bab8ecef9c4baeaba3f1e58b3dcfa6fa786feab70300b6c3a5aeaf",
+    "target": "cramertripp",
+    "base_version": 0,
+    "revision": 1,
+    "reused_steps": 0,
+    "checked_steps": 1,
+    "diagnostic": {
+      "code": "invisible_reference",
+      "offset": 0,
+      "rule": "__unavailable_030__",
+      "expected": [],
+      "actual": []
+    }
+  },
+  "warm_check_ns": {
+    "python": [
+      113875772,
+      108588843,
+      108749340,
+      89918181,
+      102702434,
+      92797209
+    ],
+    "native": [
+      74248583,
+      55937555,
+      50034767,
+      47105797,
+      47713557,
+      44080300
+    ]
+  },
+  "median_ms": {
+    "python": 105.6456385,
+    "native": 48.874162
+  }
+}

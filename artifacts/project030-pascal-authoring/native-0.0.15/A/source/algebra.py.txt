@@ -1,0 +1,111 @@
+"""Formalize distributivity and permutations at the two prescribed polynomial identities."""
+from proof import *
+class Polynomial:
+    def __init__(self,b,atoms):
+        self.b=b;self.atoms=set(atoms);self.add=b.step('caddc');self.mul=b.step('cmul')
+    def rule(self,lab,*xs):
+        return self.b.eq(self.b.alg(lab,*xs))
+    def isop(self,x,op):
+        return x not in self.atoms and x.label=='co' and x.kids[-1] is op
+    def pair(self,op,L,R):return self.b.lift(op,L,R)
+    def refl(self,x):return self.b.refl(x)
+    def flatten(self,x,op):
+        if self.isop(x,op):
+            a,b,_=x.kids
+            return self.flatten(a,op)+self.flatten(b,op)
+        return [x]
+    def right(self,x,op):
+        if not self.isop(x,op):return self.refl(x)
+        a,b,_=x.kids
+        if self.isop(a,op):
+            u,v,_=a.kids
+            e=self.rule('addassi' if op is self.add else 'mulassi',u,v,b)
+            return e.then(self.right(e.b,op))
+        return self.pair(op,self.refl(a),self.right(b,op))
+    def front(self,x,op,pick):
+        """Place the specified summand or factor first in a right-associated list."""
+        if not self.isop(x,op):assert x is pick;return self.refl(x)
+        a,t,_=x.kids
+        if a is pick:return self.refl(x)
+        tail=self.front(t,op,pick)
+        first=self.pair(op,self.refl(a),tail)
+        if not self.isop(tail.b,op):
+            swap=self.rule('addcomi' if op is self.add else 'mulcomi',a,pick)
+        else:
+            _,r,_=tail.b.kids
+            swap=self.rule('add12i' if op is self.add else 'mul12i',a,pick,r)
+        return first.then(swap)
+    def arrange(self,x,op,order):
+        if len(order)==1:assert x is order[0];return self.refl(x)
+        first=self.front(x,op,order[0]);a,t,_=first.b.kids
+        return first.then(self.pair(op,self.refl(a),self.arrange(t,op,order[1:])))
+    def negated(self,x):
+        b=self.b
+        if self.isop(x,self.add):
+            a,c,_=x.kids
+            return self.rule('negdii',a,c).then(self.pair(self.add,self.negated(a),self.negated(c)))
+        if x not in self.atoms and x.label=='cneg':
+            return self.rule('negnegi',x.kids[0])
+        return self.refl(b.neg(x))
+    def product(self,a,c):
+        b=self.b
+        if self.isop(a,self.add):
+            u,v,_=a.kids
+            return self.rule('adddiri',u,v,c).then(self.pair(self.add,self.product(u,c),self.product(v,c)))
+        if self.isop(c,self.add):
+            u,v,_=c.kids
+            return self.rule('adddii',a,u,v).then(self.pair(self.add,self.product(a,u),self.product(a,v)))
+        if a not in self.atoms and a.label=='cneg':
+            u=a.kids[0];e=self.product(u,c)
+            return self.rule('mulneg1i',u,c).then(b.underneg(e)).then(self.negated(e.b))
+        if c not in self.atoms and c.label=='cneg':
+            u=c.kids[0];e=self.product(a,u)
+            return self.rule('mulneg2i',a,u).then(b.underneg(e)).then(self.negated(e.b))
+        t=b.mul(a,c);e=self.right(t,self.mul)
+        return e.then(self.arrange(e.b,self.mul,sorted(self.flatten(t,self.mul),key=lambda x:x.form)))
+    @cache
+    def expand(self,x):
+        b=self.b
+        if x in self.atoms or x.label not in ('co','cneg'):return self.refl(x)
+        if x.label=='cneg':
+            a=self.expand(x.kids[0]);return b.underneg(a).then(self.negated(a.b))
+        a,c,op=x.kids
+        if op.label=='cmin':
+            e=self.rule('negsubi',a,c).rev()
+            return e.then(self.expand(e.b))
+        l,r=self.expand(a),self.expand(c)
+        e=self.pair(op,l,r)
+        return e.then(self.product(l.b,r.b)) if op is self.mul else e
+    def collapse(self,x):
+        # Opposite pairs occur first in the requested ordering.
+        if not self.isop(x,self.add):return self.refl(x)
+        a,t,_=x.kids
+        if self.isop(t,self.add):
+            c,r,_=t.kids
+            if c is self.b.neg(a):
+                e=self.rule('addassi',a,c,r).rev()
+                z=self.rule('negidi',a)
+                return e.then(self.pair(self.add,z,self.refl(r))).then(self.rule('addlidi',r)).then(self.collapse(r))
+        return self.refl(x)
+    def prove(self,x,y):
+        l=self.expand(x);r=self.expand(y)
+        l=l.then(self.right(l.b,self.add));r=r.then(self.right(r.b,self.add))
+        left=self.flatten(l.b,self.add);right=self.flatten(r.b,self.add)
+        # Retain the term order of the right-hand side. Pair off the one extra
+        # positive and negative monomial in the double cofactor calculation.
+        def extra(aa,bb):
+            extras=Counter(aa)-Counter(bb);order=[]
+            for u in extras:
+                if u.label!='cneg':
+                    neg=self.b.neg(u)
+                    assert extras[u]==extras[neg]
+                    for i in range(extras[u]):order.extend((u,neg))
+            assert len(order)==sum(extras.values())
+            return order
+        ep,em=extra(left,right),extra(right,left)
+        keep=list(right)
+        for u in em:keep.remove(u)
+        l=l.then(self.arrange(l.b,self.add,ep+keep));r=r.then(self.arrange(r.b,self.add,em+keep))
+        l=l.then(self.collapse(l.b));r=r.then(self.collapse(r.b))
+        assert l.b is r.b
+        return l.then(r.rev())

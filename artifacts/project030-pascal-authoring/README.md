@@ -2,6 +2,8 @@
 
 两名同配置的独立 agent 分别重写了嘉敏的 `cramertripp`。ProofScaffold 路线用 **5 分 49 秒**首次交出通过双验证的版本，直接写 Metamath 的路线用了 **6 分 52 秒**。包括新增引理，两个版本分别用 **426 步**和 **784 步**证明了原来的同一条定理。以下数据来自一次并行配对实验。
 
+[使用发布版 0.0.15、原生后端与 skill 的第二轮独立配对实验](native-0.0.15/README.md)沿用同一题面、15 分钟预算与全库验收规则。
+
 ## 审阅最终证明
 
 定理讨论三维 Cramer 坐标变换。设原来的三个向量为 $a,b,c$，记 $D=(a\times b)\cdot c$。变换把任意三个向量的标量三重积乘以 $D^2$。两份重构都保留了原定理的陈述、假设和不交条件，包括 $D=0$ 的退化情形。输入选自上游 PR 中明确留下的长证明。此前已完成的 `pascalbrlem36` 重构只用于校准计数。[上游 PR](https://github.com/metamath/set.mm/pull/5535) · [原作者列出的后续目标](https://github.com/metamath/set.mm/pull/5535#issuecomment-7614026640)

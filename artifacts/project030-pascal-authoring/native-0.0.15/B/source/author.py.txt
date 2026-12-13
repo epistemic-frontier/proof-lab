@@ -1,0 +1,382 @@
+"""Rebuild the direct Metamath proof from the two provided RPN/display files."""
+from pathlib import Path
+import re
+from functools import cache
+import textwrap
+from collections import Counter
+
+source = Path('../input/seed.mm').read_text().split('    cramertripp $p',1)[0]
+target_line = re.search(r'    cramertripp \$p ([\s\S]+?) \$=',Path('../input/seed.mm').read_text()).group(1)
+source += '    cramertripp $p '+target_line+' $= $.'
+source = re.sub(r'\$\(.*?\$\)', ' ',source,flags=re.S)
+source = re.sub(r'\$=[^$]*\$\.', '$.',source)
+tokens=iter(source.split())
+frames={}; stmts={}; floats={}; scope=[]; active_e=[]; active_f={}
+order={}; arity={}
+def statement():
+    a=[]
+    for t in tokens:
+        if t=='$.': return tuple(a)
+        a.append(t)
+for tok in tokens:
+    if tok=='${':
+        scope.append((active_f.copy(),len(active_e)))
+    elif tok=='$}':
+        active_f,n=scope.pop()
+        del active_e[n:]
+    elif tok in ('$d','$v','$c'): statement()
+    elif tok=='$[':
+        while next(tokens)!='$]': pass
+    else:
+        kind=next(tokens); expr=statement()
+        if kind=='$f':
+            active_f[expr[1]]=tok
+            order[tok]=len(order); floats[tok]=expr[1]; arity[tok]=0
+        elif kind=='$e':
+            active_e.append(tok); arity[tok]=0
+        elif kind in ('$a','$p'):
+            vars=set(expr)
+            for h in active_e: vars.update(stmts[h])
+            hyps=sorted((active_f[v] for v in vars & active_f.keys()),key=order.get)
+            frames[tok]=(tuple(hyps),tuple(active_e))
+            arity[tok]=len(hyps)+len(active_e)
+        else: raise ValueError((tok,kind))
+        stmts[tok]=expr
+
+table=[]; ids={}
+def node(l,*args):
+    if (k:=(l,args)) not in ids:
+        ids[k]=len(table); table.append(k)
+    return ids[k]
+# Formula expansion is used for certificate checking and human-readable helper statements.
+@cache
+def val(p):
+    l,a=table[p]
+    if not a: return stmts[l]
+    args,hs=frames[l]; sub={floats[f]:val(i)[1:] for f,i in zip(args,a)}
+    return tuple(z for t in stmts[l] for z in sub.get(t,(t,)))
+def fmt(p): return ' '.join(val(p)[1:])
+def apply(l, sub, *hyp):
+    ff,hh=frames[l]
+    assert len(hh)==len(hyp),(l,hh,hyp)
+    args=[sub[floats[f]] for f in ff]
+    s={floats[f]:val(i)[1:] for f,i in zip(ff,args)}
+    for h,q in zip(hh,hyp):
+        want=tuple(z for t in stmts[h] for z in s.get(t,(t,)))
+        assert want==val(q),(l,h,' '.join(want),' '.join(val(q)))
+    return node(l,*args,*hyp)
+
+stack=[]
+for l in Path('../input/normal.rpn').read_text().split():
+    n=arity[l]
+    args=stack[-n:] if n else []
+    if n: del stack[-n:]
+    stack.append(node(l,*args))
+assert len(stack)==1
+original=stack[0]
+byexpr={}
+for p,(l,args) in enumerate(table):
+    if stmts[l][0]=='|-': byexpr[val(p)]=p
+steps={}
+for line in Path('../input/cramertripp-steps.txt').read_text().splitlines():
+    i,rest=line.lstrip().split(' ',1)
+    expr=tuple(rest.split(' |- ',1)[1].split())
+    steps[int(i)]=byexpr[('|-',)+expr]
+
+def op(a,f,b): return node('co',a,b,f)
+plus, minus, times = map(node,('caddc','cmin','cmul'))
+def add(a,b): return op(a,plus,b)
+def sub(a,b): return op(a,minus,b)
+def mul(a,b): return op(a,times,b)
+def neg(a): return node('cneg',a)
+def eq(a,b): return node('wceq',a,b)
+def el(a,b): return node('wcel',a,b)
+def sym(n): return node(active_f[n])
+CC,RR=node('cc'),node('cr')
+class Equality:
+    def __init__(self,a,b,proof):
+        self.a,self.b,self.proof=a,b,proof
+        if proof is not None:
+            assert val(proof)==('|-',)+val(eq(a,b))[1:],(table[proof][0],fmt(a),fmt(b),fmt(proof))
+def rev(x):
+    if x.proof is None: return x
+    p=apply('eqcomi',dict(A=x.a,B=x.b),x.proof)
+    return Equality(x.b,x.a,p)
+def chain(*ss):
+    ss=[s for s in ss if s.proof is not None]
+    if len(ss)==1:return ss[0]
+    x,y,*rest=ss
+    assert x.b==y.a,(fmt(x.b),fmt(y.a))
+    if rest:
+        z=rest.pop(0)
+        assert y.b==z.a,(fmt(y.b),fmt(z.a))
+        t=apply('3eqtri',dict(A=x.a,B=x.b,C=y.b,D=z.b),x.proof,y.proof,z.proof)
+        res=Equality(x.a,z.b,t)
+    else:
+        t=apply('eqtri',dict(A=x.a,B=x.b,C=y.b),x.proof,y.proof)
+        res=Equality(x.a,y.b,t)
+    return chain(res,*rest) if rest else res
+def fixed(a):return Equality(a,a,None)
+def both(x,f,y):
+    if x.proof is None and y.proof is None: return fixed(op(x.a,f,y.a))
+    if y.proof is None: p=apply('oveq1i',dict(A=x.a,B=x.b,C=y.a,F=f),x.proof)
+    elif x.proof is None: p=apply('oveq2i',dict(A=y.a,B=y.b,C=x.a,F=f),y.proof)
+    else: p=apply('oveq12i',dict(A=x.a,B=x.b,C=y.a,D=y.b,F=f),x.proof,y.proof)
+    return Equality(op(x.a,f,y.a),op(x.b,f,y.b),p)
+def ng(x):
+    if x.proof is None:return fixed(neg(x.a))
+    return Equality(neg(x.a),neg(x.b),apply('negeqi',dict(A=x.a,B=x.b),x.proof))
+closures={}
+def cl(a):
+    if a in closures:return closures[a]
+    l,args=table[a]
+    if l=='co':
+        x,y,f=args
+        q=apply({plus:'addcli',minus:'subcli',times:'mulcli'}[f],dict(A=x,B=y),cl(x),cl(y))
+    elif l=='cneg':
+        x,=args;q=apply('negcli',dict(A=x),cl(x))
+    else: q=byexpr[('|-',)+val(el(a,CC))[1:]]
+    closures[a]=q;return q
+
+def alg(label,*args):
+    s=dict(zip('ABCD',args));p=apply(label,s,*map(cl,args))
+    # Recover both syntax proofs from the explicit algebraic shapes.
+    a,b,*r=args
+    if label=='mulassi': L,R=mul(mul(a,b),r[0]),mul(a,mul(b,r[0]))
+    elif label=='addassi': L,R=add(add(a,b),r[0]),add(a,add(b,r[0]))
+    elif label=='mulcomi': L,R=mul(a,b),mul(b,a)
+    elif label=='addcomi': L,R=add(a,b),add(b,a)
+    elif label=='subdii': L,R=mul(a,sub(b,r[0])),sub(mul(a,b),mul(a,r[0]))
+    elif label=='subdiri': L,R=mul(sub(a,b),r[0]),sub(mul(a,r[0]),mul(b,r[0]))
+    elif label=='adddii': L,R=mul(a,add(b,r[0])),add(mul(a,b),mul(a,r[0]))
+    elif label=='adddiri': L,R=mul(add(a,b),r[0]),add(mul(a,r[0]),mul(b,r[0]))
+    elif label=='add12i':L,R=add(a,add(b,r[0])),add(b,add(a,r[0]))
+    elif label=='mul12i':L,R=mul(a,mul(b,r[0])),mul(b,mul(a,r[0]))
+    elif label=='negsubi':L,R=add(a,neg(b)),sub(a,b)
+    elif label=='addrot3i':L,R=add(add(a,b),r[0]),add(add(r[0],a),b)
+    elif label=='mulrot3i':L,R=mul(mul(a,b),r[0]),mul(mul(r[0],a),b)
+    else:raise ValueError(label)
+    return Equality(L,R,p)
+
+def make_helper(label, variables, result, comment):
+    e=[]
+    for name in variables: e.append(label+'.'+name.lower())
+    fs=sorted((active_f[v] for v in variables),key=order.get)
+    frames[label]=(tuple(fs),tuple(e))
+    stmts[label]=val(result.proof)
+    arity[label]=len(e)+len(fs)
+    body=compress(result.proof,label)
+    return ('  ${\n' + ''.join('    '+h+' $e '+' '.join(stmts[h])+' $.\n' for h in e)
+        +'    $( '+comment+' $)\n'
+        +textwrap.fill('    '+label+' $p '+' '.join(stmts[label])+' $=',width=78,subsequent_indent='      ')+'\n'
+        +body+' $.\n  $}\n')
+def own_hyps(label,variables):
+    for v in variables:
+        h=label+'.'+v.lower()
+        stmts[h]=('|-',)+val(el(sym(v),CC))[1:]
+        closures[sym(v)]=node(h)
+
+def compress(root,target):
+    # Emit a native compressed proof, sharing each repeated nonleaf subproof.
+    fs,es=frames[target]; mandatory=list(fs+es)
+    counts=Counter(); seq=[]
+    def visit(p):
+        counts[p]+=1
+        if counts[p]>1:return
+        l,args=table[p]
+        for child in args:visit(child)
+        seq.append(p)
+    visit(root)
+    extra=list(dict.fromkeys(table[p][0] for p in seq if table[p][0] not in mandatory))
+    codes={l:i+1 for i,l in enumerate(mandatory+extra)}
+    def index(i):
+        last=chr(65+(i-1)%20); i=(i-1)//20
+        while i: last=chr(85+(i-1)%5)+last;i=(i-1)//5
+        return last
+    saved={}; s=[]
+    def emit(p):
+        if p in saved:s.append(index(saved[p]));return
+        l,args=table[p]
+        for c in args:emit(c)
+        s.append(index(codes[l]))
+        if args and counts[p]>1:
+            saved[p]=len(codes)+len(saved)+1;s.append('Z')
+    emit(root)
+    return textwrap.fill('( '+' '.join(extra)+' )',width=76,initial_indent='      ',subsequent_indent='      ')+'\n'+'\n'.join('      '+x for x in textwrap.wrap(''.join(s),width=76))
+
+def basic(label,args,L,R):
+    p=apply(label,dict(zip('ABCD',args)),*map(cl,args))
+    return Equality(L,R,p)
+def conditional_alg(label,args,L,R):
+    q=apply(label,dict(zip('ABCD',args)))
+    variables=('ph','ps','ch','th','ta')
+    fs=[el(a,CC) for a in args]+[eq(L,R)]
+    p=apply(f'mp{len(args)}an',dict(zip(variables,fs)),*map(cl,args),q)
+    return Equality(L,R,p)
+
+def cofactor_rows(a,b,c,d,e,f,g,h,i):
+    return (
+        (sub(mul(e,i),mul(f,h)),sub(mul(f,g),mul(d,i)),sub(mul(d,h),mul(e,g))),
+        (sub(mul(h,c),mul(i,b)),sub(mul(i,a),mul(g,c)),sub(mul(g,b),mul(h,a))),
+        (sub(mul(b,f),mul(c,e)),sub(mul(c,d),mul(a,f)),sub(mul(a,e),mul(b,d)))
+    )
+def sum3(a,b,c):return add(add(a,b),c)
+
+def minor_certificate(a,b,c,d,e,f,g,h,i):
+    _,(_,v,w),(x,y,z)=cofactor_rows(a,b,c,d,e,f,g,h,i)
+    # c*z + b*y = a*(ce-bf), after cancellation of the duplicate bcd.
+    ae,bd,cd,af,ce,bf=mul(a,e),mul(b,d),mul(c,d),mul(a,f),mul(c,e),mul(b,f)
+    P,U,Q=mul(a,ce),mul(c,bd),mul(a,bf)
+    c_z=chain(alg('subdii',c,ae,bd),both(alg('mul12i',c,a,e),minus,fixed(U)))
+    b_y=chain(alg('subdii',b,cd,af),both(alg('mul12i',b,c,d),minus,alg('mul12i',b,a,f)))
+    syzygy=chain(both(c_z,plus,b_y),conditional_alg('npncan',(P,U,Q),add(sub(P,U),sub(U,Q)),sub(P,Q)),
+                  rev(alg('subdii',a,ce,bf)))
+
+    # Expand the single two-by-two minor, and group the terms by a and g.
+    ia,gc,gb,ha=mul(i,a),mul(g,c),mul(g,b),mul(h,a)
+    p,q,r,t=mul(ia,z),mul(gc,z),mul(gb,y),mul(ha,y)
+    grouped=chain(both(alg('subdiri',ia,gc,z),minus,alg('subdiri',gb,ha,y)),
+        conditional_alg('subadd4',(p,q,r,t),sub(sub(p,q),sub(r,t)),sub(add(p,t),add(q,r))))
+    zi,yh,xg=mul(z,i),mul(y,h),mul(x,g)
+    def flip(u,v,w):
+        # (u*v)*w = v*(w*u)
+        return chain(alg('mulrot3i',u,v,w),alg('mulcomi',mul(w,u),v))
+    positive=chain(both(flip(i,a,z),plus,flip(h,a,y)),rev(alg('adddii',a,zi,yh)))
+    minus_x=basic('negsubdi2i',(bf,ce),neg(x),sub(ce,bf))
+    def mulneg(l,r):
+        return basic('mulneg2i',(l,r),mul(l,neg(r)),neg(mul(l,r)))
+    negative=chain(both(alg('mulassi',g,c,z),plus,alg('mulassi',g,b,y)),
+        rev(alg('adddii',g,mul(c,z),mul(b,y))),both(fixed(g),times,syzygy),
+        alg('mul12i',g,a,sub(ce,bf)),both(fixed(a),times,
+            chain(both(fixed(g),times,rev(minus_x)),mulneg(g,x),ng(alg('mulcomi',g,x)))),
+        mulneg(a,xg))
+    m,n=positive.b,mul(a,xg)
+    clean=basic('subnegi',(m,n),sub(m,neg(n)),add(m,n))
+    # a*(zi+yh) + a*xg = a*((xg+yh)+zi)
+    reorder=chain(alg('addcomi',add(zi,yh),xg),
+        both(fixed(xg),plus,alg('addcomi',zi,yh)),rev(alg('addassi',xg,yh,zi)))
+    return chain(grouped,both(positive,minus,negative),clean,
+                 rev(alg('adddii',a,add(zi,yh),xg)),both(fixed(a),times,reorder))
+
+helper='cof3minor'
+variables='ABCDEFGHI'
+own_hyps(helper,variables)
+certificate=minor_certificate(*map(sym,variables))
+helper_text=make_helper(helper,variables,certificate,
+    'A principal two-by-two minor of the cofactor matrix of a three-by-three matrix equals its corresponding entry times the determinant. Cyclic permutations give the other coordinate formulas.')
+Path('helpers.mm').write_text(helper_text)
+closures.clear()
+def parameters(p):
+    l,args=table[p]
+    return {floats[h]:arg for h,arg in zip(frames[l][0],args)}
+def application_copy(p,**overrides):
+    l,args=table[p]
+    return apply(l,parameters(p)|overrides,*args[len(frames[l][0]):])
+def left_three(rows):
+    return sum3(*rows)
+def grouped_sarrus(vals):
+    a,b,c,d,e,f,g,h,i=vals
+    def term(t,u,v,w,z):
+        return sub(mul(mul(t,u),v),mul(mul(t,w),z))
+    return sum3(term(a,e,i,f,h),term(b,f,g,d,i),term(c,d,h,e,g))
+def grouped_to_first_row(vals):
+    a,b,c,d,e,f,g,h,i=vals
+    def factor(t,u,v,w,z):
+        return chain(both(alg('mulassi',t,u,v),minus,alg('mulassi',t,w,z)),
+                     rev(alg('subdii',t,mul(u,v),mul(w,z))))
+    x,y,z=(factor(a,e,i,f,h),factor(b,f,g,d,i),factor(c,d,h,e,g))
+    return both(both(x,plus,y),plus,z)
+
+A,B,C,D,E,F,G,H,I=original_numbers=tuple(map(sym,'KLMNOPQRS'))
+r1,r2,r3=cofactor_rows(*original_numbers)
+entries=r1+r2+r3
+sarrus_proof=application_copy(steps[63],k=sym('j'))
+first_params=parameters(original)
+target_lhs,target_rhs=first_params['A'],first_params['C']
+raw_total=first_params['B']
+raw_scalar,tripp,mul_field = table[raw_total][1]
+transform=Equality(target_lhs,raw_total,sarrus_proof)
+# Both determinant theorems use the same explicit matrix.  i and j here
+# can be instantiated with the target's already disjoint bound indices.
+j,k=sym('j'),sym('k')
+one,two,three=map(node,('c1','c2','c3'))
+interval=op(one,node('cfz'),three)
+def select(ind,v):
+    x=node('cv',ind)
+    def ite(n,t,e):return apply('cif',dict(ph=eq(x,n),A=t,B=e))
+    return ite(one,v[0],ite(two,v[1],v[2]))
+mat=apply('cmpo',dict(x=k,y=j,A=interval,B=interval,C=select(k,[select(j,r) for r in (r1,r2,r3)])))
+det=op(interval,node('cmdat'),node('crefld'))
+detmat=apply('cfv',dict(F=det,A=mat))
+s=dict(zip('ABCDEFGHI',entries),i=k,j=j)
+real=[byexpr[('|-',)+val(el(x,RR))[1:]] for x in entries]
+deductions=[apply('a1i',dict(ph=el(x,RR),ps=node('wtru')),p) for x,p in zip(entries,real)]
+coefficient=chain(rev(Equality(detmat,raw_scalar,apply('pascalbrlem9',s,*deductions))),
+                  Equality(detmat,grouped_sarrus(entries),apply('pascalbrmdet',s,*deductions)),
+                  grouped_to_first_row(entries))
+
+# Use the cofactor-of-cofactor identity in three successive coordinate orders.
+det_products=tuple(mul(x,y) for x,y in zip(r3,(G,H,I)))
+determinant=sum3(*det_products)
+X,Y,Z=det_products
+def rotated(i,values):
+    return tuple(values[(i+j)%3] for j in range(3))
+detr=[fixed(determinant),
+      alg('addrot3i',Y,Z,X),rev(alg('addrot3i',X,Y,Z))]
+component=[]
+for i in range(3):
+    args=sum((rotated(i,row) for row in (original_numbers[:3],original_numbers[3:6],original_numbers[6:])),())
+    # The jth cyclic minor is row 2[k]*row 3[l] - row 2[l]*row 3[k].
+    j2,k2=(i+1)%3,(i+2)%3
+    lhs=sub(mul(r2[j2],r3[k2]),mul(r2[k2],r3[j2]))
+    p=apply(helper,dict(zip(variables,args)),*map(cl,args))
+    entry=args[0]
+    minor=Equality(lhs,mul(entry,detr[i].a),p)
+    if i:minor=chain(minor,both(fixed(entry),times,detr[i]))
+    # Pull the common determinant all the way to the right of the sum.
+    component.append(chain(both(fixed(r1[i]),times,minor),rev(alg('mulassi',r1[i],entry,determinant))))
+u,v,w=tuple(mul(x,y) for x,y in zip(r1,(A,B,C)))
+factored=chain(both(both(component[0],plus,component[1]),plus,component[2]),
+               both(rev(alg('adddiri',u,v,determinant)),plus,fixed(mul(w,determinant))),
+               rev(alg('adddiri',add(u,v),w,determinant)))
+def gather_differences(a,b,c,d,e,f):
+    def group(x,y,z,w):
+        return rev(basic('addsub4i',(x,z,y,w),sub(add(x,z),add(y,w)),add(sub(x,y),sub(z,w))))
+    first=group(a,b,c,d)
+    second=group(add(a,c),add(b,d),e,f)
+    return chain(both(first,plus,fixed(sub(e,f))),second)
+
+def cyclic_certificate(a,b,c,d,e,f,g,h,i):
+    def transform(x,y,z,w,v):
+        # (xy-zw)v = (vx)y - (vz)w.
+        return chain(alg('subdiri',mul(x,y),mul(z,w),v),
+                     both(alg('mulrot3i',x,y,v),minus,alg('mulrot3i',z,w,v)))
+    left=[transform(*args) for args in ((e,i,f,h,a),(f,g,d,i,b),(d,h,e,g,c))]
+    right=[alg('subdiri',mul(x,y),mul(z,w),v) for x,y,z,w,v in
+           ((b,f,c,e,g),(c,d,a,f,h),(a,e,b,d,i))]
+    def collect(triples):
+        hs=tuple(value for t in triples for value in table[t.b][1][:2])
+        return chain(both(both(triples[0],plus,triples[1]),plus,triples[2]),gather_differences(*hs))
+    # The positive and negative triples rotate in opposite directions.
+    l,r=collect(left),collect(right)
+    p,x=table[right[0].b][1][:2]
+    q,y=table[right[1].b][1][:2]
+    t,z=table[right[2].b][1][:2]
+    turn=both(rev(alg('addrot3i',p,q,t)),minus,alg('addrot3i',y,z,x))
+    return chain(l,turn,rev(r))
+
+cyclic_label='cof3cyc'
+closures.clear()
+own_hyps(cyclic_label,variables)
+cyclic=cyclic_certificate(*map(sym,variables))
+helper_text+=make_helper(cyclic_label,variables,cyclic,
+    'Cyclic symmetry of the three-coordinate determinant: expand along the row with entries A, B, C or the row with entries G, H, I.')
+Path('helpers.mm').write_text(helper_text)
+closures.clear()
+cyclic_application=apply(cyclic_label,dict(zip(variables,original_numbers)),*map(cl,original_numbers))
+other_expansion=Equality(sum3(u,v,w),determinant,cyclic_application)
+scaling=chain(coefficient,factored,both(other_expansion,times,fixed(determinant)))
+field=apply('oveqi',dict(A=mul_field,B=times,C=raw_scalar,D=tripp),steps[66])
+done=chain(transform,Equality(raw_total,mul(raw_scalar,tripp),field),both(scaling,times,fixed(tripp)))
+assert done.b==target_rhs
+Path('candidate.proof').write_text(compress(done.proof,'cramertripp')+'\n')

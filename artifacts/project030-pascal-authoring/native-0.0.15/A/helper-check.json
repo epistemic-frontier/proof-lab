@@ -1,0 +1,23 @@
+{
+  "target": "crosscof1i",
+  "seed_digest": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+  "anchors": {
+    "statement_hash": "2df93f1f0dffe7166a23e954f873db767808f515e0890349c43f40435bb77e68",
+    "contract_digest": "a516d874d28d473c2e22592c3a41ad81d39bcdf995544bc480d372759385f5ba"
+  },
+  "environment_hash": "867d5121302f615ffa94a5e1b1d8b7d49eff141cf3981440b0b588f27231bc2e",
+  "submitted_body_sha256": "b410f08d816fd58283149a9af38decf3559cd1b0373d066fd8d98599ac2e0f38",
+  "normal_rpn_sha256": "43251735241cf2bb47abde832bf88c5ee36d4177d76b768141baf577a722f52b",
+  "normal_step_count": 23488,
+  "last_check_backend": "native",
+  "local_result": {
+    "status": "accepted_locally",
+    "snapshot_digest": "c05f5acd17e5d41a699627a4cd081f9df4c3e3a09f0647b52a29e0ed410b86ff",
+    "target": "crosscof1i",
+    "base_version": 0,
+    "revision": 1,
+    "reused_steps": 0,
+    "checked_steps": 23488,
+    "diagnostic": null
+  }
+}

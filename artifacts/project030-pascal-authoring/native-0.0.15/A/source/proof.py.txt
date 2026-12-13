@@ -1,0 +1,140 @@
+"""Build typed proof DAGs with ProofScaffold and emit ordinary compressed Metamath."""
+from pathlib import Path
+from functools import cache
+from dataclasses import dataclass,replace,asdict
+from collections import Counter
+from hashlib import sha256
+import json,pickle,textwrap
+from skfd.proof import TheoremSlice,apply_rule
+from skfd.proof.slice import Contract,Hypothesis
+from skfd.proof.session import ProofSession
+SEED=TheoremSlice(*pickle.loads(Path('contracts.pkl').read_bytes()))
+@dataclass(eq=False,slots=True)
+class Node:
+    label:str
+    kids:tuple
+    form:tuple
+def digest(b):return sha256(b).hexdigest()
+class Builder:
+    def __init__(self,env):
+        self.env=env
+        self.known={}
+        self.arities={k:len(c.hypotheses) for k,c in env.imports.items()}
+    @cache
+    def step(self,lab,*kids):
+        try:f=apply_rule(self.env,lab,[p.form for p in kids])
+        except Exception as exc:
+            print('failed',lab,getattr(exc,'diagnostic',exc));raise
+        ret=Node(lab,kids,f);self.known.setdefault(f,ret)
+        return ret
+    def read_old(self):
+        stack=[]
+        for lab in Path('../input/normal.rpn').read_text().split():
+            n=self.arities.get(lab,0)
+            kids=stack[-n:] if n else []
+            if n:del stack[-n:]
+            stack.append(self.step(lab,*kids))
+        assert len(stack)==1 and stack[0].form==self.env.conclusion
+        return stack[0]
+    def display_rows(self):
+        return [None]+[self.known[('|-',*x.split(' |- ',1)[1].split())] for x in Path('../input/cramertripp-steps.txt').read_text().splitlines()]
+    def var(self,s):return self.step('c'+s)
+    def op(self,l,a,b):return self.step('co',a,b,self.step(l))
+    def add(self,a,b):return self.op('caddc',a,b)
+    def mul(self,a,b):return self.op('cmul',a,b)
+    def sub(self,a,b):return self.op('cmin',a,b)
+    def neg(self,a):return self.step('cneg',a)
+    def zero(self):return self.step('cc0')
+    @cache
+    def cc(self,a):
+        f=('|-',*a.form[1:],'e.','CC')
+        if f in self.known:return self.known[f]
+        if a.label=='co':
+            x,y,o=a.kids
+            return self.step({'cmul':'mulcli','caddc':'addcli','cmin':'subcli'}[o.label],x,y,self.cc(x),self.cc(y))
+        if a.label=='cneg':
+            x,=a.kids;return self.step('negcli',x,self.cc(x))
+        if a.label=='cc0':return self.step('0cn')
+        raise ValueError(f)
+    def alg(self,lab,*xs):
+        return self.step(lab,*xs,*(self.cc(x) for x in xs))
+    def cls(self,t):
+        f=('class',*t)
+        if f in self.known:return self.known[f]
+        if t==('0',):return self.zero()
+        if t[0]=='-u':return self.neg(self.cls(t[1:]))
+        if t[0]=='(':
+            level=0
+            for i in range(1,len(t)-1):
+                if t[i]=='(':level+=1
+                elif t[i]==')':level-=1
+                elif not level and t[i] in ('+','-','x.'):
+                    return self.op({'+':'caddc','-':'cmin','x.':'cmul'}[t[i]],self.cls(t[1:i]),self.cls(t[i+1:-1]))
+        raise ValueError(f)
+    def eq(self,p):
+        a,b=p.form[1:].index('='),p.form[1:]
+        return E(self,self.cls(b[:a]),self.cls(b[a+1:]),p)
+    def refl(self,a):return E(self,a,a,None)
+    def lift(self,o,L,R):
+        a,b,c,d=L.a,L.b,R.a,R.b
+        if L.p and R.p:p=self.step('oveq12i',a,b,c,d,o,L.p,R.p)
+        elif L.p:p=self.step('oveq1i',a,b,c,o,L.p)
+        elif R.p:p=self.step('oveq2i',c,d,a,o,R.p)
+        else:p=None
+        return E(self,self.step('co',a,c,o),self.step('co',b,d,o),p)
+    def underneg(self,e):
+        return E(self,self.neg(e.a),self.neg(e.b),self.step('negeqi',e.a,e.b,e.p) if e.p else None)
+@dataclass(frozen=True)
+class E:
+    bld:Builder
+    a:Node
+    b:Node
+    p:Node|None
+    def then(self,e):
+        assert self.b.form==e.a.form,(self.b.form,e.a.form)
+        if self.p is None:return e
+        if e.p is None:return self
+        return E(self.bld,self.a,e.b,self.bld.step('eqtri',self.a,self.b,e.b,self.p,e.p))
+    def rev(self):
+        return E(self.bld,self.b,self.a,self.bld.step('eqcomi',self.a,self.b,self.p)) if self.p else self
+def closure(root):
+    found=set()
+    def visit(x):
+        if x not in found:
+            found.add(x)
+            for y in x.kids:visit(y)
+    visit(root);return found
+def normal(p):
+    for x in p.kids:yield from normal(x)
+    yield p.label
+def compressed(env,p):
+    contract=Contract.from_active(tuple(env.hypotheses.values()),p.form,env.variables,env.disjoint)
+    mandatory=[h.label for h in contract.hypotheses]
+    nodes=closure(p)
+    explicit=sorted({x.label for x in nodes}.difference(mandatory))
+    labels={s:i for i,s in enumerate(mandatory+explicit,1)}
+    uses=Counter(y for x in nodes for y in x.kids)
+    saved={};out=[]
+    def enc(n):
+        prefix=''
+        n,j=divmod(n-1,20)
+        while n:
+            n,r=divmod(n-1,5);prefix=chr(85+r)+prefix
+        return prefix+chr(65+j)
+    def visit(x):
+        if x in saved:out.append(enc(saved[x]));return
+        for y in x.kids:visit(y)
+        out.append(enc(labels[x.label]))
+        if x.kids and uses[x]>1:
+            out.append('Z');saved[x]=len(labels)+len(saved)+1
+    visit(p)
+    return '( '+' '.join(explicit)+' )\n'+'\n'.join(textwrap.wrap(''.join(out),76))+'\n'
+def local(env,p,body,stem):
+    rpn=tuple(normal(p));session=ProofSession(env);attempt=session.start_attempt()
+    attempt.replace_steps(0,0,rpn,revision=0)
+    result=attempt.check()
+    data=dict(target=env.target,seed_digest=env.digest,anchors=asdict(env.anchors),environment_hash=env.environment_hash,
+              submitted_body_sha256=digest(body.encode().strip()),normal_rpn_sha256=digest(' '.join(rpn).encode()),
+              normal_step_count=len(rpn),last_check_backend=attempt.last_check_backend,local_result=asdict(result))
+    Path(stem+'.json').write_text(json.dumps(data,indent=2)+'\n')
+    assert result.status=='accepted_locally' and attempt.last_check_backend=='native',data
